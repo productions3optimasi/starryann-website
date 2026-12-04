@@ -103,7 +103,7 @@ Aturan order: revisi belum ada, lama pengerjaan belum ada, hak pakai belum ada, 
 ## 9. Rencana tahap
 | No | Tahap | Status |
 |---|---|---|
-| 1 | Menyiapkan proyek dan semua halaman | Selesai 4 Des 2026, menunggu dicek artist (git belum terpasang, belum ada commit) |
+| 1 | Menyiapkan proyek dan semua halaman | Selesai 4 Des 2026, sudah di-commit, menunggu dicek artist |
 | 2 | Kerangka dan tampilan halaman lain | Belum |
 | 3 | Isi halaman | Belum |
 | 4 | Fitur | Belum |
@@ -128,4 +128,6 @@ Aturan order: revisi belum ada, lama pengerjaan belum ada, hak pakai belum ada, 
 - 4 Desember 2026: 8 halaman + halaman 404 dibangun di `site/` dengan gaya Pixel Blizzard, menu dan footer sama di semua halaman, link tanpa `.html`. Fitur: galeri SELECT STAGE dengan filter ALL / ILLUSTRATION / EYE BANNER dan tampilan besar, papan HIGH SCORE MENU, status COMMS: OPEN berkedip (diganti di `alat/bagian/status-komisi.txt`), kartu ulasan kosong. Bagian tanpa bahan ditandai kotak LOADING… / NO SAMPLE YET / SLOT EMPTY.
 - 4 Desember 2026: 11 karya + maskot diperkecil (1600 px dan 800 px, JPG) dan dibersihkan dari data tersembunyi lewat `alat/siapkan-gambar.ps1`. Favicon dari kepala maskot, gambar pratinjau link 1200x630 dari Shybocchi.
 - 4 Desember 2026: Git, Python, dan Node belum terpasang. Commit dilewati dan dicatat di README.md. Pratinjau memakai skrip PowerShell `alat/pratinjau.ps1` (http://localhost:8000/). Panah ▸ diganti panah piksel CSS karena huruf Press Start 2P tidak punya simbol itu.
+- 4 Desember 2026: atas persetujuan artist, Git 2.56 dan Python 3.13 dipasang lewat winget. `git init` (cabang main) dan commit pertama dibuat.
+- 4 Desember 2026: `cek-seo.py` dijalankan. Diperbaiki: judul dan deskripsi halaman FAQ dan Reviews dipanjangkan, gambar penampil besar diberi width/height. Sisa: canonical, og:image, sitemap.xml, robots.txt (menunggu domain dan keputusan crawler AI, Tahap 6/8).
 - 4 Desember 2026: dicek di lebar 375 px dan 800 px: semua halaman terbuka (200), alamat salah memberi 404, semua gambar termuat, tidak ada geser ke samping, filter dan tampilan besar berfungsi.

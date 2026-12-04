@@ -13,10 +13,11 @@ StarryAnn adalah artist, bukan programmer. Jelaskan setiap langkah dengan bahasa
 ## Teknologi dan susunan folder
 - HTML, CSS, dan sedikit JavaScript biasa. Tanpa alat build. Tingkat web: statis.
 - `site/` = yang tayang. `bahan/` = karya asli, tidak ikut tayang dan tidak masuk git. `alat/` = skrip PowerShell bantu.
-- Python, Node, dan Git belum terpasang di laptop ini (per 4 Desember 2026). Karena itu:
-  - Pratinjau: `powershell -ExecutionPolicy Bypass -File alat\pratinjau.ps1` (http://localhost:8000/, alamat tanpa `.html` sudah bekerja). Jalankan di latar belakang.
-  - Gambar: `alat\siapkan-gambar.ps1` (System.Drawing). Hasilnya JPG karena WebP belum bisa dibuat tanpa alat tambahan; dibahas di Tahap 6.
-  - `cek-seo.py` dari skill belum bisa dijalankan sampai Python dipasang.
+- Git 2.56 dan Python 3.13 terpasang lewat winget (4 Desember 2026). Node belum ada. Di sesi PowerShell lama, PATH mungkin belum memuat keduanya: Python ada di `C:\Users\HP\AppData\Local\Programs\Python\Python313\python.exe`, Git di `C:\Program Files\Git\cmd\git.exe`.
+  - Pratinjau: `powershell -ExecutionPolicy Bypass -File alat\pratinjau.ps1` atau `python -I <folder skill>/references/pratinjau.py site` (http://localhost:8000/). Jalankan di latar belakang.
+  - Gambar: `alat\siapkan-gambar.ps1` (System.Drawing), hasilnya JPG. Konversi ke WebP (misalnya dengan Pillow) dibahas di Tahap 6, dengan persetujuan artist.
+  - Cek SEO: `python -I <folder skill>/references/cek-seo.py site`. Per 4 Des 2026 yang tersisa hanya canonical, og:image, sitemap.xml, dan robots.txt, yang menunggu domain (Tahap 6/8) dan keputusan crawler AI.
+- Identitas commit lokal sementara: StarryAnn / starryann@localhost. Ganti sebelum push ke GitHub.
 - Menu, footer, dan status komisi disimpan di `alat/bagian/`. Setelah mengubahnya, jalankan `alat\rakit-halaman.ps1` (menyalin ke semua halaman dan memberi `aria-current`). Jangan memuat menu lewat JavaScript.
 - Link antarhalaman tanpa `.html` (`/commission-prices`, beranda `/`). Aset ditulis relatif (`blizzard.css`, `gallery/...`) supaya halaman tetap bergaya saat dibuka dengan klik dua kali; `404.html` memakai alamat absolut.
 - Setiap `img` punya `width`, `height`, dan `alt`. Karya tetap tag `img` di HTML.

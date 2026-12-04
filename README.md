@@ -6,7 +6,8 @@ Website portofolio dan jalur order komisi StarryAnn (ilustrasi anime, eye banner
 - Hosting: belum ditentukan (pilihan: Cloudflare Pages, Rumahweb, VPS Hostinger; dibahas di Tahap 7)
 - Domain: belum ada
 - Email domain: belum ada
-- Git: **belum terpasang di laptop ini**, jadi perubahan belum disimpan sebagai commit. Setelah Git dipasang, jalankan `git init` lalu commit pertama (Claude Code bisa membantu).
+- Git: terpasang (4 Des 2026). Semua progres disimpan sebagai commit di laptop, cabang `main`. Belum ada GitHub. Identitas commit sementara: "StarryAnn" / `starryann@localhost` (ganti sebelum dihubungkan ke GitHub).
+- Python 3.13: terpasang (4 Des 2026), dipakai untuk alat pengecek SEO dari skill.
 
 ## Isi folder
 | Folder / file | Isi |
@@ -29,7 +30,7 @@ Website portofolio dan jalur order komisi StarryAnn (ilustrasi anime, eye banner
 2. Buka http://localhost:8000/ di browser.
 3. Untuk berhenti, tutup jendela PowerShell itu atau tekan Ctrl+C.
 
-Atau minta saja ke Claude Code: "buka pratinjau web".
+Atau minta saja ke Claude Code: "buka pratinjau web". Sekarang Python sudah ada, jadi pratinjau dari skill (`pratinjau.py`) juga bisa dipakai, hasilnya sama.
 
 File di `site/` juga bisa dibuka dengan klik dua kali, tapi pindah halaman lewat menu hanya berfungsi lewat pratinjau di atas (atau setelah tayang), karena alamat halamannya ditulis tanpa `.html`.
 
