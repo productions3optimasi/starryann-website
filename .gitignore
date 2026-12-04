@@ -1,0 +1,12 @@
+# Bahan asli resolusi penuh: tidak ikut ke repo dan tidak ikut tayang
+bahan/
+*.zip
+
+# Rahasia
+.env
+.env.*
+
+# Sampah sistem
+Thumbs.db
+desktop.ini
+.DS_Store
