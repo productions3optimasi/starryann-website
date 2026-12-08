@@ -21,36 +21,34 @@
 <a class="skip" href="#main">SKIP TO CONTENT</a>
 <header class="topbar">
   <div class="topbar-in">
-    <a class="logo" href="/" aria-label="StarryAnn, home">STARRY<span>ANN</span><i aria-hidden="true">✦</i></a>
+    <a class="logo" href="/play" aria-label="StarryAnn, home">STARRY<span>ANN</span><i aria-hidden="true">✦</i></a>
     <nav class="menu" aria-label="Main menu">
       <a href="/anime-art-portfolio" aria-current="page">PORTFOLIO</a>
-      <a href="/commission-prices">PRICES</a>
+      <a href="/commission-prices">COMMISSION</a>
       <a href="/commission-rules">TOS</a>
-      <a href="/commission-faq">FAQ</a>
       <a href="/client-reviews">REVIEWS</a>
       <a href="/about-starryann">ABOUT</a>
     </nav>
-    <a class="btn" href="/order-commission">ORDER <i class="tri" aria-hidden="true"></i></a>
+    <a href="/commission-prices" class="btn">ORDER <i class="tri" aria-hidden="true"></i></a>
   </div>
 </header>
 
 <main id="main">
-  <section class="page-hero">
+  <section class="page-top">
     <div class="wrap">
-      <p class="player">★ WORLD MAP</p>
       <h1>Anime art portfolio</h1>
-      <p class="intro">Character illustrations with full backgrounds and eye banners for VTuber and streamer headers. Live2D samples will join this map once they're ready.</p>
     </div>
   </section>
 
-  <section class="stage tight" aria-labelledby="select-stage">
+  <section class="stage tight" aria-label="All artwork">
     <div class="wrap">
-      <h2 class="stage-title" id="select-stage"><b><i class="tri" aria-hidden="true"></i></b>SELECT STAGE</h2>
-      <p class="stage-lead">Tap any piece to see it bigger.</p>
-      <div class="stage-filter" data-stage-filter="all-stages" role="group" aria-label="Filter artwork" hidden>
-        <button type="button" data-pick="all" aria-pressed="true">ALL</button>
-        <button type="button" data-pick="illustration" aria-pressed="false">ILLUSTRATION</button>
-        <button type="button" data-pick="eye-banner" aria-pressed="false">EYE BANNER</button>
+      <div class="filter-dock">
+        <div class="stage-filter" data-stage-filter="all-stages" role="group" aria-label="Filter artwork by category" hidden>
+          <button type="button" data-pick="all" aria-pressed="true">ALL</button>
+          <button type="button" data-pick="illustration" aria-pressed="false">ILLUSTRATION</button>
+          <button type="button" data-pick="eye-banner" aria-pressed="false">EYE BANNER</button>
+          <button type="button" data-pick="live2d" aria-pressed="false">LIVE2D</button>
+        </div>
       </div>
       <div class="stage-grid" id="all-stages">
         <figure class="stage-card wide" data-kind="illustration">
@@ -134,6 +132,10 @@
           </button>
           <figcaption><b>STAGE 11 · STARRYANN</b><span>EYE BANNER</span></figcaption>
         </figure>
+        <figure class="stage-card wide empty" data-kind="live2d" hidden>
+          <div class="loading-slot"><strong>NO SAMPLE YET</strong><p>Live2D and chibi Live2D samples will appear here soon.</p></div>
+          <figcaption><b>STAGE ?? · LIVE2D</b><span>LOADING…</span></figcaption>
+        </figure>
       </div>
     </div>
   </section>
@@ -144,27 +146,27 @@
         <p class="blink">PRESS START</p>
         <h2 id="ready">Want your character on the next stage?</h2>
       </div>
-      <a class="btn" href="https://ko-fi.com/starryann" target="_blank" rel="noopener">ORDER ON KO-FI <i class="tri" aria-hidden="true"></i></a>
+      <a class="btn" href="/commission-prices">ORDER <i class="tri" aria-hidden="true"></i></a>
     </div>
   </section>
 </main>
 
 <dialog class="viewer" id="viewer" aria-label="Artwork viewer">
-  <div class="viewer-bar"><span data-viewer-title></span><button type="button" data-viewer-close>CLOSE ✕</button></div>
+  <div class="viewer-bar"><span data-viewer-title></span><div class="viewer-nav"><button type="button" class="dim" data-viewer-prev><i class="tri back" aria-hidden="true"></i> PREV</button><button type="button" class="dim" data-viewer-next>NEXT <i class="tri" aria-hidden="true"></i></button><button type="button" data-viewer-close>CLOSE ✕</button></div></div>
   <img alt="" width="1600" height="900">
 </dialog>
 
 <footer class="site-foot">
   <div class="wrap">
-    <p>© 2026 StarryAnn</p>
+    <p>© StarryAnn · All art drawn by hand, no generative AI</p>
     <ul class="foot-links">
-      <li><span title="Link coming soon">VGEN</span></li>
       <li><a href="https://ko-fi.com/starryann" target="_blank" rel="noopener">KO-FI</a></li>
-      <li><span title="Link coming soon">X</span></li>
-      <li><span title="Link coming soon">DISCORD</span></li>
+      <li><a href="https://x.com/StarryAnn__" target="_blank" rel="noopener">X</a></li>
+      <li><a href="https://discord.com/users/1294194698499526693" target="_blank" rel="noopener">DISCORD</a></li>
     </ul>
   </div>
 </footer>
-<script src="arcade.js" defer></script>
+<a class="cocoa" href="https://ko-fi.com/starryann" target="_blank" rel="noopener"><span aria-hidden="true">♡</span> BUY ME CHOCOLATTE</a>
+<script src="js/arcade.js" defer></script>
 </body>
 </html>

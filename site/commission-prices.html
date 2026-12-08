@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Anime Illustration &amp; Live2D Commission Prices · StarryAnn</title>
-<meta name="description" content="StarryAnn's commission prices in USD: anime illustration from $70, eye banner from $45, Live2D model from $100 and chibi Live2D model from $200.">
+<meta name="description" content="Build your order with StarryAnn's commission price calculator: anime illustration from $70, eye banner from $45, Live2D from $100, chibi Live2D from $200 (USD).">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Anime Illustration &amp; Live2D Commission Prices · StarryAnn">
 <meta property="og:description" content="Anime illustration from $70, eye banner from $45, Live2D model from $100, chibi Live2D from $200.">
@@ -21,115 +21,100 @@
 <a class="skip" href="#main">SKIP TO CONTENT</a>
 <header class="topbar">
   <div class="topbar-in">
-    <a class="logo" href="/" aria-label="StarryAnn, home">STARRY<span>ANN</span><i aria-hidden="true">✦</i></a>
+    <a class="logo" href="/play" aria-label="StarryAnn, home">STARRY<span>ANN</span><i aria-hidden="true">✦</i></a>
     <nav class="menu" aria-label="Main menu">
       <a href="/anime-art-portfolio">PORTFOLIO</a>
-      <a href="/commission-prices" aria-current="page">PRICES</a>
+      <a href="/commission-prices" aria-current="page">COMMISSION</a>
       <a href="/commission-rules">TOS</a>
-      <a href="/commission-faq">FAQ</a>
       <a href="/client-reviews">REVIEWS</a>
       <a href="/about-starryann">ABOUT</a>
     </nav>
-    <a class="btn" href="/order-commission">ORDER <i class="tri" aria-hidden="true"></i></a>
+    <a href="/commission-prices" class="btn">ORDER <i class="tri" aria-hidden="true"></i></a>
   </div>
 </header>
 
 <main id="main">
-  <section class="page-hero">
+  <div class="promo" data-promo hidden>
+    <strong class="blink" data-promo-title></strong>
+    <span data-promo-note></span>
+  </div>
+
+  <section class="page-top">
     <div class="wrap">
-      <p class="player">★ HIGH SCORE MENU</p>
-      <h1>Commission prices</h1>
-      <p class="intro">Starting prices in USD, the same as on StarryAnn's Ko-fi. The final price depends on what you ask for.</p>
-      <div class="start-row">
-        <a class="btn" href="https://ko-fi.com/starryann" target="_blank" rel="noopener">ORDER ON KO-FI <i class="tri" aria-hidden="true"></i></a>
-        <span class="comms blink" data-comms>COMMS: OPEN</span>
-      </div>
+      <h1>Build your order</h1>
     </div>
   </section>
 
-  <section class="stage" aria-label="Services">
-    <div class="wrap service-list">
-      <article class="service">
-        <div class="service-art">
-          <img src="gallery/belethrindou-anime-illustration-800.jpg"
-               srcset="gallery/belethrindou-anime-illustration-800.jpg 800w, gallery/belethrindou-anime-illustration-1600.jpg 1600w"
-               sizes="(max-width: 980px) 100vw, 560px" width="800" height="450"
-               alt="Anime illustration of Belethrindou, a horned demon boy bound in chains holding blue fire in a purple gothic cathedral">
+  <section class="stage tight" aria-label="Commission price calculator">
+    <div class="wrap">
+      <noscript>
+        <div class="loading-slot"><strong>CALCULATOR NEEDS JAVASCRIPT</strong><p>Starting prices: Anime Illustration $70, Eye Banner $45, Live2D Model $100, Chibi Live2D Model $200 (USD). See every option on <a href="https://ko-fi.com/starryann/commissions">StarryAnn's Ko-fi</a>.</p></div>
+      </noscript>
+      <form class="calc" id="calc" hidden>
+        <div class="calc-picks">
+          <fieldset class="calc-step">
+            <legend><b>1</b>PICK A SERVICE</legend>
+            <div class="pick-grid" data-services></div>
+          </fieldset>
+          <fieldset class="calc-step">
+            <legend><b>2</b>PICK A SIZE</legend>
+            <div class="pick-grid" data-sizes></div>
+            <label class="rig" data-rig hidden>
+              <input type="checkbox" name="rigging" aria-label="Add rigging for this size">
+              <span>Add rigging for this size</span>
+              <b data-rig-price></b>
+            </label>
+          </fieldset>
+          <div class="calc-step">
+            <h2><b>3</b>ADD-ONS</h2>
+            <ul class="addon-list" data-addons></ul>
+          </div>
         </div>
-        <div class="service-info">
-          <p class="service-rank">RANK 1ST</p>
-          <h2>Anime Illustration</h2>
-          <p class="service-price">$70+ <small>USD</small></p>
-          <div class="loading-slot"><strong>LOADING…</strong><p>The full list of what's included is still being written by StarryAnn.</p></div>
-          <p>Examples: Shybocchi, RosurinVT, Venomscales, Belethrindou and Vain in the <a href="/anime-art-portfolio">portfolio</a>.</p>
-        </div>
-      </article>
 
-      <article class="service">
-        <div class="service-art">
-          <img src="gallery/shybocchi-eye-banner-800.jpg"
-               srcset="gallery/shybocchi-eye-banner-800.jpg 800w, gallery/shybocchi-eye-banner-1600.jpg 1600w"
-               sizes="(max-width: 980px) 100vw, 640px" width="800" height="267" loading="lazy"
-               alt="VTuber eye banner of Shybocchi with sparkling teal eyes and floating bubbles">
-          <img src="gallery/hachimitsu-vespa-eye-banner-800.jpg" width="780" height="260" loading="lazy"
-               alt="VTuber eye banner of Hachimitsu Vespa with amber eyes, honeycomb, flowers and little bees">
-        </div>
-        <div class="service-info">
-          <p class="service-rank">RANK 2ND</p>
-          <h2>Eye Banner</h2>
-          <p class="service-price">$45+ <small>USD</small></p>
-          <div class="loading-slot"><strong>LOADING…</strong><p>The full list of what's included is still being written by StarryAnn.</p></div>
-          <p>Examples: Shybocchi, Hachimitsu Vespa, StarryAnn and Kittyko in the <a href="/anime-art-portfolio">portfolio</a>.</p>
-        </div>
-      </article>
+        <aside class="scoreboard" aria-labelledby="scoreboard-title">
+          <h2 id="scoreboard-title">SCOREBOARD</h2>
+          <ul class="score-lines" data-lines aria-live="polite"></ul>
+          <p class="score-total"><span>TOTAL</span><output data-total>$0</output></p>
+          <ul class="score-notes" data-notes></ul>
+          <a class="btn" href="https://ko-fi.com/starryann/commissions" target="_blank" rel="noopener">REQUEST ON KO-FI <i class="tri" aria-hidden="true"></i></a>
+        </aside>
+      </form>
 
-      <article class="service">
-        <div class="service-art">
-          <div class="loading-slot"><strong>NO SAMPLE YET</strong><p>Live2D model samples will be added here soon.</p></div>
+      <section class="included" aria-labelledby="included-title">
+        <div class="panel">
+          <h2 id="included-title">WHAT'S INCLUDED · <span data-included-name>ANIME ILLUSTRATION</span></h2>
+          <ul data-included></ul>
         </div>
-        <div class="service-info">
-          <p class="service-rank">RANK 3RD</p>
-          <h2>Live2D Model</h2>
-          <p class="service-price">$100+ <small>USD</small></p>
-          <div class="loading-slot"><strong>LOADING…</strong><p>The full list of what's included is still being written by StarryAnn.</p></div>
-        </div>
-      </article>
-
-      <article class="service">
-        <div class="service-art">
-          <div class="loading-slot"><strong>NO SAMPLE YET</strong><p>Chibi Live2D samples will be added here soon.</p></div>
-        </div>
-        <div class="service-info">
-          <p class="service-rank">RANK 4TH</p>
-          <h2>Chibi Live2D Model</h2>
-          <p class="service-price">$200+ <small>USD</small></p>
-          <div class="loading-slot"><strong>LOADING…</strong><p>The full list of what's included is still being written by StarryAnn.</p></div>
-        </div>
-      </article>
+      </section>
     </div>
   </section>
 
-  <section class="press-start" aria-labelledby="ready">
+  <section class="stage" aria-labelledby="game-rules">
     <div class="wrap">
-      <div>
-        <p class="blink">PRESS START</p>
-        <h2 id="ready">Picked your stage? Check the <a href="/commission-rules">ToS</a>, then order.</h2>
+      <h2 class="stage-title" id="game-rules"><b><i class="tri" aria-hidden="true"></i></b>GAME RULES</h2>
+      <p class="stage-lead">The short version. Please read the full terms before you request.</p>
+      <div class="rules-teaser">
+        <div class="panel"><h3>PAYMENT</h3><p>Work starts once your first payment is received.</p></div>
+        <div class="panel"><h3>TURNAROUND</h3><p>Art only: usually 14 to 20 days. Art with rigging or animation: 15 to 30 days. Exact timing depends on the queue.</p></div>
+        <div class="panel"><h3>REFUNDS</h3><p>No refunds.</p></div>
       </div>
-      <a class="btn" href="https://ko-fi.com/starryann" target="_blank" rel="noopener">ORDER ON KO-FI <i class="tri" aria-hidden="true"></i></a>
+      <a class="more" href="/commission-rules">READ THE FULL TOS <i class="tri" aria-hidden="true"></i></a>
     </div>
   </section>
 </main>
 
 <footer class="site-foot">
   <div class="wrap">
-    <p>© 2026 StarryAnn</p>
+    <p>© StarryAnn · All art drawn by hand, no generative AI</p>
     <ul class="foot-links">
-      <li><span title="Link coming soon">VGEN</span></li>
       <li><a href="https://ko-fi.com/starryann" target="_blank" rel="noopener">KO-FI</a></li>
-      <li><span title="Link coming soon">X</span></li>
-      <li><span title="Link coming soon">DISCORD</span></li>
+      <li><a href="https://x.com/StarryAnn__" target="_blank" rel="noopener">X</a></li>
+      <li><a href="https://discord.com/users/1294194698499526693" target="_blank" rel="noopener">DISCORD</a></li>
     </ul>
   </div>
 </footer>
+<a class="cocoa" href="https://ko-fi.com/starryann" target="_blank" rel="noopener"><span aria-hidden="true">♡</span> BUY ME CHOCOLATTE</a>
+<script src="js/arcade.js" defer></script>
+<script src="js/calculator.js" defer></script>
 </body>
 </html>

@@ -16,10 +16,17 @@ StarryAnn adalah artist, bukan programmer. Jelaskan setiap langkah dengan bahasa
 - Git 2.56 dan Python 3.13 terpasang lewat winget (4 Desember 2026). Node belum ada. Di sesi PowerShell lama, PATH mungkin belum memuat keduanya: Python ada di `C:\Users\HP\AppData\Local\Programs\Python\Python313\python.exe`, Git di `C:\Program Files\Git\cmd\git.exe`.
   - Pratinjau: `powershell -ExecutionPolicy Bypass -File alat\pratinjau.ps1` atau `python -I <folder skill>/references/pratinjau.py site` (http://localhost:8000/). Jalankan di latar belakang.
   - Gambar: `alat\siapkan-gambar.ps1` (System.Drawing), hasilnya JPG. Konversi ke WebP (misalnya dengan Pillow) dibahas di Tahap 6, dengan persetujuan artist.
-  - Cek SEO: `python -I <folder skill>/references/cek-seo.py site`. Per 4 Des 2026 yang tersisa hanya canonical, og:image, sitemap.xml, dan robots.txt, yang menunggu domain (Tahap 6/8) dan keputusan crawler AI.
+  - Cek SEO: `python -I <folder skill>/references/cek-seo.py site`. Per 8 Des 2026 yang tersisa hanya canonical, og:image, sitemap.xml, dan robots.txt, yang menunggu domain (Tahap 6/8) dan keputusan crawler AI, plus catatan header/footer "berbeda" yang berasal dari layar Arcade tanpa menu (disengaja).
+  - Pratinjau di aplikasi Claude: konfigurasi `starryann` di `.claude/launch.json` menjalankan `alat\pratinjau.ps1`.
 - Identitas commit lokal sementara: StarryAnn / starryann@localhost. Ganti sebelum push ke GitHub.
-- Menu, footer, dan status komisi disimpan di `alat/bagian/`. Setelah mengubahnya, jalankan `alat\rakit-halaman.ps1` (menyalin ke semua halaman dan memberi `aria-current`). Jangan memuat menu lewat JavaScript.
-- Link antarhalaman tanpa `.html` (`/commission-prices`, beranda `/`). Aset ditulis relatif (`blizzard.css`, `gallery/...`) supaya halaman tetap bergaya saat dibuka dengan klik dua kali; `404.html` memakai alamat absolut.
+- Menu, footer, tombol "Buy me chocolatte", dan status komisi disimpan di `alat/bagian/`. Setelah mengubahnya, jalankan `alat\rakit-halaman.ps1` (menyalin ke semua halaman dan memberi `aria-current`). Jangan memuat menu lewat JavaScript. Layar Arcade (`site/index.html`) sengaja tanpa header dan footer.
+- Halaman: `/` = layar Arcade (`index.html`), `/play` = beranda, lalu `/anime-art-portfolio`, `/commission-prices`, `/commission-rules`, `/client-reviews`, `/about-starryann`. Logo menuju `/play`.
+- JavaScript di `site/js/`: `arcade.js` (semua halaman), `calculator.js` (halaman komisi; semua harga dan pengaturan promo ada di bagian atas file ini), `reviews.js` (halaman Reviews; alamat Apps Script di baris `REVIEWS_ENDPOINT`).
+- Ulasan klien: sumbernya `bahan/ulasan.json` (`teks`, `bulan`, `tag`, `anonymized`). Jalankan `alat\rakit-ulasan.ps1` untuk memasangnya ke `/play` dan `/client-reviews` dan menghitung ACHIEVEMENTS. Teks ulasan tidak boleh diubah. Per 8 Des 2026 file itu belum ada.
+- Form ulasan: kode Apps Script di `alat/apps-script-ulasan.gs`, dipasang Annie sendiri di Google Sheet-nya (Tahap 4).
+- Link layanan ke kalkulator memakai `/commission-prices#eye-banner` (bukan `?service=`), supaya lolos cek SEO.
+- Skrip PowerShell di `alat/` disimpan sebagai UTF-8 dengan BOM, karena PowerShell 5.1 salah membaca huruf khusus (★, ·) tanpa BOM.
+- Link antarhalaman tanpa `.html` (`/play`, `/commission-prices`, layar Arcade `/`). Aset ditulis relatif (`blizzard.css`, `gallery/...`) supaya halaman tetap bergaya saat dibuka dengan klik dua kali; `404.html` memakai alamat absolut.
 - Setiap `img` punya `width`, `height`, dan `alt`. Karya tetap tag `img` di HTML.
 
 ## Aturan isi

@@ -3,10 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>StarryAnn Client Reviews &amp; Commission Feedback</title>
-<meta name="description" content="Reviews from StarryAnn's commission clients for anime illustrations, VTuber eye banners and Live2D models, shared here only with each client's permission.">
+<title>Client Reviews &amp; Commission Feedback · StarryAnn</title>
+<meta name="description" content="Reviews from StarryAnn's commission clients for anime illustrations, VTuber eye banners and Live2D models, plus a form to leave your own review.">
 <meta property="og:type" content="website">
-<meta property="og:title" content="StarryAnn Client Reviews &amp; Commission Feedback">
+<meta property="og:title" content="Client Reviews &amp; Commission Feedback · StarryAnn">
 <meta property="og:description" content="Reviews from StarryAnn's commission clients.">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#070d2b">
@@ -21,64 +21,94 @@
 <a class="skip" href="#main">SKIP TO CONTENT</a>
 <header class="topbar">
   <div class="topbar-in">
-    <a class="logo" href="/" aria-label="StarryAnn, home">STARRY<span>ANN</span><i aria-hidden="true">✦</i></a>
+    <a class="logo" href="/play" aria-label="StarryAnn, home">STARRY<span>ANN</span><i aria-hidden="true">✦</i></a>
     <nav class="menu" aria-label="Main menu">
       <a href="/anime-art-portfolio">PORTFOLIO</a>
-      <a href="/commission-prices">PRICES</a>
+      <a href="/commission-prices">COMMISSION</a>
       <a href="/commission-rules">TOS</a>
-      <a href="/commission-faq">FAQ</a>
       <a href="/client-reviews" aria-current="page">REVIEWS</a>
       <a href="/about-starryann">ABOUT</a>
     </nav>
-    <a class="btn" href="/order-commission">ORDER <i class="tri" aria-hidden="true"></i></a>
+    <a href="/commission-prices" class="btn">ORDER <i class="tri" aria-hidden="true"></i></a>
   </div>
 </header>
 
 <main id="main">
-  <section class="page-hero">
+  <section class="page-top">
     <div class="wrap">
-      <p class="player">★ PLAYER REVIEWS</p>
       <h1>Client reviews</h1>
-      <p class="intro">Only real reviews from real clients go here, and only with their permission.</p>
+      <div class="cta-line">
+        <a class="btn ghost" href="#leave-review">WRITE A REVIEW <i class="tri" aria-hidden="true"></i></a>
+        <a class="btn" href="https://ko-fi.com/starryann/commissions" target="_blank" rel="noopener">REQUEST ON KO-FI <i class="tri" aria-hidden="true"></i></a>
+      </div>
     </div>
   </section>
 
   <section class="stage tight" aria-label="Reviews">
-    <div class="wrap stack">
-      <div class="review-grid">
-        <article class="review-slot">
-          <div class="stars" aria-hidden="true">★★★★★</div>
-          <h2 class="slot-name">SLOT 1 · EMPTY</h2>
-          <p>Waiting for the first player.</p>
-        </article>
-        <article class="review-slot">
-          <div class="stars" aria-hidden="true">★★★★★</div>
-          <h2 class="slot-name">SLOT 2 · EMPTY</h2>
-          <p>Waiting for the next player.</p>
-        </article>
-        <article class="review-slot">
-          <div class="stars" aria-hidden="true">★★★★★</div>
-          <h2 class="slot-name">SLOT 3 · EMPTY</h2>
-          <p>Waiting for the next player.</p>
-        </article>
+    <div class="wrap">
+<!-- reviews:achievements -->
+      <div class="achieve">
+        <h2>ACHIEVEMENTS UNLOCKED</h2>
+        <p class="total">TOTAL REVIEWS: <span data-review-total data-base="0">0</span></p>
+        <div class="loading-slot"><strong>LOADING…</strong><p>Achievements unlock once client reviews are added.</p></div>
       </div>
-      <div class="cta-line">
-        <a class="btn" href="https://ko-fi.com/starryann" target="_blank" rel="noopener">ORDER ON KO-FI <i class="tri" aria-hidden="true"></i></a>
+<!-- /reviews:achievements -->
+      <div class="review-wall" data-review-wall>
+<!-- reviews:all -->
+        <article class="review-slot"><div class="stars" aria-hidden="true">★★★★★</div><p class="slot-name">SLOT EMPTY</p><p>Reviews from real clients will show up here.</p></article>
+<!-- /reviews:all -->
       </div>
+    </div>
+  </section>
+
+  <section class="stage" id="leave-review" aria-labelledby="leave-title">
+    <div class="wrap">
+      <h2 class="stage-title" id="leave-title"><b><i class="tri" aria-hidden="true"></i></b>LEAVE A REVIEW</h2>
+      <p class="stage-lead">Commissioned Annie before? Tell other players how it went. Reviews show up here after Annie approves them.</p>
+      <form class="panel form-panel" id="review-form" novalidate>
+        <fieldset class="field">
+          <legend>RATING (REQUIRED)</legend>
+          <div class="rate" data-rate>
+            <input type="radio" name="rating" id="rate-1" value="1" required><label for="rate-1" aria-label="1 star">★</label>
+            <input type="radio" name="rating" id="rate-2" value="2"><label for="rate-2" aria-label="2 stars">★</label>
+            <input type="radio" name="rating" id="rate-3" value="3"><label for="rate-3" aria-label="3 stars">★</label>
+            <input type="radio" name="rating" id="rate-4" value="4"><label for="rate-4" aria-label="4 stars">★</label>
+            <input type="radio" name="rating" id="rate-5" value="5"><label for="rate-5" aria-label="5 stars">★</label>
+          </div>
+        </fieldset>
+        <div class="field">
+          <label for="review-name">NAME (OPTIONAL)</label>
+          <input type="text" id="review-name" name="name" maxlength="40" autocomplete="nickname">
+          <small>Leave it empty to post as an anonymous client.</small>
+        </div>
+        <div class="field">
+          <label for="review-text">YOUR REVIEW (REQUIRED)</label>
+          <textarea id="review-text" name="text" minlength="10" maxlength="600" required aria-describedby="review-count"></textarea>
+          <span class="counter" id="review-count" data-count>0 / 600</span>
+        </div>
+        <div class="trap" aria-hidden="true">
+          <label for="review-site">Leave this empty</label>
+          <input type="text" id="review-site" name="website" tabindex="-1" autocomplete="off">
+        </div>
+        <button type="submit" class="btn" data-submit>SUBMIT REVIEW</button>
+        <p class="form-msg" data-msg role="status"></p>
+      </form>
     </div>
   </section>
 </main>
 
 <footer class="site-foot">
   <div class="wrap">
-    <p>© 2026 StarryAnn</p>
+    <p>© StarryAnn · All art drawn by hand, no generative AI</p>
     <ul class="foot-links">
-      <li><span title="Link coming soon">VGEN</span></li>
       <li><a href="https://ko-fi.com/starryann" target="_blank" rel="noopener">KO-FI</a></li>
-      <li><span title="Link coming soon">X</span></li>
-      <li><span title="Link coming soon">DISCORD</span></li>
+      <li><a href="https://x.com/StarryAnn__" target="_blank" rel="noopener">X</a></li>
+      <li><a href="https://discord.com/users/1294194698499526693" target="_blank" rel="noopener">DISCORD</a></li>
     </ul>
   </div>
 </footer>
+<a class="cocoa" href="https://ko-fi.com/starryann" target="_blank" rel="noopener"><span aria-hidden="true">♡</span> BUY ME CHOCOLATTE</a>
+<script src="js/arcade.js" defer></script>
+<script src="js/reviews.js" defer></script>
 </body>
 </html>
