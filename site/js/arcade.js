@@ -136,7 +136,7 @@
   });
 })();
 
-/* ---- BGM: a small "BGM" button, bottom right, music OFF until the visitor turns it on ----
+/* ---- BGM: a small "✦ STARLIGHT TUNES" button, bottom right, music OFF until the visitor turns it on ----
    To switch it on for the site: put the track in site/audio/ and fill in BGM_FILE (and BGM_CREDIT).
    Use only human-made music whose license allows use on a commercial website. */
 var BGM_FILE = "";      // e.g. "bgm.mp3" (inside site/audio/)
@@ -161,9 +161,9 @@ var BGM_CREDIT = "";    // e.g. "Music: Song Title by Composer (CC0)"
   function store(k, v) { try { sessionStorage.setItem(k, v); } catch (e) { /* private mode */ } }
   function read(k) { try { return sessionStorage.getItem(k); } catch (e) { return null; } }
   function show(on) {
-    btn.innerHTML = '<span aria-hidden="true">♪</span> BGM: ' + (on ? "ON" : "OFF");
+    btn.innerHTML = '<span aria-hidden="true">✦</span> STARLIGHT TUNES: ' + (on ? "ON" : "OFF");
     btn.setAttribute("aria-pressed", on ? "true" : "false");
-    btn.setAttribute("aria-label", "Background music " + (on ? "on" : "off") + (BGM_CREDIT ? ". " + BGM_CREDIT : ""));
+    btn.setAttribute("aria-label", "Starlight tunes, background music, " + (on ? "on" : "off") + (BGM_CREDIT ? ". " + BGM_CREDIT : ""));
   }
   function play() {
     if (!audio.src) audio.src = src;

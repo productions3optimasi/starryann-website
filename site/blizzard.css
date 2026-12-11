@@ -214,7 +214,7 @@ a:hover { color: var(--snow); }
   color: var(--snow); background: var(--panel-deep); border: 3px solid var(--ice); box-shadow: 3px 3px 0 var(--drop);
   padding: 9px 10px; min-height: 36px; display: inline-flex; align-items: center; gap: 6px;
 }
-.bgm-btn span { color: var(--ice); font-size: 12px; }
+.bgm-btn span { color: var(--star); font-size: 12px; }
 .bgm-btn[aria-pressed="true"] { color: var(--night); background: var(--ice); }
 .bgm-btn[aria-pressed="true"] span { color: var(--night); }
 .bgm-btn:hover { border-color: var(--star); }
