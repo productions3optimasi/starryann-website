@@ -18,11 +18,13 @@ Website portofolio dan jalur order komisi StarryAnn (ilustrasi anime, eye banner
 | `site/blizzard.css` | Semua tampilan (warna, huruf, tata letak) |
 | `site/js/arcade.js` | Dipakai semua halaman: jejak bintang di kursor, sapaan Annie, nama PLAYER ONE, filter galeri, tampilan besar karya |
 | `site/js/calculator.js` | Kalkulator di halaman komisi. Semua harga (termasuk rigging dan VBridger per layanan) dan pengaturan promo ada di bagian atas file ini |
+| `site/js/ulasan-data.js` | 13 ulasan klien, disalin kata per kata dari `bahan/ulasan.json`. Dibuat oleh `alat/rakit-ulasan.ps1`, jangan diubah dengan tangan |
+| `site/js/ulasan.js` | Menampilkan 3 ulasan pilihan di beranda, semua ulasan dan papan ACHIEVEMENTS (dihitung otomatis dari tag) di halaman Reviews |
 | `site/js/reviews.js` | Form ulasan dan ulasan yang sudah disetujui dari Google Sheet |
 | `bahan/` | File karya asli dan `ulasan.json`. Tidak ikut tayang dan tidak masuk git |
 | `alat/` | Alat bantu yang dijalankan Claude Code, tidak ikut tayang |
 | `alat/bagian/` | Sumber menu atas (`header.html`), bagian bawah (`footer.html`), tombol tip (`cokelat.html`), dan status komisi (`status-komisi.txt`) |
-| `alat/rakit-ulasan.ps1` | Memasang ulasan dari `bahan/ulasan.json` ke beranda dan halaman Reviews, dan menghitung papan ACHIEVEMENTS |
+| `alat/rakit-ulasan.ps1` | Membuat `site/js/ulasan-data.js` dari `bahan/ulasan.json` (teks disalin apa adanya) |
 | `alat/apps-script-ulasan.gs` | Kode untuk Google Sheet "StarryAnn Reviews" milik Annie (form ulasan, dipasang di Tahap 4) |
 | `starryann.zip` | Paket lama yang sudah ada di folder ini sebelumnya. Dibiarkan apa adanya |
 
@@ -58,11 +60,11 @@ Contoh perintah yang bisa diketik:
 - Menu, footer, atau tombol tip: diubah di `alat/bagian/` lalu dirakit ulang, jangan diedit langsung di tiap halaman.
 - Harga: "ubah harga Eye Banner jadi $50". Harga di kalkulator ada di `site/js/calculator.js` (daftar `PRICES`). Harga mulai juga tertulis di papan HIGH SCORE MENU di `site/play.html` dan di catatan tanpa-JavaScript di `site/commission-prices.html`, jadi ketiganya diganti bersama.
 - Promo: "ganti promo jadi NEW YEAR SALE 20% sampai 10 Januari 2027" atau "matikan promo". Diatur di `PROMO` di bagian atas `site/js/calculator.js` (persen 0 = mati). Promo juga mati sendiri setelah tanggal berakhir. Harga di Ko-fi tidak ikut berubah, jadi potongan diterapkan Annie saat konfirmasi harga.
-- Ulasan: simpan `bahan/ulasan.json`, lalu minta "pasang ulasan dari ulasan.json". Claude menjalankan `alat\rakit-ulasan.ps1`. Ulasan pilihan di beranda: nomor 1, 8, dan 10 (diganti di baris `$Pilihan` di skrip itu).
+- Ulasan: simpan `bahan/ulasan.json`, lalu minta "pasang ulasan dari ulasan.json". Claude menjalankan `alat\rakit-ulasan.ps1`. Ulasan pilihan di beranda: nomor 1, 8, dan 10 (diganti dengan `-Pilihan 1,8,10` saat menjalankan skrip). Data ulasan ditanam di file JavaScript, tanpa fetch, jadi tetap muncul saat halaman dibuka dengan klik dua kali.
 - Karya baru: "tambahkan karya baru dari bahan/NamaFile.png ke portfolio, jenisnya eye banner". Gambar diperkecil dengan `alat\siapkan-gambar.ps1` dan wajib diberi teks alternatif.
 
 ## Yang ditandai "LOADING…" atau "SLOT EMPTY" di web
-Kotak bergaris putus-putus adalah bagian yang bahannya belum ada: ulasan klien (menunggu `bahan/ulasan.json`) dan contoh Live2D. Isinya tidak dikarang.
+Kotak bergaris putus-putus adalah bagian yang bahannya belum ada: contoh Live2D. Isinya tidak dikarang.
 
 ## Form ulasan
 Form di halaman Reviews sudah tampil, tapi tombolnya bertulisan "REVIEW FORM OPENS SOON" sampai Google Sheet dan Apps Script milik Annie siap (Tahap 4). Setelah siap, alamat web app ditempel di baris `REVIEWS_ENDPOINT` di `site/js/reviews.js`. Alamat itu bukan kunci rahasia.

@@ -41,7 +41,7 @@ Saat diminta "Baca BLUEPRINT.md lalu bangun websitenya" (atau "bangun halaman pe
 | Ulasan | REVIEWS | Judul halaman saja, tombol WRITE A REVIEW ▸, papan ACHIEVEMENTS UNLOCKED, semua ulasan (bagian 4b), lalu form LEAVE A REVIEW (bagian 5) | REQUEST ON KO-FI ▸ | starryann client reviews |
 | Tentang | ABOUT | Judul halaman saja, lalu Annie di kiri dan kartu "PLAYER PROFILE": perkenalan dari Annie (bagian 6), lalu baris CLASS Illustrator, LANGUAGE ENG, PRONOUNS she/her, STATUS comms open (dari bio Ko-fi) | REQUEST ON KO-FI ▸ | about starryann illustrator |
 
-Alamat halaman (nama file): `/` (layar Arcade, `index.html`), `/play` (beranda Pixel Blizzard, `play.html`), `/anime-art-portfolio`, `/commission-prices`, `/commission-rules`, `/client-reviews`, `/about-starryann`.
+Alamat halaman (nama file): `/` (layar Arcade), `/play` (beranda Pixel Blizzard), `/anime-art-portfolio`, `/commission-prices`, `/commission-rules`, `/client-reviews`, `/about-starryann`.
 
 Semua halaman selain layar Arcade memakai header dan footer yang sama persis. Halaman dalam (Portfolio, ToS, About) dibuka langsung dengan judul halaman, tanpa hero atau paragraf pembuka.
 
@@ -63,15 +63,13 @@ Semua dari https://ko-fi.com/starryann/commissions per 5 Desember 2026, dalam US
 **Live2D Model (mulai $100)**
 - Model art: Bust up $100, Half body $200, Full body $300
 - Rigging (opsional, ditambahkan ke model art): Bust up $100, Half body $200, Full body $300
-- VBridger (opsional, centang di samping Add Rigging): $300 (ditambahkan Annie, 11 Desember 2026)
 - Yang didapat: PNG dan JPG resolusi tinggi, ekspresi gratis (Happy, Sad, Angry), commercial use untuk streaming, file MOC3 siap pakai di VTube Studio (kalau ambil rigging), revisi tanpa batas selama konsep atau sketsa yang disetujui tidak diubah, desain showcase gratis
 - Add-ons (harga mulai): Extra Expression +$20, Extra Toggles +$30, Extra Outfit +$70, Extra Pet +$50
 
 **Chibi Live2D Model (mulai $200)**
 - Full body model art only $200, full model art + rigging $400
 - Yang didapat: sama dengan Live2D Model
-- VBridger (opsional, centang di samping Add Rigging): $100
-- Add-ons (harga mulai): Extra Expression $20, Extra Toggles $30, Extra Outfit $70, Extra Pet $50
+- Add-ons (harga mulai): Extra Expression $20, Extra Toggles $30, Extra Outfit $70, Extra Pet $50, VBridger $100
 
 **Aturan order (ToS, berlaku semua layanan, dari Ko-fi dan Annie, 8 Desember 2026)**
 1. Sebelum order: kirim referensi yang detail atau konsep yang jelas. Order lewat Ko-fi.
@@ -88,7 +86,6 @@ Teks publik ToS ditulis ulang dalam bahasa Inggris yang rapi tanpa mengubah arti
 13 ulasan bintang 5 dari riwayat pesanan Annie (Sep sampai Nov 2026), disalin kata per kata dari screenshot ke `bahan/ulasan.json` (teks, bulan, tag). Jangan mengubah, memperpendek, atau membetulkan ejaan ulasan. Nama klien tidak tampil di screenshot, jadi label kartu cukup "CLIENT · [BULAN TAHUN]"; ulasan yang ditandai `anonymized` memakai "ANONYMOUS CLIENT". Nama platform asal tidak dicantumkan.
 - Beranda (PLAYER REVIEWS): 3 ulasan terbaik, yaitu ulasan nomor 1, 8, dan 10 di `ulasan.json` ("Working with Ann was an absolute delight!...", "I highly recommend working with Ann for any art commissions you may want!...", "Always a pleasure to commission Starry Ann!..."), link "ALL 13 REVIEWS ▸" ke `/client-reviews`.
 - Halaman Reviews: semua 13 ulasan dalam kolom bertingkat, dan di atasnya papan "ACHIEVEMENTS UNLOCKED" yang menghitung tag dari semua ulasan (Amazing skills 13/13, Professional 12/13, Clear communication 12/13, On time delivery 11/13, Proactive updates 11/13, Very responsive 11/13, Great value 10/13, Above and beyond 10/13, Attentive to details 9/13, Receptive to feedback 8/13). Angka dihitung otomatis dari `ulasan.json`, bukan ditulis tangan.
-- Status 8 Desember 2026: file `bahan/ulasan.json` belum ada di folder proyek. Kartu ulasan tampil sebagai SLOT EMPTY sampai file itu dimasukkan, lalu dipasang dengan `alat\rakit-ulasan.ps1`.
 
 ## 5. Fitur dan jalur order
 | Fitur | Keterangan | Perlu simpan data? |
@@ -98,13 +95,13 @@ Teks publik ToS ditulis ulang dalam bahasa Inggris yang rapi tanpa mengubah arti
 | Pintasan "Buy me chocolatte" | Tombol kecil "♡ BUY ME CHOCOLATTE" menempel di kiri bawah layar di semua halaman, membuka https://ko-fi.com/starryann (halaman tip Ko-fi). Tidak menutupi tombol lain di HP. | Tidak |
 | Maskot menyapa | Annie (file `bahan/Starryann png.png`, latar transparan) dengan gelembung kata. Setiap diklik, Annie melompat kecil dan kalimatnya berganti berurutan. Layar Arcade: "OH?? A VISITOR!! HIIII! 💕" → "Come on in, Cutie! 😍" → "Make yourself at home 🥰". Beranda: Annie hanya di sisi kanan hero, berdiri menempel di sudut kanan bawah bingkai karya Shybocchi, gelembung di atas kepalanya: "Hi! Annie here! ⋆˙⟡" → "On the hunt for some pretty art?" → "Need a hand? I've gotchu!". Di HP Annie pindah ke bawah bingkai supaya tidak menutupi karya. Maskot berupa tombol dengan label aksesibel. | Tidak |
 | Jejak bintang di kursor | Saat kursor bergerak, muncul bintang kecil ✦ kuning bercahaya biru yang jatuh pelan lalu hilang (sekitar 0,9 detik, paling banyak 15 bintang sekaligus, hanya muncul setelah kursor bergerak lebih dari sekitar 20 px). Aktif di SEMUA halaman (Arcade, beranda, Portfolio, Commission, ToS, Reviews, About) lewat satu file `arcade.js`, mati di layar sentuh dan untuk pengunjung yang memilih kurangi gerakan (`prefers-reduced-motion`). Tidak menghalangi klik. | Tidak |
-| Kalkulator komisi | Di halaman komisi. Langkah: 1 pilih layanan, 2 pilih ukuran (tiap ukuran satu baris: nama kiri, harga kanan; Live2D dan Chibi Live2D punya dua centang berdampingan: "Add Rigging" sesuai ukuran dan "VBridger"), 3 add-ons dengan tombol − dan + per item. Panel "SCOREBOARD" menampilkan rincian dan TOTAL yang langsung berubah. Di bawahnya, kotak WHAT'S INCLUDED berganti isi sesuai layanan yang dipilih (isi dari bagian 4 untuk keempat layanan). Halaman bisa dibuka dengan layanan terpilih lewat alamat `/commission-prices#illustration`, `#eye-banner`, `#live2d`, atau `#chibi-live2d` (bentuk lama `?service=...` tetap dipahami). Kalau ada add-on "start from", tampil catatan bahwa total akhir bisa lebih tinggi. Selalu ada kalimat bahwa harga final dikonfirmasi Annie di Ko-fi, dan waktu pengerjaan "depending on the queue". Tombol REQUEST ON KO-FI. Semua angka dari bagian 4, ditaruh dalam satu daftar data di `calculator.js` supaya mudah diganti. | Tidak |
-| Galeri "SELECT STAGE" | Filter ALL / ILLUSTRATION / EYE BANNER (tambah LIVE2D kalau karyanya ada), kartu bergeser dengan bayangan biru saat disentuh kursor. Kartu kecil 3 per baris (2 di tablet, 1 di HP): ilustrasi 16:9, eye banner 3:1 dengan ukuran sama semua. Beranda: 3 ilustrasi + 3 eye banner | Tidak |
-| Papan "HIGH SCORE MENU" | Harga mulai 4 layanan bergaya papan skor arcade di beranda. Nama layanan adalah link ke halaman komisi dengan layanan itu langsung terpilih (`#illustration` dan seterusnya). Kalimat di bawahnya: "Sizes, add-ons and rules on the Commission page." | Tidak |
+| Kalkulator komisi | Di halaman komisi. Langkah: 1 pilih layanan, 2 pilih ukuran (Live2D ada centang tambah rigging sesuai ukuran), 3 add-ons dengan tombol − dan + per item. Panel "SCOREBOARD" menampilkan rincian dan TOTAL yang langsung berubah. Di bawahnya, kotak WHAT'S INCLUDED berganti isi sesuai layanan yang dipilih (isi dari bagian 4 untuk keempat layanan). Halaman bisa dibuka dengan layanan terpilih lewat alamat `/commission-prices?service=illustration|eye-banner|live2d|chibi-live2d`. Kalau ada add-on "start from", tampil catatan bahwa total akhir bisa lebih tinggi. Selalu ada kalimat bahwa harga final dikonfirmasi Annie di Ko-fi, dan waktu pengerjaan "depending on the queue". Tombol REQUEST ON KO-FI. Semua angka dari bagian 4, ditaruh dalam satu daftar data di `calculator.js` supaya mudah diganti. | Tidak |
+| Galeri "SELECT STAGE" | Filter ALL / ILLUSTRATION / EYE BANNER (tambah LIVE2D kalau karyanya ada), kartu bergeser dengan bayangan biru saat disentuh kursor | Tidak |
+| Papan "HIGH SCORE MENU" | Harga mulai 4 layanan bergaya papan skor arcade di beranda. Nama layanan adalah link ke halaman komisi dengan layanan itu langsung terpilih (`?service=...`). Kalimat di bawahnya: "Sizes, add-ons and rules on the Commission page." | Tidak |
 | Status komisi | Teks berkedip "COMMS: OPEN" di samping tombol utama, diganti di satu tempat | Tidak |
 | Promo otomatis | Satu pengaturan promo di `calculator.js`: nama, persen, dan tanggal berakhir (contoh sementara: WINTER SALE, 25%, sampai 31 Desember 2026, menunggu keputusan Annie). Diskon HANYA untuk base price (ukuran/tier). Rigging dan semua add-on tetap harga normal. Saat promo aktif: banner kuning berkedip di atas halaman komisi ("★ WINTER SALE · 25% OFF" dan "Base price only · add-ons & rigging at normal price · until 31 Dec 2026"), harga mulai dan harga ukuran tampil dicoret dengan harga promo di sebelahnya, SCOREBOARD menampilkan baris potongan "WINTER SALE −25% (base price)", dan catatan "Mention the WINTER SALE when you request on Ko-fi so Annie applies it to your quote." Promo mati sendiri setelah tanggal berakhir, atau dengan mengisi persen 0. Harga dengan sen ditulis 2 angka desimal ($52.50). Harga di Ko-fi tidak ikut berubah, jadi Annie menerapkan potongan saat konfirmasi harga. | Tidak |
 | Form ulasan klien | Di bawah halaman Reviews: rating bintang 1 sampai 5 (wajib), nama (opsional; kosong = anonim), teks ulasan (wajib, 10 sampai 600 karakter, ada penghitung karakter), tombol SUBMIT REVIEW. Setelah terkirim tampil "Thank you! It'll appear on this page once Annie approves it." Ada kolom jebakan tersembunyi (honeypot) untuk menangkal bot, dan teks ulasan selalu ditampilkan sebagai teks biasa, bukan HTML. | Ya, di Google Sheet milik Annie |
-| Alur persetujuan ulasan | Ulasan baru masuk sebagai baris baru di Google Sheet "StarryAnn Reviews" (kolom: waktu, rating, nama, teks, approved). Annie mencentang kolom `approved` untuk ulasan yang mau ditampilkan. Halaman Reviews (dan papan ACHIEVEMENTS) mengambil ulasan yang sudah disetujui lewat Google Apps Script yang diterbitkan sebagai web app, lalu menampilkannya di bawah 13 ulasan dari `ulasan.json`. Kalau pengambilan gagal, 13 ulasan dari `ulasan.json` tetap tampil. Ulasan dari form tidak punya tag, jadi tidak ikut menambah hitungan ACHIEVEMENTS; papan hanya menambah jumlah total ulasan. Kode Apps Script sudah disiapkan di `alat/apps-script-ulasan.gs`. | Ya, di Google Sheet milik Annie |
+| Alur persetujuan ulasan | Ulasan baru masuk sebagai baris baru di Google Sheet "StarryAnn Reviews" (kolom: waktu, rating, nama, teks, approved). Annie mencentang kolom `approved` untuk ulasan yang mau ditampilkan. Halaman Reviews (dan papan ACHIEVEMENTS) mengambil ulasan yang sudah disetujui lewat Google Apps Script yang diterbitkan sebagai web app, lalu menampilkannya di bawah 13 ulasan dari `ulasan.json`. Kalau pengambilan gagal, 13 ulasan dari `ulasan.json` tetap tampil. Ulasan dari form tidak punya tag, jadi tidak ikut menambah hitungan ACHIEVEMENTS; papan hanya menambah jumlah total ulasan. | Ya, di Google Sheet milik Annie |
 | Jalur order | Semua tombol order mengarah ke https://ko-fi.com/starryann/commissions | Tidak, order masuk di Ko-fi |
 
 ## 6. Gaya visual
@@ -123,12 +120,12 @@ Teks publik ToS ditulis ulang dalam bahasa Inggris yang rapi tanpa mengubah arti
 ## 7. Bahan
 | Bahan | Status | Lokasi file |
 |---|---|---|
-| Karya Tampil | Ada (ilustrasi dan eye banner; Live2D belum ada) | folder `bahan/`: Shybocchi - Anime Illustration, RosurinVT, 261030-ANIMEILLUST-VENOMSCALES, ANIMEILLUST-VENOMSCALES, 260929-ANIMEILLUST-BELETHRINDOU, Vain - Anime Illustration, Shybocchi - Eye Banner, Starryann - Eye Banner, STARRYANN_S EYEBANNER, eye-hachimitsuvespa, eye-kittyko (sebagian .png, sebagian .jpg). Versi web ada di `site/gallery/` |
-| Maskot | Ada | `bahan/Starryann png.png` (latar transparan), versi web `site/gallery/starryann-wolf-mascot.png` |
+| Karya Tampil | Ada (ilustrasi dan eye banner; Live2D belum ada) | folder `bahan/`: Shybocchi - Anime Illustration.jpg, RosurinVT.jpg, 261030-ANIMEILLUST-VENOMSCALES.jpg, ANIMEILLUST-VENOMSCALES.jpg, 260929-ANIMEILLUST-BELETHRINDOU.jpg, Vain - Anime Illustration.jpg, Shybocchi - Eye Banner.jpg, Starryann - Eye Banner.jpg, STARRYANN_S EYEBANNER.jpg, eye-hachimitsuvespa.jpg, eye-kittyko.jpg |
+| Maskot | Ada | `bahan/Starryann png.png` (latar transparan) |
 | Logo | Belum ada, pakai logo teks "STARRYANN✦" | belum ada |
 | Teks harga, add-ons, yang didapat, ToS | Ada | bagian 4 (dari Ko-fi) |
 | Cerita untuk halaman About | Ada, dari Annie | bagian 6 |
-| Ulasan klien | Ada di screenshot Annie, tapi `bahan/ulasan.json` belum ada di folder proyek (8 Des 2026) | `bahan/ulasan.json` (bagian 4b) |
+| Ulasan klien | Ada, 13 ulasan | `bahan/ulasan.json` (bagian 4b) |
 | Akun resmi | Ada | Ko-fi https://ko-fi.com/starryann · X https://x.com/StarryAnn__ · Discord https://discord.com/users/1294194698499526693 |
 
 ## 8. Teknologi dan tempat tayang
@@ -145,11 +142,11 @@ Teks publik ToS ditulis ulang dalam bahasa Inggris yang rapi tanpa mengubah arti
 ## 9. Rencana tahap
 | No | Tahap | Status |
 |---|---|---|
-| 1 | Menyiapkan proyek dan semua halaman | Selesai 4 Des 2026; dibangun ulang 8 Des 2026 sesuai blueprint versi 4, sudah di-commit, menunggu dicek artist |
-| 2 | Kerangka dan tampilan halaman lain | Selesai 8 Des 2026 (ikut pembangunan ulang), menunggu dicek artist |
-| 3 | Isi halaman | Sebagian: harga, ToS, About, karya sudah terpasang; 13 ulasan menunggu `bahan/ulasan.json` |
-| 4 | Fitur | Sebagian: layar Arcade, nama pemain, maskot, jejak bintang, kalkulator, promo, galeri, lightbox, tombol cokelat sudah jalan; form ulasan menunggu Google Sheet + Apps Script Annie |
-| 5 | Rapi di HP | Dicek cepat di 375 px (8 Des), belum dicek di HP asli |
+| 1 | Menyiapkan proyek dan semua halaman | Belum |
+| 2 | Kerangka dan tampilan halaman lain | Belum |
+| 3 | Isi halaman | Belum |
+| 4 | Fitur | Belum |
+| 5 | Rapi di HP | Belum |
 | 6 | SEO dasar dan kecepatan | Belum |
 | 7 | Tayang | Belum |
 | 8 | Domain | Belum |
@@ -162,32 +159,19 @@ Teks publik ToS ditulis ulang dalam bahasa Inggris yang rapi tanpa mengubah arti
 - 5 Desember 2026: semua order lewat Ko-fi; VGen tidak dicantumkan di web.
 - 5 Desember 2026: ditambah layar Arcade pembuka, maskot Annie yang menyapa saat diklik, jejak bintang di kursor, dan kalkulator komisi.
 - 5 Desember 2026: harga, add-ons, yang didapat, dan ToS diambil utuh dari halaman komisi Ko-fi.
-- 5 Desember 2026: judul beranda "StarryAnn's Art Arcade"; sapaan maskot dari Annie; halaman dalam dibuka langsung dengan judul.
 - 8 Desember 2026: promo otomatis hanya untuk base price; rigging dan add-ons tidak didiskon. Besaran dan tanggal promo masih contoh (25% sampai 31 Desember 2026).
 - 8 Desember 2026: form ulasan memakai Google Sheet + persetujuan Annie (bukan tampil langsung) supaya aman dari spam dan ulasan palsu, tanpa server sendiri.
 - 8 Desember 2026: 13 ulasan asli disalin dari screenshot Annie; 3 terbaik di beranda, semuanya di halaman Reviews.
 - 8 Desember 2026: FAQ dihapus; ToS diperbarui (antrean, revisi besar berbayar, satu aturan hak pakai, portofolio dan copyright license); isi Anime Illustration dari Annie; nama pemain di layar Arcade; pintasan Buy me chocolatte; klaim tanpa AI dikonfirmasi; link Discord diganti.
-- 8 Desember 2026 (teknis, diputuskan Claude Code): link layanan di HIGH SCORE MENU memakai `#eye-banner` dan seterusnya, bukan `?service=`, karena alat cek SEO menandai alamat berparameter sebagai masalah. Fungsinya sama, dan alamat `?service=` tetap dipahami kalkulator.
-- 8 Desember 2026 (teknis): ulasan dari `ulasan.json` dipasang langsung ke HTML oleh `alat\rakit-ulasan.ps1` (bukan dimuat JavaScript) supaya terbaca Google. Kalkulator digambar oleh JavaScript dari satu daftar harga di `calculator.js` sesuai bagian 5; tanpa JavaScript, halaman komisi menampilkan harga mulai dan link Ko-fi.
-- 8 Desember 2026 (teknis): halaman `commission-faq` dan `order-commission` dari versi 1 dihapus. Tombol ORDER di header menuju halaman komisi.
+- 5 Desember 2026: judul beranda "StarryAnn's Art Arcade"; sapaan maskot dari Annie; halaman dalam dibuka langsung dengan judul.
 
 ## 11. Catatan perubahan
+- 11 Desember 2026: BLUEPRINT.md proyek diganti dengan versi dari `starryann-terbaru.zip` atas permintaan Annie. `bahan/ulasan.json` (13 ulasan) disalin ke proyek; file karya tidak ditimpa.
+- 11 Desember 2026: ulasan klien dipasang. Data ditanam di `site/js/ulasan-data.js` (dibuat `alat/rakit-ulasan.ps1`, teks sama persis dengan `ulasan.json`, tanpa fetch). Beranda: ulasan 1, 8, 10 dan link "ALL 13 REVIEWS". Halaman Reviews: 13 ulasan (nomor 6 "ANONYMOUS CLIENT") dan ACHIEVEMENTS yang dihitung otomatis (Amazing skills 13/13 sampai Receptive to feedback 8/13). Form ulasan menunggu Google Sheet + Apps Script Annie. Dicek di pratinjau 1280 px dan 375 px.
+- 11 Desember 2026 (sudah ada di kode, belum di bagian 4/5): revisi Annie: panah ▸ kecil dan sejajar huruf; galeri kartu kecil 3 per baris (ilustrasi 16:9, eye banner 3:1 seragam), beranda 3 ilustrasi + 3 eye banner; pilihan ukuran satu baris; centang "Add Rigging" dengan "VBridger" di sebelahnya: Live2D Model $300 (baru), Chibi Live2D $100 (pindah dari add-on), tidak didiskon promo; label About sejajar. Link layanan tetap `#eye-banner` (bukan `?service=`) supaya lolos cek SEO; `?service=` tetap dipahami.
 - 4 Desember 2026: blueprint versi 1 dibuat dari desain kasar di chat. Belum ada kode.
-- 4 Desember 2026 (Tahap 1, blueprint versi 1): proyek disiapkan di `D:\STARRYANN\WEBSITE`, isi `PORTOFOLIO STARRYANN.zip` diekstrak ke `bahan/`, dibuat `README.md`, `CLAUDE.md`, `.gitignore`. 8 halaman + 404 dibangun di `site/`, 11 karya + maskot diperkecil (1600 px dan 800 px, JPG) lewat `alat/siapkan-gambar.ps1`. Git 2.56 dan Python 3.13 dipasang lewat winget atas persetujuan artist, lalu commit pertama. `cek-seo.py` dijalankan; sisa canonical, og:image, sitemap.xml, robots.txt menunggu domain.
-- 5 Desember 2026: blueprint versi 2: layar Arcade, maskot, jejak bintang, kalkulator, detail Ko-fi, link X dan Discord, VGen dihapus. Belum ada kode.
-- 5 Desember 2026: blueprint versi 3: revisi sapaan, posisi maskot, judul, perkenalan, Portfolio dengan lightbox, ToS, About, WHAT'S INCLUDED per layanan, link HIGH SCORE MENU. Belum ada kode.
 - 8 Desember 2026: ulasan klien ditambahkan (bagian 4b, `bahan/ulasan.json`).
 - 8 Desember 2026: form ulasan klien ditambahkan, tampil otomatis setelah disetujui Annie di Google Sheet.
-- 8 Desember 2026: blueprint versi 4 dengan revisi Annie tanggal 8 Desember.
-- 8 Desember 2026: website dibangun ulang sesuai blueprint versi 4:
-  - Halaman: `/` jadi layar Arcade (kabinet CSS, Annie menyapa, kolom PLAYER ONE, INSERT COIN dengan Enter/Spasi, Skip intro, h1 tersembunyi aman). Beranda pindah ke `/play`. Portfolio, ToS (7 kotak), Reviews, dan About ditulis ulang; halaman Komisi jadi kalkulator "Build your order". FAQ dan Order dihapus. 404 diperbarui.
-  - Menu baru: PORTFOLIO, COMMISSION, TOS, REVIEWS, ABOUT, ORDER ▸. Footer: "© StarryAnn · All art drawn by hand, no generative AI" + Ko-fi, X, Discord. Tombol "♡ BUY ME CHOCOLATTE" di kiri bawah semua halaman (sumber `alat/bagian/cokelat.html`).
-  - JavaScript: `site/js/arcade.js` (jejak bintang, maskot, nama pemain, filter galeri, lightbox PREV/NEXT/CLOSE/Esc/panah), `site/js/calculator.js` (daftar harga, promo WINTER SALE, SCOREBOARD, WHAT'S INCLUDED), `site/js/reviews.js` (form ulasan dan ulasan yang disetujui; alamat Apps Script masih kosong).
-  - Alat baru: `alat/rakit-ulasan.ps1` (memasang ulasan dan menghitung ACHIEVEMENTS dari `bahan/ulasan.json`, sudah diuji dengan data uji di folder sementara), `alat/apps-script-ulasan.gs` (kode untuk Google Sheet Annie). `alat/rakit-halaman.ps1` kini juga menyalin tombol cokelat.
-  - Dicek di pratinjau: semua halaman terbuka, alamat salah memberi 404, tidak ada geser ke samping di 375 px, kalkulator dihitung benar (contoh Live2D bust up + rigging + 2 pet = $275 setelah potongan base), filter dan lightbox jalan, nama pemain terbawa ke `/play` dan dibersihkan. `cek-seo.py`: sisa canonical, og:image, sitemap.xml, robots.txt (menunggu domain), dan header/footer "berbeda" karena layar Arcade memang tanpa menu.
-- 11 Desember 2026: revisi Annie:
-  - Panah ▸ diperkecil (0,5 x 0,625 em) dan diletakkan tepat di tengah tinggi huruf, di semua tombol, link, dan judul bagian.
-  - Galeri beranda dan halaman Portfolio jadi kartu kecil 3 per baris dengan bentuk seragam: ilustrasi 16:9, eye banner 3:1 (semua eye banner sama ukurannya). Beranda kini 3 ilustrasi (RosurinVT, Vain, Belethrindou) + 3 eye banner (Shybocchi, Hachimitsu Vespa, Kittyko); Venomscales Halloween dilepas dari beranda karena gambar tegak terpotong di kartu 16:9 (tetap ada di Portfolio, terlihat utuh saat diklik).
-  - Kalkulator: pilihan ukuran satu baris (nama dan harga). Centang rigging bertuliskan "Add Rigging", dengan centang "VBridger" di sebelahnya. VBridger Live2D Model $300 (baru); VBridger Chibi Live2D $100 dipindah dari daftar add-on ke centang ini. VBridger tidak didiskon promo. Contoh dicek: Live2D bust up + rigging + VBridger = $475 setelah potongan WINTER SALE.
-  - About: label CLASS, LANGUAGE, PRONOUNS, STATUS sejajar dengan isinya.
-  - Dicek di 1280 px dan 375 px: tidak ada geser ke samping. `cek-seo.py`: hasil sama seperti 8 Desember.
+- 8 Desember 2026: blueprint versi 4 dengan revisi Annie tanggal 8 Desember. Belum ada kode.
+- 5 Desember 2026: blueprint versi 3: revisi sapaan, posisi maskot, judul, perkenalan, Portfolio dengan lightbox, ToS, About, WHAT'S INCLUDED per layanan, link HIGH SCORE MENU. Belum ada kode.
+- 5 Desember 2026: blueprint versi 2: layar Arcade, maskot, jejak bintang, kalkulator, detail Ko-fi, link X dan Discord, VGen dihapus. Belum ada kode.
