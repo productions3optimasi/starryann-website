@@ -142,11 +142,11 @@ Teks publik ToS ditulis ulang dalam bahasa Inggris yang rapi tanpa mengubah arti
 ## 9. Rencana tahap
 | No | Tahap | Status |
 |---|---|---|
-| 1 | Menyiapkan proyek dan semua halaman | Belum |
-| 2 | Kerangka dan tampilan halaman lain | Belum |
-| 3 | Isi halaman | Belum |
-| 4 | Fitur | Belum |
-| 5 | Rapi di HP | Belum |
+| 1 | Menyiapkan proyek dan semua halaman | Selesai (4 Des, dibangun ulang 8 Des 2026) |
+| 2 | Kerangka dan tampilan halaman lain | Selesai (8 Des, revisi 11 Des 2026) |
+| 3 | Isi halaman | Selesai kecuali contoh Live2D (menunggu karya Annie) |
+| 4 | Fitur | Selesai 11 Des 2026 (form ulasan aktif; web app masih kode lama) |
+| 5 | Rapi di HP | Dicek di 375 px di pratinjau; belum dicek di HP asli |
 | 6 | SEO dasar dan kecepatan | Belum |
 | 7 | Tayang | Belum |
 | 8 | Domain | Belum |
