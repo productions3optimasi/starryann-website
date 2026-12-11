@@ -67,4 +67,6 @@ Contoh perintah yang bisa diketik:
 Kotak bergaris putus-putus adalah bagian yang bahannya belum ada: contoh Live2D. Isinya tidak dikarang.
 
 ## Form ulasan
-Form di halaman Reviews sudah tampil, tapi tombolnya bertulisan "REVIEW FORM OPENS SOON" sampai Google Sheet dan Apps Script milik Annie siap (Tahap 4). Setelah siap, alamat web app ditempel di baris `REVIEWS_ENDPOINT` di `site/js/reviews.js`. Alamat itu bukan kunci rahasia.
+Form di halaman Reviews aktif sejak 11 Des 2026. Ulasan masuk ke Google Sheet "REVIEW STARRYANN" milik Annie, tab "Reviews" (dibuat otomatis oleh Apps Script saat ulasan pertama masuk). Untuk menampilkan ulasan di web, centang kolom `approved` di baris itu. Ulasan yang disetujui tampil di bawah 13 ulasan lama dan menambah TOTAL REVIEWS.
+
+Alamat web app ada di baris `REVIEWS_ENDPOINT` di `site/js/reviews.js`. Alamat itu bukan kunci rahasia. Kalau kode Apps Script diubah, buat deployment baru (Deploy, Manage deployments, Edit, New version) supaya alamatnya tetap sama. Sebaiknya akses spreadsheet diatur "Restricted", karena web app sudah punya jalurnya sendiri.

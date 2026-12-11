@@ -1,7 +1,7 @@
 /* StarryAnn review form + approved reviews from Annie's Google Sheet.
    REVIEWS_ENDPOINT is the Google Apps Script web app address (not a secret).
    While it is empty, the form shows but explains that it isn't switched on yet. */
-var REVIEWS_ENDPOINT = "";
+var REVIEWS_ENDPOINT = "https://script.google.com/macros/s/AKfycbwxryaA32NKkcOt7v8EOMQgRSZg7FWAso_fEZub3Ry-sopfoRD9sAQfViDFRN1SFwkB-Q/exec";
 
 (function () {
   "use strict";
