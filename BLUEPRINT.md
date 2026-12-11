@@ -144,7 +144,7 @@ Teks publik ToS ditulis ulang dalam bahasa Inggris yang rapi tanpa mengubah arti
 |---|---|---|
 | 1 | Menyiapkan proyek dan semua halaman | Selesai (4 Des, dibangun ulang 8 Des 2026) |
 | 2 | Kerangka dan tampilan halaman lain | Selesai (8 Des, revisi 11 Des 2026) |
-| 3 | Isi halaman | Selesai kecuali contoh Live2D (menunggu karya Annie) |
+| 3 | Isi halaman | Selesai; video rigging Live2D menunggu diperkecil |
 | 4 | Fitur | Selesai 11 Des 2026 (form ulasan aktif; web app masih kode lama) |
 | 5 | Rapi di HP | Dicek di 375 px di pratinjau; belum dicek di HP asli |
 | 6 | SEO dasar dan kecepatan | Belum |
@@ -166,6 +166,7 @@ Teks publik ToS ditulis ulang dalam bahasa Inggris yang rapi tanpa mengubah arti
 - 5 Desember 2026: judul beranda "StarryAnn's Art Arcade"; sapaan maskot dari Annie; halaman dalam dibuka langsung dengan judul.
 
 ## 11. Catatan perubahan
+- 11 Desember 2026: 3 karya Live2D dari Annie (folder `PORTOFOLIO STARRYANN/NEW PORTOFOLIO`, disalin ke `bahan/live2d/`) dipasang: Shenanigami, Katsumi Nata (file `Starryann.png`), WeatheringCandy. Gambar showcase 16:9 jadi STAGE 12 sampai 14 di Portfolio (kotak NO SAMPLE YET dihapus) dan STAGE 08 sampai 10 di beranda (beranda kini 9 karya, 3 baris, dengan filter LIVE2D). Video rigging Shenanigami dan WeatheringCandy (sekitar 1 menit, 64 sampai 70 MB) belum dipasang: perlu diperkecil dulu. Annie sudah mengatur spreadsheet ulasan ke Restricted.
 - 11 Desember 2026: revisi Annie untuk ulasan: link di beranda jadi "ALL REVIEWS" (tanpa angka). Papan ACHIEVEMENTS tidak menampilkan angka (tanpa "13/13" dan tanpa TOTAL REVIEWS), hanya nama tag dan batang, dan hanya tag yang muncul di minimal 10 ulasan (8 tag; Attentive to details dan Receptive to feedback tidak tampil). Ini menggantikan rincian angka di bagian 4b.
 - 11 Desember 2026 (akhir sesi): Annie menghapus TEST 3 dan TEST 4; TEST 5 tidak bisa dihapus karena tinggal satu baris di bawah baris beku, jadi isinya dikosongkan Claude. Tab "Reviews" kini bersih, siap menerima ulasan asli di baris 2. Kalau kolom approved hanya bertulisan FALSE tanpa kotak centang, setujui dengan Insert > Checkbox lalu centang, atau ketik TRUE.
 - 11 Desember 2026: uji kedua sampai keempat masih jatuh di baris 1001 karena web app tetap menjalankan kode lama walau Annie sudah menerbitkan ulang. Atas persetujuan Annie, Claude merapikan tab "Reviews" lewat koneksi Google Sheets: baris kosong berisi kotak centang dihapus. Uji kelima masuk di baris 4 dengan kotak centang. Di tab ada 3 baris uji (TEST 3, 4, 5) yang perlu dihapus Annie. Tab "Reviews" jangan dihapus lagi.

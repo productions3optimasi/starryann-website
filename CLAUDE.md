@@ -30,6 +30,7 @@ akit-ulasan.ps1` membungkus JSON itu apa adanya jadi `site/js/ulasan-data.js` (t
 - Link antarhalaman tanpa `.html` (`/play`, `/commission-prices`, layar Arcade `/`). Aset ditulis relatif (`blizzard.css`, `gallery/...`) supaya halaman tetap bergaya saat dibuka dengan klik dua kali; `404.html` memakai alamat absolut.
 - Setiap `img` punya `width`, `height`, dan `alt`. Karya tetap tag `img` di HTML.
 - BLUEPRINT.md diganti dengan versi 4 dari `starryann-terbaru.zip` (11 Des 2026, atas permintaan Annie). Revisi 11 Des (VBridger Live2D $300 dan Chibi $100 sebagai centang, ukuran satu baris, galeri 3 per baris) tercatat di Catatan perubahan dan berlaku di kode walau bagian 4/5 blueprint belum memuatnya.
+- Live2D: sumber di `bahan/live2d/` (salinan dari `PORTOFOLIO STARRYANN/NEW PORTOFOLIO`, folder itu tidak masuk git). Gambar web dibuat dengan `alat\siapkan-gambar.ps1 -Hanya live2d`. Kartu `data-kind="live2d"` 16:9: Portfolio STAGE 12 sampai 14, beranda STAGE 08 sampai 10. Video rigging belum dipasang (perlu diperkecil, file asli 64 sampai 70 MB).
 - Galeri: kartu seragam 3 per baris (`.stage-grid`), ilustrasi 16:9, eye banner 3:1 (diatur lewat `data-kind`). Kelas `tall`/`wide` tidak dipakai lagi, kecuali `wide empty` untuk kotak LIVE2D kosong. Urutkan ilustrasi dulu, lalu eye banner, supaya tiap baris rapi.
 - Panah `.tri` (bukan simbol ▸, karena huruf Press Start 2P tidak punya simbol itu) sudah diukur supaya tepat di tengah huruf; di tombol flex ia dinaikkan `top: -.15em`.
 

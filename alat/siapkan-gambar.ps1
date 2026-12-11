@@ -1,6 +1,8 @@
 ﻿# Menyiapkan gambar untuk web dari folder bahan/ ke site/gallery/.
 # Gambar digambar ulang ke kanvas baru, jadi data tersembunyi (EXIF, nama software) tidak ikut.
 # Pakai: powershell -ExecutionPolicy Bypass -File alat\siapkan-gambar.ps1
+# Hanya sebagian: tambahkan -Hanya live2d (nama file web yang mengandung kata itu); maskot, favicon, dan gambar share dilewati.
+param([string]$Hanya = '')
 Add-Type -AssemblyName System.Drawing
 $root = Split-Path -Parent $PSScriptRoot
 $src = Join-Path $root 'bahan'
@@ -41,12 +43,17 @@ $works = @(
   @('Starryann - Eye Banner.png', 'starryann-eye-banner'),
   @('STARRYANN_S EYEBANNER.jpg', 'starryann-eye-banner-night'),
   @('eye-hachimitsuvespa.png', 'hachimitsu-vespa-eye-banner'),
-  @('eye-kittyko.png', 'kittyko-eye-banner')
+  @('eye-kittyko.png', 'kittyko-eye-banner'),
+  @('live2d\Shenanigami.png', 'shenanigami-live2d-model'),
+  @('live2d\Starryann.png', 'katsumi-nata-live2d-model'),
+  @('live2d\WeatheringCandy.png', 'weatheringcandy-live2d-model')
 )
 foreach ($w in $works) {
+  if ($Hanya -and $w[1] -notlike "*$Hanya*") { continue }
   Save-Resized $w[0] "$($w[1])-1600" 1600 82
   Save-Resized $w[0] "$($w[1])-800" 800 80
 }
+if ($Hanya) { exit 0 }
 Save-Resized 'Starryann png.png' 'starryann-wolf-mascot' 800 0 -png
 
 # Gambar pratinjau link 1200x630 dari Shybocchi
