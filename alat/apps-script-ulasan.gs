@@ -13,7 +13,7 @@ function sheet_() {
   if (!sh) {
     sh = ss.insertSheet(SHEET_NAME);
     sh.appendRow(["time", "rating", "name", "text", "approved"]);
-    sh.getRange("E2:E").insertCheckboxes();
+    sh.setFrozenRows(1);
   }
   return sh;
 }
@@ -37,7 +37,10 @@ function doPost(e) {
   var lock = LockService.getScriptLock();
   lock.waitLock(10000);
   try {
-    sheet_().appendRow([new Date(), rating, plain_(p.name, 40), text, false]);
+    var sh = sheet_();
+    sh.appendRow([new Date(), rating, plain_(p.name, 40), text, false]);
+    // checkbox only in the new row, so empty rows below never count as filled
+    sh.getRange(sh.getLastRow(), 5).insertCheckboxes();
   } finally {
     lock.releaseLock();
   }

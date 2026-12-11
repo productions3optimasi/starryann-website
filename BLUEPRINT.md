@@ -166,6 +166,7 @@ Teks publik ToS ditulis ulang dalam bahasa Inggris yang rapi tanpa mengubah arti
 - 5 Desember 2026: judul beranda "StarryAnn's Art Arcade"; sapaan maskot dari Annie; halaman dalam dibuka langsung dengan judul.
 
 ## 11. Catatan perubahan
+- 11 Desember 2026: ulasan uji (nama TEST) dikirim lewat form atas persetujuan Annie dan berhasil masuk ke tab "Reviews", tapi jatuh di baris 1001 karena kode lama memasang kotak centang di seluruh kolom E. `alat/apps-script-ulasan.gs` diperbaiki: kotak centang kini hanya dipasang di baris ulasan baru. Annie perlu menempel ulang kode dan menerbitkan versi baru.
 - 11 Desember 2026: form ulasan diaktifkan. Annie memasang Apps Script di Google Sheet "REVIEW STARRYANN" dan memberi alamat web app; alamat dipasang di `site/js/reviews.js`. Tombol kini SUBMIT REVIEW. Pengambilan ulasan yang disetujui sudah dicek (masih kosong); kiriman uji belum dilakukan.
 - 11 Desember 2026: BLUEPRINT.md proyek diganti dengan versi dari `starryann-terbaru.zip` atas permintaan Annie. `bahan/ulasan.json` (13 ulasan) disalin ke proyek; file karya tidak ditimpa.
 - 11 Desember 2026: ulasan klien dipasang. Data ditanam di `site/js/ulasan-data.js` (dibuat `alat/rakit-ulasan.ps1`, teks sama persis dengan `ulasan.json`, tanpa fetch). Beranda: ulasan 1, 8, 10 dan link "ALL 13 REVIEWS". Halaman Reviews: 13 ulasan (nomor 6 "ANONYMOUS CLIENT") dan ACHIEVEMENTS yang dihitung otomatis (Amazing skills 13/13 sampai Receptive to feedback 8/13). Form ulasan menunggu Google Sheet + Apps Script Annie. Dicek di pratinjau 1280 px dan 375 px.
