@@ -32,9 +32,6 @@
     home.textContent = "";
     picks.forEach(function (n) { if (list[n - 1]) home.appendChild(card(list[n - 1])); });
   }
-  document.querySelectorAll("[data-review-count]").forEach(function (n) {
-    n.textContent = "ALL " + total + " REVIEWS";
-  });
 
   /* reviews page: every review */
   var wall = document.querySelector("[data-review-wall]");
@@ -43,7 +40,8 @@
     list.forEach(function (rv) { wall.appendChild(card(rv)); });
   }
 
-  /* ACHIEVEMENTS UNLOCKED: counted from the tags, never written by hand */
+  /* ACHIEVEMENTS UNLOCKED: counted from the tags, never written by hand.
+     No numbers are shown, only the bars (Annie, 11 Dec 2026). */
   var board = document.querySelector("[data-achievements]");
   if (board) {
     var counts = {};
@@ -56,14 +54,14 @@
       });
     });
     // most common first; ties keep the order in which the tag first appears in the reviews
-    var names = Object.keys(counts).map(function (t, i) { return { t: t, i: i }; })
+    // only tags earned in at least 10 reviews are shown (Annie, 11 Dec 2026)
+    var names = Object.keys(counts).filter(function (t) { return counts[t] >= 10; }).map(function (t, i) { return { t: t, i: i }; })
       .sort(function (a, b) { return counts[b.t] - counts[a.t] || a.i - b.i; })
       .map(function (x) { return x.t; });
     var ul = el("ul");
     names.forEach(function (t) {
       var li = el("li");
       li.appendChild(el("span", null, t));
-      li.appendChild(el("b", null, counts[t] + "/" + total));
       var bar = el("i");
       bar.setAttribute("aria-hidden", "true");
       bar.style.setProperty("--fill", Math.round(100 * counts[t] / total) + "%");

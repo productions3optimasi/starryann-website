@@ -19,7 +19,7 @@ Website portofolio dan jalur order komisi StarryAnn (ilustrasi anime, eye banner
 | `site/js/arcade.js` | Dipakai semua halaman: jejak bintang di kursor, sapaan Annie, nama PLAYER ONE, filter galeri, tampilan besar karya |
 | `site/js/calculator.js` | Kalkulator di halaman komisi. Semua harga (termasuk rigging dan VBridger per layanan) dan pengaturan promo ada di bagian atas file ini |
 | `site/js/ulasan-data.js` | 13 ulasan klien, disalin kata per kata dari `bahan/ulasan.json`. Dibuat oleh `alat/rakit-ulasan.ps1`, jangan diubah dengan tangan |
-| `site/js/ulasan.js` | Menampilkan 3 ulasan pilihan di beranda, semua ulasan dan papan ACHIEVEMENTS (dihitung otomatis dari tag) di halaman Reviews |
+| `site/js/ulasan.js` | Menampilkan 3 ulasan pilihan di beranda, semua ulasan dan papan ACHIEVEMENTS di halaman Reviews. Papan dihitung otomatis dari tag, tanpa angka, dan hanya menampilkan tag yang muncul di minimal 10 ulasan |
 | `site/js/reviews.js` | Form ulasan dan ulasan yang sudah disetujui dari Google Sheet |
 | `bahan/` | File karya asli dan `ulasan.json`. Tidak ikut tayang dan tidak masuk git |
 | `alat/` | Alat bantu yang dijalankan Claude Code, tidak ikut tayang |
