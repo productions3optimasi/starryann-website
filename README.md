@@ -24,6 +24,7 @@ Website portofolio dan jalur order komisi StarryAnn (ilustrasi anime, eye banner
 | `bahan/` | File karya asli dan `ulasan.json`. Tidak ikut tayang dan tidak masuk git |
 | `alat/` | Alat bantu yang dijalankan Claude Code, tidak ikut tayang |
 | `alat/bagian/` | Sumber menu atas (`header.html`), bagian bawah (`footer.html`), tombol tip (`cokelat.html`), dan status komisi (`status-komisi.txt`) |
+| `site/audio/` | Tempat file BGM. Isi `BGM_FILE` dan `BGM_CREDIT` di akhir `site/js/arcade.js` supaya tombol "♪ BGM" muncul |
 | `bahan/live2d/` | Showcase dan video rigging Live2D asli (tidak masuk git) |
 | `alat/rakit-ulasan.ps1` | Membuat `site/js/ulasan-data.js` dari `bahan/ulasan.json` (teks disalin apa adanya) |
 | `alat/apps-script-ulasan.gs` | Kode untuk Google Sheet "StarryAnn Reviews" milik Annie (form ulasan, dipasang di Tahap 4) |

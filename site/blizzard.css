@@ -208,6 +208,16 @@ a:hover { color: var(--snow); }
 }
 .cocoa span { color: #d9467a; font-size: 12px; }
 .cocoa:hover { color: var(--night); background: var(--star); }
+.bgm-btn {
+  position: fixed; right: 12px; bottom: 12px; z-index: 30; cursor: pointer;
+  font-family: var(--pixel); font-size: 8px; line-height: 1.4;
+  color: var(--snow); background: var(--panel-deep); border: 3px solid var(--ice); box-shadow: 3px 3px 0 var(--drop);
+  padding: 9px 10px; min-height: 36px; display: inline-flex; align-items: center; gap: 6px;
+}
+.bgm-btn span { color: var(--ice); font-size: 12px; }
+.bgm-btn[aria-pressed="true"] { color: var(--night); background: var(--ice); }
+.bgm-btn[aria-pressed="true"] span { color: var(--night); }
+.bgm-btn:hover { border-color: var(--star); }
 
 /* ---------- gallery: SELECT STAGE ---------- */
 .stage-filter { display: flex; flex-wrap: wrap; gap: 10px; margin: 0 0 28px; }
@@ -574,6 +584,7 @@ s.was { color: var(--mist); text-decoration-thickness: 2px; margin-right: 6px; f
   .player-name input { flex-basis: 100%; }
   .controls .stick, .controls .dots { display: none; }
   .cocoa { font-size: 7px; padding: 7px 8px; }
+  .bgm-btn { font-size: 7px; padding: 7px 8px; }
   .site-foot { padding-bottom: 80px; }
 }
 

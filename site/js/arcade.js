@@ -135,3 +135,50 @@
     if (current) current.focus();
   });
 })();
+
+/* ---- BGM: a small "BGM" button, bottom right, music OFF until the visitor turns it on ----
+   To switch it on for the site: put the track in site/audio/ and fill in BGM_FILE (and BGM_CREDIT).
+   Use only human-made music whose license allows use on a commercial website. */
+var BGM_FILE = "";      // e.g. "bgm.mp3" (inside site/audio/)
+var BGM_CREDIT = "";    // e.g. "Music: Song Title by Composer (CC0)"
+(function () {
+  "use strict";
+  if (!BGM_FILE) return;
+  var KEY_ON = "starryann-bgm-on", KEY_AT = "starryann-bgm-at";
+  var me = document.currentScript || document.querySelector('script[src$="js/arcade.js"]');
+  var src = new URL("../audio/" + BGM_FILE, me ? me.src : location.href).href;
+  var audio = new Audio();
+  audio.loop = true;
+  audio.preload = "none";
+  audio.volume = 0.35;
+
+  var btn = document.createElement("button");
+  btn.type = "button";
+  btn.className = "bgm-btn";
+  if (BGM_CREDIT) btn.title = BGM_CREDIT;
+  document.body.appendChild(btn);
+
+  function store(k, v) { try { sessionStorage.setItem(k, v); } catch (e) { /* private mode */ } }
+  function read(k) { try { return sessionStorage.getItem(k); } catch (e) { return null; } }
+  function show(on) {
+    btn.innerHTML = '<span aria-hidden="true">♪</span> BGM: ' + (on ? "ON" : "OFF");
+    btn.setAttribute("aria-pressed", on ? "true" : "false");
+    btn.setAttribute("aria-label", "Background music " + (on ? "on" : "off") + (BGM_CREDIT ? ". " + BGM_CREDIT : ""));
+  }
+  function play() {
+    if (!audio.src) audio.src = src;
+    return audio.play().then(function () { show(true); store(KEY_ON, "1"); }, function () { show(false); });
+  }
+  function stop() { audio.pause(); show(false); store(KEY_ON, "0"); }
+
+  btn.addEventListener("click", function () { if (audio.paused) play(); else stop(); });
+  // keep the song going from the same spot when the visitor moves to another page
+  window.addEventListener("pagehide", function () { if (!audio.paused) store(KEY_AT, String(audio.currentTime)); });
+  show(false);
+  if (read(KEY_ON) === "1") {
+    audio.src = src;
+    var at = parseFloat(read(KEY_AT)) || 0;
+    audio.addEventListener("loadedmetadata", function () { if (at < audio.duration) audio.currentTime = at; }, { once: true });
+    play();   // the browser may block this until the visitor clicks; the button then stays OFF
+  }
+})();
