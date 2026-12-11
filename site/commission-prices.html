@@ -58,12 +58,19 @@
           </fieldset>
           <fieldset class="calc-step">
             <legend><b>2</b>PICK A SIZE</legend>
-            <div class="pick-grid" data-sizes></div>
-            <label class="rig" data-rig hidden>
-              <input type="checkbox" name="rigging" aria-label="Add rigging for this size">
-              <span>Add rigging for this size</span>
-              <b data-rig-price></b>
-            </label>
+            <div class="pick-grid one-line" data-sizes></div>
+            <div class="rig-row" data-rig hidden>
+              <label class="rig">
+                <input type="checkbox" name="rigging">
+                <span>Add Rigging</span>
+                <b data-rig-price></b>
+              </label>
+              <label class="rig" data-vbridger>
+                <input type="checkbox" name="vbridger">
+                <span>VBridger</span>
+                <b data-vbridger-price></b>
+              </label>
+            </div>
           </fieldset>
           <div class="calc-step">
             <h2><b>3</b>ADD-ONS</h2>

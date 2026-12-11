@@ -17,7 +17,7 @@ Website portofolio dan jalur order komisi StarryAnn (ilustrasi anime, eye banner
 | `site/icons/` | Ikon tab browser dan gambar pratinjau link |
 | `site/blizzard.css` | Semua tampilan (warna, huruf, tata letak) |
 | `site/js/arcade.js` | Dipakai semua halaman: jejak bintang di kursor, sapaan Annie, nama PLAYER ONE, filter galeri, tampilan besar karya |
-| `site/js/calculator.js` | Kalkulator di halaman komisi. Semua harga dan pengaturan promo ada di bagian atas file ini |
+| `site/js/calculator.js` | Kalkulator di halaman komisi. Semua harga (termasuk rigging dan VBridger per layanan) dan pengaturan promo ada di bagian atas file ini |
 | `site/js/reviews.js` | Form ulasan dan ulasan yang sudah disetujui dari Google Sheet |
 | `bahan/` | File karya asli dan `ulasan.json`. Tidak ikut tayang dan tidak masuk git |
 | `alat/` | Alat bantu yang dijalankan Claude Code, tidak ikut tayang |

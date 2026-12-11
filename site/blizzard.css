@@ -95,11 +95,13 @@ a:hover { color: var(--snow); }
 .btn.ghost:hover { color: var(--snow); }
 
 .tri {
-  display: inline-block; width: .75em; height: 1em; background: currentColor; vertical-align: -.12em;
+  display: inline-block; flex: none; width: .5em; height: .625em; background: currentColor; vertical-align: .27em;
   clip-path: polygon(0 0, 34% 0, 34% 17%, 67% 17%, 67% 34%, 100% 34%, 100% 66%, 67% 66%, 67% 83%, 34% 83%, 34% 100%, 0 100%);
 }
 .tri.back { transform: scaleX(-1); }
-.stage-title b .tri { width: .6em; height: .8em; vertical-align: -.02em; }
+/* in flex buttons the arrow is centred on the line box; lift it to the middle of the capital letters */
+.btn .tri, .viewer-bar button .tri { position: relative; top: -.15em; }
+.stage-title b .tri { width: .5em; height: .625em; }
 
 .blink { animation: blink 1.1s steps(1) infinite; }
 @keyframes blink { 50% { opacity: 0; } }
@@ -222,31 +224,28 @@ a:hover { color: var(--snow); }
 .filter-dock .stage-filter { margin: 0 0 10px; }
 
 .stage-grid {
-  display: grid; gap: 22px;
-  grid-template-columns: repeat(4, 1fr);
-  grid-auto-flow: dense;
+  display: grid; gap: 18px;
+  grid-template-columns: repeat(3, 1fr);
 }
 .stage-card {
   margin: 0; background: var(--panel); border: 3px solid var(--drop);
   transition: transform .15s steps(3), box-shadow .15s steps(3), border-color .15s;
-  grid-column: span 2;
 }
-.stage-card.tall { grid-column: span 2; grid-row: span 2; display: flex; flex-direction: column; }
-.stage-card.wide { grid-column: span 4; }
+.stage-card.wide.empty { grid-column: 1 / -1; }
 .stage-card[hidden] { display: none; }
 .stage-card button {
   all: unset; display: block; width: 100%; cursor: zoom-in; background: var(--panel-deep);
+  aspect-ratio: 16 / 9; overflow: hidden;
 }
+.stage-card[data-kind="eye-banner"] button { aspect-ratio: 3 / 1; }
 .stage-card button:focus-visible { outline: 3px solid var(--star); outline-offset: -3px; }
-.stage-card img { width: 100%; height: 100%; object-fit: cover; }
-.stage-card.tall button { flex: 1; position: relative; min-height: 260px; }
-.stage-card.tall img { position: absolute; inset: 0; }
+.stage-card img { width: 100%; height: 100%; object-fit: cover; object-position: center 30%; }
 .stage-card:hover, .stage-card:focus-within {
   transform: translate(-5px, -5px); border-color: var(--ice); box-shadow: 9px 9px 0 var(--drop);
 }
 .stage-card figcaption {
   display: flex; justify-content: space-between; gap: 10px; flex-wrap: wrap;
-  padding: 12px 14px; font-family: var(--pixel); font-size: 9px; line-height: 1.6; color: var(--snow);
+  padding: 9px 12px; font-family: var(--pixel); font-size: 8px; line-height: 1.6; color: var(--snow);
   border-top: 3px solid var(--drop);
 }
 .stage-card figcaption span { color: var(--mist); }
@@ -404,13 +403,18 @@ fieldset.field { border: 0; margin: 0 0 20px; padding: 0; }
 }
 .pick label .nm { font-family: var(--pixel); font-size: 10px; line-height: 1.6; color: var(--snow); }
 .pick label .pr { font-family: var(--pixel); font-size: 11px; color: var(--star); line-height: 1.6; }
+.pick-grid.one-line { grid-template-columns: 1fr; gap: 8px; }
+.pick-grid.one-line label { flex-direction: row; align-items: center; justify-content: space-between; gap: 14px; padding: 10px 16px; }
+.pick-grid.one-line label .pr { white-space: nowrap; }
 .pick input:checked + label { border-color: var(--ice); background: var(--panel-lift); box-shadow: 5px 5px 0 var(--drop); }
 .pick input:focus-visible + label { outline: 3px solid var(--star); outline-offset: 2px; }
 s.was { color: var(--mist); text-decoration-thickness: 2px; margin-right: 6px; font-size: .85em; }
 
+.rig-row { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin-top: 14px; }
+.rig-row[hidden] { display: none; }
 .rig {
-  display: flex; gap: 12px; align-items: center; margin-top: 14px; cursor: pointer;
-  background: var(--panel-deep); border: 3px dashed var(--ice); padding: 12px 14px;
+  display: flex; gap: 12px; align-items: center; cursor: pointer;
+  background: var(--panel-deep); border: 3px dashed var(--ice); padding: 12px 14px; min-height: 44px;
 }
 .rig input { width: 22px; height: 22px; accent-color: var(--star); flex: none; }
 .rig span { color: var(--snow); }
@@ -470,8 +474,9 @@ s.was { color: var(--mist); text-decoration-thickness: 2px; margin-right: 6px; f
 .profile > h2 { color: var(--star); }
 .profile .intro p { font-size: 18px; color: var(--soft); }
 .stats { margin: 26px 0 0; padding: 0; display: grid; grid-template-columns: auto 1fr; border-top: 3px dashed var(--drop); }
-.stats dt, .stats dd { margin: 0; padding: 14px 0; border-bottom: 2px solid #142458; }
-.stats dt { font-family: var(--pixel); font-size: 10px; color: var(--ice); padding-right: 24px; line-height: 1.8; }
+.stats dt, .stats dd { margin: 0; padding: 14px 0; border-bottom: 2px solid #142458; display: flex; align-items: center; min-height: 52px; }
+.stats dt { font-family: var(--pixel); font-size: 10px; color: var(--ice); padding-right: 24px; line-height: 1.4; }
+.stats dd { line-height: 1.4; }
 .stats dd { color: var(--snow); font-weight: 600; }
 
 .cta-line { display: flex; flex-wrap: wrap; align-items: center; gap: 18px 26px; margin-top: 34px; }
@@ -543,6 +548,7 @@ s.was { color: var(--mist); text-decoration-thickness: 2px; margin-right: 6px; f
   .hero-art .annie .bubble::after { left: auto; right: -12px; top: 50%; bottom: auto; margin: -6px 0 0; transform: rotate(-90deg); }
   .about-grid .annie { position: static; }
   .about-grid .annie-btn { max-width: 220px; }
+  .stage-grid { grid-template-columns: repeat(2, 1fr); }
   .review-grid { grid-template-columns: 1fr; }
   .review-slot { min-height: 0; }
   .rule-list, .rules-teaser { grid-template-columns: 1fr; }
@@ -557,12 +563,11 @@ s.was { color: var(--mist); text-decoration-thickness: 2px; margin-right: 6px; f
   .menu a { text-align: center; padding: 13px 4px; font-size: 9px; }
   .stage { padding: 52px 0; }
   .stage-grid { grid-template-columns: 1fr; gap: 18px; }
-  .stage-card, .stage-card.tall, .stage-card.wide { grid-column: auto; grid-row: auto; }
-  .stage-card.tall button { position: static; min-height: 0; }
-  .stage-card.tall img { position: static; }
   .press-start .wrap { grid-template-columns: 1fr; }
   .score-board td.rank { width: 4em; }
-  .pick-grid, .achieve ul { grid-template-columns: 1fr; }
+  .pick-grid, .achieve ul, .rig-row { grid-template-columns: 1fr; }
+  .pick-grid.one-line label { padding: 10px 12px; gap: 10px; }
+  .pick-grid.one-line label .nm { font-size: 9px; }
   .addon-list li { grid-template-columns: 1fr; }
   .stepper { justify-self: start; }
   .player-name { flex-wrap: wrap; }

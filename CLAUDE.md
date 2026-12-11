@@ -28,6 +28,8 @@ StarryAnn adalah artist, bukan programmer. Jelaskan setiap langkah dengan bahasa
 - Skrip PowerShell di `alat/` disimpan sebagai UTF-8 dengan BOM, karena PowerShell 5.1 salah membaca huruf khusus (★, ·) tanpa BOM.
 - Link antarhalaman tanpa `.html` (`/play`, `/commission-prices`, layar Arcade `/`). Aset ditulis relatif (`blizzard.css`, `gallery/...`) supaya halaman tetap bergaya saat dibuka dengan klik dua kali; `404.html` memakai alamat absolut.
 - Setiap `img` punya `width`, `height`, dan `alt`. Karya tetap tag `img` di HTML.
+- Galeri: kartu seragam 3 per baris (`.stage-grid`), ilustrasi 16:9, eye banner 3:1 (diatur lewat `data-kind`). Kelas `tall`/`wide` tidak dipakai lagi, kecuali `wide empty` untuk kotak LIVE2D kosong. Urutkan ilustrasi dulu, lalu eye banner, supaya tiap baris rapi.
+- Panah `.tri` (bukan simbol ▸, karena huruf Press Start 2P tidak punya simbol itu) sudah diukur supaya tepat di tengah huruf; di tombol flex ia dinaikkan `top: -.15em`.
 
 ## Aturan isi
 - Jangan mengarang fakta: harga, ToS, FAQ, lama pengerjaan, rincian layanan, ulasan, cerita, dan klaim hanya dari artist. Yang belum ada memakai kotak `.loading-slot` (LOADING… / NO SAMPLE YET) atau `.review-slot` (SLOT EMPTY).

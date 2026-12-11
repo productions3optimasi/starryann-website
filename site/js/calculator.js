@@ -61,6 +61,7 @@ var PRICES = {
       { id: "full-body", name: "Full body (model art)", price: 300, rigging: 300 }
     ],
     rigging: true,
+    vbridger: 300,          // VBridger checkbox next to rigging (added 11 Dec 2026)
     addonsFrom: true,
     addons: [
       { id: "expression", name: "Extra Expression", price: 20, max: 9 },
@@ -84,13 +85,13 @@ var PRICES = {
       { id: "full-body", name: "Full body (model art)", price: 200, rigging: 200 }
     ],
     rigging: true,
+    vbridger: 100,          // VBridger checkbox next to rigging (was an add-on on Ko-fi)
     addonsFrom: true,
     addons: [
       { id: "expression", name: "Extra Expression", price: 20, max: 9 },
       { id: "toggles", name: "Extra Toggles", price: 30, max: 9 },
       { id: "outfit", name: "Extra Outfit", price: 70, max: 9 },
-      { id: "pet", name: "Extra Pet", price: 50, max: 9 },
-      { id: "vbridger", name: "VBridger", price: 100, max: 1 }
+      { id: "pet", name: "Extra Pet", price: 50, max: 9 }
     ],
     included: [
       "High-res PNG and JPG files",
@@ -143,7 +144,7 @@ var PRICES = {
     }
   }
 
-  var state = { service: "illustration", size: 0, rigging: false, qty: {} };
+  var state = { service: "illustration", size: 0, rigging: false, vbridger: false, qty: {} };
   // service picked from the address: /commission-prices#eye-banner (or ?service=eye-banner)
   var wanted = location.hash.slice(1) || new URLSearchParams(location.search).get("service");
   if (PRICES[wanted]) state.service = wanted;
@@ -151,8 +152,11 @@ var PRICES = {
   var boxServices = form.querySelector("[data-services]");
   var boxSizes = form.querySelector("[data-sizes]");
   var rig = form.querySelector("[data-rig]");
-  var rigBox = rig.querySelector("input");
+  var rigBox = rig.querySelector("input[name=rigging]");
   var rigPrice = rig.querySelector("[data-rig-price]");
+  var vbWrap = rig.querySelector("[data-vbridger]");
+  var vbBox = vbWrap.querySelector("input");
+  var vbPrice = vbWrap.querySelector("[data-vbridger-price]");
   var boxAddons = form.querySelector("[data-addons]");
   var lines = form.querySelector("[data-lines]");
   var total = form.querySelector("[data-total]");
@@ -188,7 +192,7 @@ var PRICES = {
     Object.keys(PRICES).forEach(function (key) {
       var s = PRICES[key];
       boxServices.appendChild(pick("service", key, { name: s.name, price: s.from, prefix: "from " }, key === state.service, function () {
-        state.service = key; state.size = 0; state.rigging = false; state.qty = {};
+        state.service = key; state.size = 0; state.rigging = false; state.vbridger = false; state.qty = {};
         if (history.replaceState) history.replaceState(null, "", location.pathname + "#" + key);
         drawService();
       }));
@@ -205,6 +209,9 @@ var PRICES = {
     });
     rig.hidden = !s.rigging;
     rigBox.checked = state.rigging;
+    vbWrap.hidden = !s.vbridger;
+    vbBox.checked = state.vbridger;
+    if (s.vbridger) vbPrice.textContent = "+" + money(s.vbridger);
 
     boxAddons.textContent = "";
     s.addons.forEach(function (a) {
@@ -256,6 +263,8 @@ var PRICES = {
     var sum = z.price;
     line(s.name + " · " + z.name, money(z.price));
     if (state.rigging) { line("Rigging · " + z.name.replace(" (model art)", ""), "+" + money(z.rigging)); sum += z.rigging; }
+    state.vbridger = !!(s.vbridger && vbBox.checked);
+    if (state.vbridger) { line("VBridger", "+" + money(s.vbridger)); sum += s.vbridger; }
     var fromUsed = false;
     s.addons.forEach(function (a) {
       var n = state.qty[a.id] || 0;
@@ -279,10 +288,11 @@ var PRICES = {
   }
 
   rigBox.addEventListener("change", update);
+  vbBox.addEventListener("change", update);
   window.addEventListener("hashchange", function () {
     var key = location.hash.slice(1);
     if (!PRICES[key] || key === state.service) return;
-    state.service = key; state.size = 0; state.rigging = false; state.qty = {};
+    state.service = key; state.size = 0; state.rigging = false; state.vbridger = false; state.qty = {};
     drawServices(); drawService();
   });
   drawServices();
