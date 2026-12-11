@@ -144,7 +144,7 @@ Teks publik ToS ditulis ulang dalam bahasa Inggris yang rapi tanpa mengubah arti
 |---|---|---|
 | 1 | Menyiapkan proyek dan semua halaman | Selesai (4 Des, dibangun ulang 8 Des 2026) |
 | 2 | Kerangka dan tampilan halaman lain | Selesai (8 Des, revisi 11 Des 2026) |
-| 3 | Isi halaman | Selesai; video rigging Live2D menunggu diperkecil |
+| 3 | Isi halaman | Selesai; menunggu 2 link YouTube video rigging dan lagu STARLIGHT TUNES dari Annie |
 | 4 | Fitur | Selesai 11 Des 2026 (form ulasan aktif; web app masih kode lama) |
 | 5 | Rapi di HP | Dicek di 375 px di pratinjau; belum dicek di HP asli |
 | 6 | SEO dasar dan kecepatan | Belum |
