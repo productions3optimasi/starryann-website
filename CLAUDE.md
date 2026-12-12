@@ -15,7 +15,8 @@ StarryAnn adalah artist, bukan programmer. Jelaskan setiap langkah dengan bahasa
 - `site/` = yang tayang. `bahan/` = karya asli, tidak ikut tayang dan tidak masuk git. `alat/` = skrip PowerShell bantu.
 - Git 2.56 dan Python 3.13 terpasang lewat winget (4 Desember 2026). Node belum ada. Di sesi PowerShell lama, PATH mungkin belum memuat keduanya: Python ada di `C:\Users\HP\AppData\Local\Programs\Python\Python313\python.exe`, Git di `C:\Program Files\Git\cmd\git.exe`.
   - Pratinjau: `powershell -ExecutionPolicy Bypass -File alat\pratinjau.ps1` atau `python -I <folder skill>/references/pratinjau.py site` (http://localhost:8000/). Jalankan di latar belakang.
-  - Gambar: `alat\siapkan-gambar.ps1` (System.Drawing), hasilnya JPG. Konversi ke WebP (misalnya dengan Pillow) dibahas di Tahap 6, dengan persetujuan artist.
+  - Gambar: `alat\siapkan-gambar.ps1` (System.Drawing) membuat JPG, lalu `python alat\buat-webp.py` membuat WebP dan membungkus `img` galeri dengan `<picture>` (aman dijalankan ulang). Pillow 13 terpasang di user site-packages (12 Des 2026), jadi skrip ini dijalankan tanpa `-I`. CSS `picture { display: contents; }` menjaga tata letak.
+  - Domain (Tahap 8): `python alat\pasang-domain.py https://<domain>` mengisi canonical, og:url, og:image, twitter:image, sitemap.xml, robots.txt. Keputusan crawler AI menunggu Annie.
   - Cek SEO: `python -I <folder skill>/references/cek-seo.py site`. Per 8 Des 2026 yang tersisa hanya canonical, og:image, sitemap.xml, dan robots.txt, yang menunggu domain (Tahap 6/8) dan keputusan crawler AI, plus catatan header/footer "berbeda" yang berasal dari layar Arcade tanpa menu (disengaja).
   - Pratinjau di aplikasi Claude: konfigurasi `starryann` di `.claude/launch.json` menjalankan `alat\pratinjau.ps1`.
 - Identitas commit lokal sementara: StarryAnn / starryann@localhost. Ganti sebelum push ke GitHub.

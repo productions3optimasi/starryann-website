@@ -147,7 +147,7 @@ Teks publik ToS ditulis ulang dalam bahasa Inggris yang rapi tanpa mengubah arti
 | 3 | Isi halaman | Selesai; menunggu 2 link YouTube video rigging dan lagu STARLIGHT TUNES dari Annie |
 | 4 | Fitur | Selesai 11 Des 2026 (form ulasan aktif; web app masih kode lama) |
 | 5 | Rapi di HP | Dicek di 375 px di pratinjau; belum dicek di HP asli |
-| 6 | SEO dasar dan kecepatan | Belum |
+| 6 | SEO dasar dan kecepatan | Selesai 12 Des 2026; bagian yang butuh domain siap dijalankan di Tahap 8 |
 | 7 | Tayang | Belum |
 | 8 | Domain | Belum |
 | 9 | Daftar ke Google dan cek indeks | Belum |
@@ -166,6 +166,7 @@ Teks publik ToS ditulis ulang dalam bahasa Inggris yang rapi tanpa mengubah arti
 - 5 Desember 2026: judul beranda "StarryAnn's Art Arcade"; sapaan maskot dari Annie; halaman dalam dibuka langsung dengan judul.
 
 ## 11. Catatan perubahan
+- 12 Desember 2026: Tahap 6 (SEO dasar dan kecepatan). Pillow 13 dipasang atas persetujuan Annie. `alat/buat-webp.py` membuat salinan WebP semua gambar galeri (total 3,6 MB jadi 2,1 MB, sekitar 40% lebih ringan); halaman memakai `<picture>` dengan WebP dan JPG/PNG sebagai cadangan, lightbox memakai WebP. Beranda kini sekitar 0,5 MB saat semua gambar dimuat. `alat/pasang-domain.py` disiapkan untuk Tahap 8: mengisi canonical, og:url, og:image (gambar share 1200x630), sitemap.xml, dan robots.txt sekali jalan; diuji pada salinan dengan alamat percobaan, cek SEO hanya menyisakan header/menu Arcade yang disengaja. Tidak ada link rusak. Keputusan crawler AI di robots.txt masih menunggu Annie (sementara semua boleh).
 - 12 Desember 2026: Annie menerbitkan ulang Apps Script (alamat web app tetap sama). Ulasan uji TEST 6 dikirim lewat form, dicek dan dikosongkan Annie di spreadsheet.
 - 11 Desember 2026: tombol musik diberi nama "✦ STARLIGHT TUNES: OFF / ON" (pilihan Annie dari JUKEBOX, STARLIGHT TUNES, COZY MODE), mengambil dari slogan "Where starlight meets painted emotions". Muat bersama tombol chocolatte di layar HP 375 px.
 - 11 Desember 2026: BGM. Annie memilih opsi A: musik buatan manusia berlisensi bebas (bukan buatan AI, sesuai janji "no generative AI"; bukan musik curian). Tombol "♪ BGM: OFF/ON" di kanan bawah semua halaman sudah dibuat di `arcade.js`, musik mati sampai pengunjung menyalakannya, dan lanjut dari detik yang sama saat pindah halaman. Tombol baru muncul setelah file lagu ditaruh di `site/audio/` dan `BGM_FILE` diisi. Video rigging: Annie memilih YouTube; menunggu link dari Annie.

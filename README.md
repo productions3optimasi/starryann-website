@@ -26,6 +26,8 @@ Website portofolio dan jalur order komisi StarryAnn (ilustrasi anime, eye banner
 | `alat/bagian/` | Sumber menu atas (`header.html`), bagian bawah (`footer.html`), tombol tip (`cokelat.html`), dan status komisi (`status-komisi.txt`) |
 | `site/audio/` | Tempat file BGM. Isi `BGM_FILE` dan `BGM_CREDIT` di akhir `site/js/arcade.js` supaya tombol "✦ STARLIGHT TUNES" muncul |
 | `bahan/live2d/` | Showcase dan video rigging Live2D asli (tidak masuk git) |
+| `alat/buat-webp.py` | Membuat versi WebP gambar galeri dan memasangnya di halaman. Jalankan setelah `siapkan-gambar.ps1` |
+| `alat/pasang-domain.py` | Dijalankan sekali setelah punya domain: mengisi alamat asli, gambar share, sitemap.xml, robots.txt |
 | `alat/rakit-ulasan.ps1` | Membuat `site/js/ulasan-data.js` dari `bahan/ulasan.json` (teks disalin apa adanya) |
 | `alat/apps-script-ulasan.gs` | Kode untuk Google Sheet "StarryAnn Reviews" milik Annie (form ulasan, dipasang di Tahap 4) |
 | `starryann.zip` | Paket lama yang sudah ada di folder ini sebelumnya. Dibiarkan apa adanya |

@@ -595,3 +595,6 @@ s.was { color: var(--mist); text-decoration-thickness: 2px; margin-right: 6px; f
   .annie-btn.hop { animation: none; }
   .stage-card:hover, .stage-card:focus-within, .btn:hover { transform: none; }
 }
+
+/* <picture> wrappers around artwork must not change the layout */
+picture { display: contents; }
