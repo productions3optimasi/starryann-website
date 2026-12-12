@@ -25,6 +25,7 @@ Website portofolio dan jalur order komisi StarryAnn (ilustrasi anime, eye banner
 | `alat/` | Alat bantu yang dijalankan Claude Code, tidak ikut tayang |
 | `alat/bagian/` | Sumber menu atas (`header.html`), bagian bawah (`footer.html`), tombol tip (`cokelat.html`), dan status komisi (`status-komisi.txt`) |
 | `site/audio/` | Tempat file BGM. Isi `BGM_FILE` dan `BGM_CREDIT` di akhir `site/js/arcade.js` supaya tombol "✦ STARLIGHT TUNES" muncul |
+| `bahan/animasi/` | Animasi asli (MP4/GIF, tidak masuk git). Versi web ada di `site/gallery/*-animated.mp4` |
 | `bahan/live2d/` | Showcase dan video rigging Live2D asli (tidak masuk git) |
 | `alat/buat-webp.py` | Membuat versi WebP gambar galeri dan memasangnya di halaman. Jalankan setelah `siapkan-gambar.ps1` |
 | `alat/pasang-domain.py` | Dijalankan sekali setelah punya domain: mengisi alamat asli, gambar share, sitemap.xml, robots.txt |

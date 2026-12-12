@@ -95,6 +95,11 @@
   var viewer = document.getElementById("viewer");
   if (!viewer || typeof viewer.showModal !== "function") return;
   var big = viewer.querySelector("img");
+  // animated artwork (data-video on the card button) plays as a silent loop in the viewer
+  var clip = document.createElement("video");
+  clip.muted = true; clip.loop = true; clip.playsInline = true; clip.hidden = true;
+  clip.setAttribute("muted", ""); clip.setAttribute("playsinline", "");
+  big.after(clip);
   var title = viewer.querySelector("[data-viewer-title]");
   var current = null;
 
@@ -106,10 +111,23 @@
   function open(btn) {
     current = btn;
     var img = btn.querySelector("img");
-    big.src = btn.getAttribute("data-full");
-    big.alt = img.alt;
-    big.width = img.naturalWidth || img.width;
-    big.height = img.naturalHeight || img.height;
+    var video = btn.getAttribute("data-video");
+    clip.pause();
+    if (video && !calm) {
+      big.hidden = true; big.removeAttribute("src");
+      clip.hidden = false;
+      clip.poster = btn.getAttribute("data-full");
+      clip.setAttribute("aria-label", img.alt + " (animated)");
+      clip.src = video;
+      clip.play().catch(function () { /* stays on the poster */ });
+    } else {
+      clip.hidden = true; clip.removeAttribute("src"); clip.load();
+      big.hidden = false;
+      big.src = btn.getAttribute("data-full");
+      big.alt = img.alt;
+      big.width = img.naturalWidth || img.width;
+      big.height = img.naturalHeight || img.height;
+    }
     title.textContent = btn.closest("figure").querySelector("figcaption b").textContent;
     if (!viewer.open) viewer.showModal();
   }
@@ -132,6 +150,7 @@
   viewer.addEventListener("click", function (e) { if (e.target === viewer) viewer.close(); });
   viewer.addEventListener("close", function () {
     big.removeAttribute("src");
+    clip.pause(); clip.removeAttribute("src"); clip.load();
     if (current) current.focus();
   });
 })();
