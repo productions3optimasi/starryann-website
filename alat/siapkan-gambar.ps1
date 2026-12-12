@@ -47,7 +47,7 @@ $works = @(
   @('live2d\Shenanigami.png', 'shenanigami-live2d-model'),
   @('live2d\Starryann.png', 'katsumi-nata-live2d-model'),
   @('live2d\WeatheringCandy.png', 'weatheringcandy-live2d-model'),
-  @('animasi\mollytherave-still.png', 'mollytherave-anime-illustration')
+  @('animasi\mollytherave-static.png', 'mollytherave-anime-illustration')
 )
 foreach ($w in $works) {
   if ($Hanya -and $w[1] -notlike "*$Hanya*") { continue }
