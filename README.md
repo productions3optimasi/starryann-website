@@ -75,3 +75,16 @@ Kotak bergaris putus-putus adalah bagian yang bahannya belum ada: contoh Live2D.
 Form di halaman Reviews aktif sejak 11 Des 2026. Ulasan masuk ke Google Sheet "REVIEW STARRYANN" milik Annie, tab "Reviews" (dibuat otomatis oleh Apps Script saat ulasan pertama masuk). Untuk menampilkan ulasan di web, centang kolom `approved` di baris itu. Ulasan yang disetujui tampil di bawah 13 ulasan lama dan menambah TOTAL REVIEWS.
 
 Alamat web app ada di baris `REVIEWS_ENDPOINT` di `site/js/reviews.js`. Alamat itu bukan kunci rahasia. Kalau kode Apps Script diubah, buat deployment baru (Deploy, Manage deployments, Edit, New version) supaya alamatnya tetap sama. Jangan menghapus tab "Reviews". Kalau kolom approved hanya bertulisan FALSE tanpa kotak centang, pilih selnya lalu Insert > Checkbox, atau ketik TRUE. untuk membuang ulasan uji atau spam, hapus barisnya saja (klik kanan nomor baris, Delete row). Sebaiknya akses spreadsheet diatur "Restricted", karena web app sudah punya jalurnya sendiri.
+
+## Menyimpan ke GitHub (dipandu Claude, 12 Des 2026)
+GitHub = lemari arsip online untuk folder proyek ini: semua riwayat perubahan ikut tersimpan, dan nanti hosting (misalnya Cloudflare Pages) bisa mengambil website langsung dari sana.
+
+Sudah dicek sebelum diunggah: 109 file, sekitar 16,5 MB, tanpa password atau kunci rahasia. Folder `bahan/`, `ANIMASI/`, dan `PORTOFOLIO STARRYANN/` (file asli resolusi penuh) tidak ikut.
+
+Langkah Annie:
+1. Daftar di https://github.com/signup (login dan password dipegang Annie sendiri).
+2. Settings, Emails: centang "Keep my email addresses private", lalu salin alamat `...@users.noreply.github.com`.
+3. Buat repository baru di https://github.com/new: nama `starryann-website`, pilih Private, jangan centang README, .gitignore, atau license.
+4. Kirim ke Claude: username GitHub, alamat noreply, dan link repository.
+
+Langkah Claude (setelah Annie setuju): mengganti identitas commit ke username dan alamat noreply, menyambungkan folder ini ke repository (`git remote add origin ...`), lalu `git push -u origin main`. Saat pertama kali, jendela login GitHub muncul dan Annie yang login. Setelah itu, setiap perubahan cukup di-commit lalu `git push`.
