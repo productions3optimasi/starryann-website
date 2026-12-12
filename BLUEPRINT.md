@@ -166,6 +166,7 @@ Teks publik ToS ditulis ulang dalam bahasa Inggris yang rapi tanpa mengubah arti
 - 5 Desember 2026: judul beranda "StarryAnn's Art Arcade"; sapaan maskot dari Annie; halaman dalam dibuka langsung dengan judul.
 
 ## 11. Catatan perubahan
+- 12 Desember 2026: proyek disambungkan ke GitHub (repository Private `productions3optimasi/starryann-website`) dan diunggah atas permintaan Annie. Identitas commit kini akun GitHub Annie dengan alamat noreply.
 - 12 Desember 2026: 2 animasi baru dari folder `ANIMASI` dipasang: Vain (1,1 MB, di Portfolio dan beranda) dan MollyTheRave musim gugur (1,6 MB, dari GIF 800x450, Portfolio). Kini 5 karya berlabel ANIMATED.
 - 12 Desember 2026: 2 ilustrasi baru dari Annie ditambahkan ke Portfolio: STAGE 08 WitchHazelHyena (gadis berpedang di hutan) dan STAGE 09 MollyTheRave (musim gugur). Sumber di `bahan/ilustrasi/`. Ilustrasi kini 9, jadi 3 baris penuh; eye banner jadi STAGE 10 sampai 14, Live2D 15 sampai 17.
 - 12 Desember 2026: gambar diam Mollytherave diganti dengan versi static dari Annie (1600x900, `bahan/animasi/mollytherave-static.png`), dipakai di kartu galeri dan sebagai gambar awal video di lightbox.

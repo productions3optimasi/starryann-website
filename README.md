@@ -87,4 +87,6 @@ Langkah Annie:
 3. Buat repository baru di https://github.com/new: nama `starryann-website`, pilih Private, jangan centang README, .gitignore, atau license.
 4. Kirim ke Claude: username GitHub, alamat noreply, dan link repository.
 
+Status: repository dibuat Annie (Private, `productions3optimasi/starryann-website`), folder ini sudah disambungkan sebagai `origin` pada 12 Des 2026.
+
 Langkah Claude (setelah Annie setuju): mengganti identitas commit ke username dan alamat noreply, menyambungkan folder ini ke repository (`git remote add origin ...`), lalu `git push -u origin main`. Saat pertama kali, jendela login GitHub muncul dan Annie yang login. Setelah itu, setiap perubahan cukup di-commit lalu `git push`.
