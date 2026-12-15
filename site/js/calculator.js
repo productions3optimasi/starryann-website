@@ -260,16 +260,18 @@ var PRICES = {
     if (s.rigging) rigPrice.textContent = "+" + money(z.rigging);
 
     lines.textContent = "";
+    var parts = [s.name + " " + z.name.replace(" (model art)", "")];
     var sum = z.price;
     line(s.name + " · " + z.name, money(z.price));
-    if (state.rigging) { line("Rigging · " + z.name.replace(" (model art)", ""), "+" + money(z.rigging)); sum += z.rigging; }
+    if (state.rigging) { line("Rigging · " + z.name.replace(" (model art)", ""), "+" + money(z.rigging)); sum += z.rigging; parts.push("Rigging"); }
     state.vbridger = !!(s.vbridger && vbBox.checked);
-    if (state.vbridger) { line("VBridger", "+" + money(s.vbridger)); sum += s.vbridger; }
+    if (state.vbridger) { line("VBridger", "+" + money(s.vbridger)); sum += s.vbridger; parts.push("VBridger"); }
     var fromUsed = false;
     s.addons.forEach(function (a) {
       var n = state.qty[a.id] || 0;
       if (!n) return;
       sum += a.price * n;
+      parts.push(a.name.replace(" (per character)", "") + (n > 1 ? " x" + n : ""));
       if (s.addonsFrom) fromUsed = true;
       line(a.name + (n > 1 ? " × " + n : ""), (s.addonsFrom ? "from +" : "+") + money(a.price * n));
     });
@@ -280,10 +282,18 @@ var PRICES = {
     }
     total.textContent = (fromUsed ? "from " : "") + money(sum);
 
+    /* shared with paypal.js: what the client is about to pay for */
+    window.STARRYANN_ORDER = {
+      summary: parts.join(" + ") + (rate ? " (" + PROMO.name + " -" + PROMO.percent + "%)" : ""),
+      total: Math.round(sum * 100) / 100,
+      quoteFirst: fromUsed
+    };
+    document.dispatchEvent(new CustomEvent("starryann:order"));
+
     notes.textContent = "";
     if (fromUsed) notes.appendChild(el("li", null, "Some add-ons are starting prices, so your final total may be higher."));
-    if (rate) notes.appendChild(el("li", "hot", "Mention the " + PROMO.name + " when you request on Ko-fi so Annie applies it to your quote."));
-    notes.appendChild(el("li", null, "This is an estimate. Annie confirms the final price with you on Ko-fi."));
+    if (rate) notes.appendChild(el("li", "hot", "On Ko-fi, mention the " + PROMO.name + " so Annie applies it to your quote. With PayPal it's already in the total."));
+    notes.appendChild(el("li", null, "On Ko-fi this is an estimate, and Annie confirms the final price with you."));
     notes.appendChild(el("li", null, "Turnaround depends on the queue: usually 14–20 days for art only, 15–30 days with rigging or animation."));
   }
 

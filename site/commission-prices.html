@@ -83,7 +83,42 @@
           <ul class="score-lines" data-lines aria-live="polite"></ul>
           <p class="score-total"><span>TOTAL</span><output data-total>$0</output></p>
           <ul class="score-notes" data-notes></ul>
-          <a class="btn" href="https://ko-fi.com/starryann/commissions" target="_blank" rel="noopener">REQUEST ON KO-FI <i class="tri" aria-hidden="true"></i></a>
+          <div class="pay-choice">
+            <a class="btn" href="https://ko-fi.com/starryann/commissions" target="_blank" rel="noopener">REQUEST ON KO-FI <i class="tri" aria-hidden="true"></i></a>
+            <button type="button" class="btn ghost" data-pay-open hidden aria-expanded="false" aria-controls="paypal-box">PAY WITH PAYPAL <i class="tri" aria-hidden="true"></i></button>
+          </div>
+          <p class="pay-note" data-pay-quote hidden>Add-ons with starting prices need a quote first, so please request this order on Ko-fi.</p>
+
+          <div class="paypal-box" id="paypal-box" data-paypal hidden>
+            <fieldset>
+              <legend>HOW DO YOU WANT TO PAY?</legend>
+              <label class="rig"><input type="radio" name="paypart" value="full" checked><span>Pay in full</span><b data-pay-full></b></label>
+              <label class="rig"><input type="radio" name="paypart" value="half"><span>Pay in 2 parts: 50% now, 50% before the final files</span><b data-pay-half></b></label>
+            </fieldset>
+            <fieldset>
+              <legend>WHERE SHOULD ANNIE CONTACT YOU?</legend>
+              <div class="contact-pick">
+                <label class="rig"><input type="radio" name="contact" value="Discord" checked><span>Discord</span></label>
+                <label class="rig"><input type="radio" name="contact" value="X"><span>X (Twitter)</span></label>
+              </div>
+              <label class="field"><span data-contact-label>Your Discord username</span>
+                <input type="text" name="handle" maxlength="40" autocomplete="off" spellcheck="false" placeholder="username" required></label>
+            </fieldset>
+            <label class="rig agree"><input type="checkbox" name="tos"><span>I've read and agree to the <a href="/commission-rules" target="_blank">commission rules</a></span></label>
+            <p class="pay-error" data-pay-error role="alert" hidden></p>
+            <div class="paypal-buttons" data-paypal-buttons><p class="pay-note">Loading PayPal…</p></div>
+            <p class="pay-note">Your username is sent along with the payment, so Annie knows where to reach you.</p>
+          </div>
+
+          <div class="paid" data-paid hidden tabindex="-1">
+            <h3>★ PAYMENT RECEIVED</h3>
+            <p data-paid-text></p>
+            <p>Send your references to Annie there anytime:</p>
+            <div class="pay-choice">
+              <a class="btn ghost" href="https://discord.com/users/1294194698499526693" target="_blank" rel="noopener">ANNIE ON DISCORD <i class="tri" aria-hidden="true"></i></a>
+              <a class="btn ghost" href="https://x.com/StarryAnn__" target="_blank" rel="noopener">ANNIE ON X <i class="tri" aria-hidden="true"></i></a>
+            </div>
+          </div>
         </aside>
       </form>
 
@@ -101,9 +136,9 @@
       <h2 class="stage-title" id="game-rules"><b><i class="tri" aria-hidden="true"></i></b>GAME RULES</h2>
       <p class="stage-lead">The short version. Please read the full terms before you request.</p>
       <div class="rules-teaser">
-        <div class="panel"><h3>PAYMENT</h3><p>Work starts once your first payment is received.</p></div>
+        <div class="panel"><h3>PAYMENT</h3><p>Request on Ko-fi, or pay with PayPal in full or in 2 parts. Work starts once your first payment is received.</p></div>
         <div class="panel"><h3>TURNAROUND</h3><p>Art only: usually 14 to 20 days. Art with rigging or animation: 15 to 30 days. Exact timing depends on the queue.</p></div>
-        <div class="panel"><h3>REFUNDS</h3><p>No refunds.</p></div>
+        <div class="panel"><h3>REFUNDS</h3><p>No refunds, unless I decline your order before I start working on it.</p></div>
       </div>
       <a class="more" href="/commission-rules">READ THE FULL TOS <i class="tri" aria-hidden="true"></i></a>
     </div>
@@ -123,5 +158,6 @@
 <a class="cocoa" href="https://ko-fi.com/starryann" target="_blank" rel="noopener"><span aria-hidden="true">♡</span> BUY ME CHOCOLATTE</a>
 <script src="js/arcade.js" defer></script>
 <script src="js/calculator.js" defer></script>
+<script src="js/paypal.js" defer></script>
 </body>
 </html>

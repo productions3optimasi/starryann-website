@@ -76,6 +76,15 @@ Form di halaman Reviews aktif sejak 11 Des 2026. Ulasan masuk ke Google Sheet "R
 
 Alamat web app ada di baris `REVIEWS_ENDPOINT` di `site/js/reviews.js`. Alamat itu bukan kunci rahasia. Kalau kode Apps Script diubah, buat deployment baru (Deploy, Manage deployments, Edit, New version) supaya alamatnya tetap sama. Jangan menghapus tab "Reviews". Kalau kolom approved hanya bertulisan FALSE tanpa kotak centang, pilih selnya lalu Insert > Checkbox, atau ketik TRUE. untuk membuang ulasan uji atau spam, hapus barisnya saja (klik kanan nomor baris, Delete row). Sebaiknya akses spreadsheet diatur "Restricted", karena web app sudah punya jalurnya sendiri.
 
+## Pembayaran PayPal (15 Des 2026)
+Di halaman Commission Prices, di bawah total kalkulator, ada dua pilihan: REQUEST ON KO-FI dan PAY WITH PAYPAL (bayar penuh atau 2x 50%). Sebelum bayar, klien mengisi username Discord atau X; username itu ikut tertulis di rincian transaksi PayPal-mu.
+
+Yang perlu Annie lakukan:
+1. Pakai akun PayPal Business (upgrade gratis dari akun pribadi).
+2. Di developer.paypal.com > Apps & Credentials > Create App, salin Client ID versi Sandbox (uji coba) dan Live. Kirim ke Claude. Jangan pernah mengirim Secret.
+3. Setiap ada pembayaran, cocokkan nominal di email PayPal dengan pesanan sebelum mulai mengerjakan.
+4. Pembayaran kedua (50%) ditagih lewat PayPal Invoice sebelum file final dikirim.
+
 ## Menyimpan ke GitHub (dipandu Claude, 12 Des 2026)
 GitHub = lemari arsip online untuk folder proyek ini: semua riwayat perubahan ikut tersimpan, dan nanti hosting (misalnya Cloudflare Pages) bisa mengambil website langsung dari sana.
 
