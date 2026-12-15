@@ -100,6 +100,11 @@
   clip.muted = true; clip.loop = true; clip.playsInline = true; clip.hidden = true;
   clip.setAttribute("muted", ""); clip.setAttribute("playsinline", "");
   big.after(clip);
+  // Live2D showcase (data-youtube="VIDEO_ID"): YouTube player, privacy mode, only loaded when opened
+  var tube = document.createElement("div");
+  tube.className = "tube"; tube.hidden = true;
+  clip.after(tube);
+  function tubeOff() { tube.hidden = true; tube.textContent = ""; }
   var title = viewer.querySelector("[data-viewer-title]");
   var current = null;
 
@@ -112,8 +117,22 @@
     current = btn;
     var img = btn.querySelector("img");
     var video = btn.getAttribute("data-video");
+    var yt = btn.getAttribute("data-youtube");
     clip.pause();
-    if (video && !calm) {
+    tubeOff();
+    if (yt) {
+      big.hidden = true; big.removeAttribute("src");
+      clip.hidden = true; clip.removeAttribute("src"); clip.load();
+      var frame = document.createElement("iframe");
+      frame.src = "https://www.youtube-nocookie.com/embed/" + encodeURIComponent(yt) + "?rel=0&playsinline=1" + (calm ? "" : "&autoplay=1");
+      frame.title = img.alt + " (video)";
+      frame.allow = "autoplay; encrypted-media; picture-in-picture; fullscreen";
+      frame.allowFullscreen = true;
+      frame.referrerPolicy = "strict-origin-when-cross-origin";
+      tube.appendChild(frame);
+      tube.hidden = false;
+      document.dispatchEvent(new CustomEvent("starryann:showcase"));   // pauses the STARLIGHT TUNES
+    } else if (video && !calm) {
       big.hidden = true; big.removeAttribute("src");
       clip.hidden = false;
       clip.poster = btn.getAttribute("data-full");
@@ -151,6 +170,7 @@
   viewer.addEventListener("close", function () {
     big.removeAttribute("src");
     clip.pause(); clip.removeAttribute("src"); clip.load();
+    tubeOff();
     if (current) current.focus();
   });
 })();
@@ -191,6 +211,8 @@ var BGM_CREDIT = "";    // e.g. "Music: Song Title by Composer (CC0)"
   function stop() { audio.pause(); show(false); store(KEY_ON, "0"); }
 
   btn.addEventListener("click", function () { if (audio.paused) play(); else stop(); });
+  // a Live2D showcase video has its own sound, so the music steps aside
+  document.addEventListener("starryann:showcase", function () { if (!audio.paused) stop(); });
   // keep the song going from the same spot when the visitor moves to another page
   window.addEventListener("pagehide", function () { if (!audio.paused) store(KEY_AT, String(audio.currentTime)); });
   show(false);

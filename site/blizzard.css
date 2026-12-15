@@ -248,7 +248,10 @@ a:hover { color: var(--snow); }
   aspect-ratio: 16 / 9; overflow: hidden;
 }
 .stage-card[data-kind="eye-banner"] button { aspect-ratio: 3 / 1; }
-.stage-card button[data-video] { position: relative; }
+.stage-card button[data-video], .stage-card button[data-youtube] { position: relative; }
+.viewer .tube { width: min(100%, calc(76vh * 16 / 9)); aspect-ratio: 16 / 9; margin: 0 auto; background: #000; }
+.viewer .tube[hidden] { display: none; }
+.viewer .tube iframe { width: 100%; height: 100%; border: 0; display: block; }
 .stage-card button:focus-visible { outline: 3px solid var(--star); outline-offset: -3px; }
 .stage-card img { width: 100%; height: 100%; object-fit: cover; object-position: center 30%; }
 .stage-card:hover, .stage-card:focus-within {
