@@ -501,6 +501,11 @@ s.was { color: var(--mist); text-decoration-thickness: 2px; margin-right: 6px; f
 .paid h3 { font-family: var(--pixel); font-weight: 400; font-size: 12px; color: var(--star); margin: 0 0 12px; }
 .paid p { color: var(--soft); font-size: 15px; }
 .paid:focus { outline: none; }
+.pay-pop { width: min(560px, 94vw); }
+.pay-pop-body { padding: 22px clamp(16px, 4vw, 28px) 26px; display: grid; gap: 12px; }
+.pay-pop-body p { margin: 0; font-size: 16px; line-height: 1.55; color: var(--soft); }
+.pay-pop-body .pay-pop-hi { font-family: var(--pixel); font-size: clamp(16px, 4vw, 22px); color: var(--star); text-shadow: 3px 3px 0 var(--drop); line-height: 1.4; }
+.pay-pop-links { display: grid; gap: 12px; margin-top: 6px; }
 
 .included { margin-top: 56px; }
 .included .panel { max-width: 880px; }

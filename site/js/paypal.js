@@ -1,11 +1,14 @@
 /* StarryAnn: pay a commission directly with PayPal, using the total from calculator.js.
 
-   PAYPAL_CLIENT_ID comes from developer.paypal.com > Apps & Credentials (the "Client ID", which is public).
-   Use the Sandbox Client ID to test with play money, then swap in the Live Client ID.
+   The Client IDs come from developer.paypal.com > Apps & Credentials (the "Client ID", which is public).
+   On this laptop (localhost) the SANDBOX one is used, so tests only move play money.
+   On the real website the LIVE one is used automatically.
    NEVER paste the "Secret" here or anywhere else on the site.
-   Empty = the PAY WITH PAYPAL button stays hidden and only Ko-fi shows. */
+   Both empty = the PAY WITH PAYPAL button stays hidden and only Ko-fi shows. */
 
-var PAYPAL_CLIENT_ID = "Aetkgsy94peXEYRhOCGf-qZD5ZAlFFTDe_RWU9lsWsFyxSyklPcAWPJdcuoNMX8CAZkALULBQg2u4E_Z";   // SANDBOX (play money). Swap to the Live Client ID before the site goes live.
+var PAYPAL_CLIENT_ID_SANDBOX = "Aetkgsy94peXEYRhOCGf-qZD5ZAlFFTDe_RWU9lsWsFyxSyklPcAWPJdcuoNMX8CAZkALULBQg2u4E_Z";
+var PAYPAL_CLIENT_ID_LIVE = "BAAqE5yTRrGlx46HfE3bYSjmzK03mEwUNiiXF5sQM9O8pUEJAOFhLukHFOxZqiykpm9RmP1sghwP7dRKe4";
+var PAYPAL_CLIENT_ID = /^(localhost|127\.0\.0\.1|\[::1\]|)$/.test(location.hostname) ? PAYPAL_CLIENT_ID_SANDBOX : PAYPAL_CLIENT_ID_LIVE;
 var PAYPAL_CURRENCY = "USD";
 
 (function () {
@@ -24,7 +27,19 @@ var PAYPAL_CURRENCY = "USD";
   var errorBox = box.querySelector("[data-pay-error]");
   var slot = box.querySelector("[data-paypal-buttons]");
   var paid = document.querySelector("[data-paid]");
+  var pop = document.getElementById("pay-pop");
   var loaded = false;
+
+  // bring the thank-you message on the page into view (the PayPal window had the focus)
+  function showPaid() {
+    paid.scrollIntoView({ behavior: "smooth", block: "center" });
+    paid.focus({ preventScroll: true });
+  }
+  if (pop) {
+    pop.querySelector("[data-pop-close]").addEventListener("click", function () { pop.close(); });
+    pop.addEventListener("click", function (e) { if (e.target === pop) pop.close(); });
+    pop.addEventListener("close", showPaid);
+  }
 
   function money(n) { return "$" + (Number.isInteger(n) ? String(n) : n.toFixed(2)); }
   function order() { return window.STARRYANN_ORDER || { summary: "", total: 0, quoteFirst: true }; }
@@ -96,12 +111,13 @@ var PAYPAL_CURRENCY = "USD";
             where + " at @" + cleanHandle() + ". Your order number is " + (details.id || data.orderID) + ".";
           if (radio("paypart") === "half") text += " The other 50% is sent to you as a PayPal invoice before the final files.";
           paid.querySelector("[data-paid-text]").textContent = text;
+          if (pop) pop.querySelector("[data-pop-text]").textContent = text;
           box.hidden = true;
           openBtn.hidden = true;
           paid.hidden = false;
-          // the PayPal window had the focus, so bring the thank-you message into view on purpose
-          paid.scrollIntoView({ behavior: "smooth", block: "center" });
-          paid.focus({ preventScroll: true });
+          // a thank-you popup first; the same message also stays on the page underneath
+          if (pop && typeof pop.showModal === "function") pop.showModal();
+          else showPaid();
         });
       },
       onCancel: function () { showError("Payment cancelled. Nothing was charged."); },

@@ -82,8 +82,9 @@ Di halaman Commission Prices, di bawah total kalkulator, ada dua pilihan: REQUES
 Yang perlu Annie lakukan:
 1. Pakai akun PayPal Business (upgrade gratis dari akun pribadi).
 2. Di developer.paypal.com > Apps & Credentials > Create App, salin Client ID versi Sandbox (uji coba) dan Live. Kirim ke Claude. Jangan pernah mengirim Secret.
-3. Setiap ada pembayaran, cocokkan nominal di email PayPal dengan pesanan sebelum mulai mengerjakan.
-4. Pembayaran kedua (50%) ditagih lewat PayPal Invoice sebelum file final dikirim.
+3. Di laptop (pratinjau) tombol PayPal memakai Sandbox (uang mainan); di web yang tayang otomatis memakai akun Live (uang sungguhan). Uji di laptop dengan akun Sandbox bertipe Personal.
+4. Setiap ada pembayaran, cocokkan nominal di email PayPal dengan pesanan sebelum mulai mengerjakan.
+5. Pembayaran kedua (50%) ditagih lewat PayPal Invoice sebelum file final dikirim.
 
 ## Menyimpan ke GitHub (dipandu Claude, 12 Des 2026)
 GitHub = lemari arsip online untuk folder proyek ini: semua riwayat perubahan ikut tersimpan, dan nanti hosting (misalnya Cloudflare Pages) bisa mengambil website langsung dari sana.
