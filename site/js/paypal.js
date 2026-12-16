@@ -5,7 +5,7 @@
    NEVER paste the "Secret" here or anywhere else on the site.
    Empty = the PAY WITH PAYPAL button stays hidden and only Ko-fi shows. */
 
-var PAYPAL_CLIENT_ID = "";
+var PAYPAL_CLIENT_ID = "Aetkgsy94peXEYRhOCGf-qZD5ZAlFFTDe_RWU9lsWsFyxSyklPcAWPJdcuoNMX8CAZkALULBQg2u4E_Z";   // SANDBOX (play money). Swap to the Live Client ID before the site goes live.
 var PAYPAL_CURRENCY = "USD";
 
 (function () {
@@ -99,7 +99,9 @@ var PAYPAL_CURRENCY = "USD";
           box.hidden = true;
           openBtn.hidden = true;
           paid.hidden = false;
-          paid.focus();
+          // the PayPal window had the focus, so bring the thank-you message into view on purpose
+          paid.scrollIntoView({ behavior: "smooth", block: "center" });
+          paid.focus({ preventScroll: true });
         });
       },
       onCancel: function () { showError("Payment cancelled. Nothing was charged."); },
