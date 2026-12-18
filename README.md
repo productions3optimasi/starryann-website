@@ -100,3 +100,8 @@ Langkah Annie:
 Status: repository dibuat Annie (Private, `productions3optimasi/starryann-website`), folder ini sudah disambungkan sebagai `origin` pada 12 Des 2026.
 
 Langkah Claude (setelah Annie setuju): mengganti identitas commit ke username dan alamat noreply, menyambungkan folder ini ke repository (`git remote add origin ...`), lalu `git push -u origin main`. Saat pertama kali, jendela login GitHub muncul dan Annie yang login. Setelah itu, setiap perubahan cukup di-commit lalu `git push`.
+
+## GitHub Pages (17 sampai 18 Des 2026)
+Website tayang di **https://productions3optimasi.github.io/starryann-website/**. Setiap kali ada perubahan yang dikirim (`git push`) ke cabang `main`, GitHub otomatis menayangkan ulang folder `site/` dalam 1 sampai 2 menit (lihat tab Actions di GitHub).
+
+Link antarhalaman memakai `.html` dan relatif (`play.html`), supaya jalan di alamat `/starryann-website/`. `404.html` memakai alamat lengkap `/starryann-website/...`. Di web ini tombol PayPal memakai akun Live (uang sungguhan).

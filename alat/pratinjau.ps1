@@ -14,6 +14,7 @@ try {
   while ($listener.IsListening) {
     $ctx = $listener.GetContext()
     $path = [Uri]::UnescapeDataString($ctx.Request.Url.AbsolutePath)
+    $path = $path -replace '^/starryann-website(?=/|$)', ''   # base path GitHub Pages (dipakai 404.html)
     $file = [IO.Path]::GetFullPath((Join-Path $site $path.TrimStart('/')))
     $status = 200
     if (-not $file.StartsWith($site)) { $file = '' }
