@@ -95,16 +95,27 @@
   var viewer = document.getElementById("viewer");
   if (!viewer || typeof viewer.showModal !== "function") return;
   var big = viewer.querySelector("img");
+  // stage: holds the still image, the animation, the YouTube box and the big PLAY button on top
+  var stage = document.createElement("div");
+  stage.className = "viewer-stage";
+  big.before(stage);
+  stage.appendChild(big);
   // animated artwork (data-video on the card button) plays as a silent loop in the viewer
   var clip = document.createElement("video");
   clip.muted = true; clip.loop = true; clip.playsInline = true; clip.hidden = true;
   clip.setAttribute("muted", ""); clip.setAttribute("playsinline", "");
-  big.after(clip);
-  // Live2D showcase (data-youtube="VIDEO_ID"): YouTube player, privacy mode, only loaded when opened
+  stage.appendChild(clip);
+  // Live2D showcase (data-youtube="VIDEO_ID"): YouTube player, privacy mode, only loaded after PLAY
   var tube = document.createElement("div");
   tube.className = "tube"; tube.hidden = true;
-  clip.after(tube);
+  stage.appendChild(tube);
+  // animated and showcase pieces open on the still illustration first; PLAY starts the motion
+  var play = document.createElement("button");
+  play.type = "button"; play.className = "viewer-play"; play.hidden = true;
+  play.innerHTML = '<i class="tri" aria-hidden="true"></i> <span></span>';
+  stage.appendChild(play);
   function tubeOff() { tube.hidden = true; tube.textContent = ""; }
+  function clipOff() { clip.pause(); clip.hidden = true; clip.removeAttribute("src"); clip.load(); }
   // shape of the open piece (width / height); the CSS sizes img, video and the YouTube box from it
   function shape(w, h) { if (w && h) viewer.style.setProperty("--ar", (w / h).toFixed(4)); }
   clip.addEventListener("loadedmetadata", function () { shape(clip.videoWidth, clip.videoHeight); });
@@ -121,15 +132,32 @@
     var img = btn.querySelector("img");
     var video = btn.getAttribute("data-video");
     var yt = btn.getAttribute("data-youtube");
-    clip.pause();
+    clipOff();
     tubeOff();
     shape(img.naturalWidth || img.width, img.naturalHeight || img.height);
+    big.hidden = false;
+    big.src = btn.getAttribute("data-full");
+    big.alt = img.alt;
+    big.width = img.naturalWidth || img.width;
+    big.height = img.naturalHeight || img.height;
+    play.hidden = !(yt || video);
+    play.querySelector("span").textContent = yt ? "PLAY VIDEO" : "PLAY ANIMATION";
+    play.setAttribute("aria-label", (yt ? "Play showcase video: " : "Play animation: ") + img.alt);
+    title.textContent = btn.closest("figure").querySelector("figcaption b").textContent;
+    if (!viewer.open) viewer.showModal();
+  }
+  play.addEventListener("click", function () {
+    if (!current) return;
+    var img = current.querySelector("img");
+    var video = current.getAttribute("data-video");
+    var yt = current.getAttribute("data-youtube");
+    play.hidden = true;
     if (yt) {
       shape(16, 9);
-      big.hidden = true; big.removeAttribute("src");
-      clip.hidden = true; clip.removeAttribute("src"); clip.load();
+      big.hidden = true;
       var frame = document.createElement("iframe");
-      frame.src = "https://www.youtube-nocookie.com/embed/" + encodeURIComponent(yt) + "?rel=0&playsinline=1" + (calm ? "" : "&autoplay=1");
+      // the visitor pressed PLAY, so autoplay is their choice (also with reduced motion)
+      frame.src = "https://www.youtube-nocookie.com/embed/" + encodeURIComponent(yt) + "?rel=0&playsinline=1&autoplay=1";
       frame.title = img.alt + " (video)";
       frame.allow = "autoplay; encrypted-media; picture-in-picture; fullscreen";
       frame.allowFullscreen = true;
@@ -137,24 +165,16 @@
       tube.appendChild(frame);
       tube.hidden = false;
       document.dispatchEvent(new CustomEvent("starryann:showcase"));   // pauses the STARLIGHT TUNES
-    } else if (video && !calm) {
-      big.hidden = true; big.removeAttribute("src");
+      frame.focus();
+    } else if (video) {
+      big.hidden = true;
       clip.hidden = false;
-      clip.poster = btn.getAttribute("data-full");
+      clip.poster = current.getAttribute("data-full");
       clip.setAttribute("aria-label", img.alt + " (animated)");
       clip.src = video;
       clip.play().catch(function () { /* stays on the poster */ });
-    } else {
-      clip.hidden = true; clip.removeAttribute("src"); clip.load();
-      big.hidden = false;
-      big.src = btn.getAttribute("data-full");
-      big.alt = img.alt;
-      big.width = img.naturalWidth || img.width;
-      big.height = img.naturalHeight || img.height;
     }
-    title.textContent = btn.closest("figure").querySelector("figcaption b").textContent;
-    if (!viewer.open) viewer.showModal();
-  }
+  });
   function step(d) {
     var list = shown();
     var at = list.indexOf(current);
@@ -174,8 +194,9 @@
   viewer.addEventListener("click", function (e) { if (e.target === viewer) viewer.close(); });
   viewer.addEventListener("close", function () {
     big.removeAttribute("src");
-    clip.pause(); clip.removeAttribute("src"); clip.load();
+    clipOff();
     tubeOff();
+    play.hidden = true;
     if (current) current.focus();
   });
 })();

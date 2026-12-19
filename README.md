@@ -106,6 +106,7 @@ Portfolio kini punya 9 karya Live2D (STAGE 15 sampai 23), termasuk 3 Chibi Live2
 
 ## Tampilan besar karya (19 Des 2026)
 Saat karya diklik, semua karya dengan bentuk yang sama terbuka sama besar: ilustrasi dan Live2D (termasuk video YouTube) selebar layar, eye banner juga. Gambar atau video yang filenya kecil ikut diperbesar. Kalau ada yang kurang tajam, kirim file yang lebih besar (lebar minimal 1600 px).
+Karya berlabel ANIMATED atau SHOWCASE terbuka sebagai gambar diam dulu; animasi atau videonya baru jalan setelah tombol PLAY di tengah gambar ditekan.
 
 ## GitHub Pages (17 sampai 18 Des 2026)
 Website tayang di **https://productions3optimasi.github.io/starryann-website/**. Setiap kali ada perubahan yang dikirim (`git push`) ke cabang `main`, GitHub otomatis menayangkan ulang folder `site/` dalam 1 sampai 2 menit (lihat tab Actions di GitHub).
