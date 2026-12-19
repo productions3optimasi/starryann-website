@@ -95,7 +95,7 @@
   var viewer = document.getElementById("viewer");
   if (!viewer || typeof viewer.showModal !== "function") return;
   var big = viewer.querySelector("img");
-  // stage: holds the still image, the animation, the YouTube box and the big PLAY button on top
+  // stage: holds the still image, the animation and the YouTube box
   var stage = document.createElement("div");
   stage.className = "viewer-stage";
   big.before(stage);
@@ -109,11 +109,12 @@
   var tube = document.createElement("div");
   tube.className = "tube"; tube.hidden = true;
   stage.appendChild(tube);
-  // animated and showcase pieces open on the still illustration first; PLAY starts the motion
+  // animated and showcase pieces open on the still illustration first; PLAY (between PREV and NEXT) starts the motion
   var play = document.createElement("button");
   play.type = "button"; play.className = "viewer-play"; play.hidden = true;
-  play.innerHTML = '<i class="tri" aria-hidden="true"></i> <span></span>';
-  stage.appendChild(play);
+  play.innerHTML = '<i class="tri" aria-hidden="true"></i> PLAY';
+  var nextBtn = viewer.querySelector("[data-viewer-next]");
+  nextBtn.parentNode.insertBefore(play, nextBtn);
   function tubeOff() { tube.hidden = true; tube.textContent = ""; }
   function clipOff() { clip.pause(); clip.hidden = true; clip.removeAttribute("src"); clip.load(); }
   // shape of the open piece (width / height); the CSS sizes img, video and the YouTube box from it
@@ -141,7 +142,6 @@
     big.width = img.naturalWidth || img.width;
     big.height = img.naturalHeight || img.height;
     play.hidden = !(yt || video);
-    play.querySelector("span").textContent = yt ? "PLAY VIDEO" : "PLAY ANIMATION";
     play.setAttribute("aria-label", (yt ? "Play showcase video: " : "Play animation: ") + img.alt);
     title.textContent = btn.closest("figure").querySelector("figcaption b").textContent;
     if (!viewer.open) viewer.showModal();
