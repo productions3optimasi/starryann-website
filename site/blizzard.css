@@ -282,12 +282,13 @@ a:hover { color: var(--snow); }
 .viewer video[hidden], .viewer img[hidden] { display: none; }
 .viewer-stage { position: relative; }
 .viewer-play {
-  position: absolute; right: 14px; bottom: 14px; z-index: 1;
+  position: absolute; right: 14px; top: 14px; z-index: 1;
   display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 14px; cursor: pointer;
   font-family: var(--pixel); font-size: 11px; color: var(--night); background: var(--star);
   border: 3px solid var(--night); box-shadow: 4px 4px 0 var(--drop);
 }
 .viewer-play .tri { position: relative; top: -.15em; }
+.pause-ico { display: inline-block; flex: none; width: .6em; height: .7em; border-left: .22em solid currentColor; border-right: .22em solid currentColor; box-sizing: border-box; position: relative; top: -.1em; }
 .viewer-play:hover { background: var(--snow); }
 .viewer-play:focus-visible { outline: 3px solid var(--ice); outline-offset: 3px; }
 .viewer-play[hidden] { display: none; }
