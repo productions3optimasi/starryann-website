@@ -44,6 +44,7 @@ $works = @(
   @('STARRYANN_S EYEBANNER.jpg', 'starryann-eye-banner-night'),
   @('eye-hachimitsuvespa.png', 'hachimitsu-vespa-eye-banner'),
   @('eye-kittyko.png', 'kittyko-eye-banner'),
+  @('eye-sunnyinorbit.png', 'sunnyinorbit-eye-banner'),
   @('live2d\Shenanigami.png', 'shenanigami-live2d-model'),
   @('live2d\Starryann.png', 'katsumi-nata-live2d-model'),
   @('live2d\WeatheringCandy.png', 'weatheringcandy-live2d-model'),
