@@ -102,7 +102,7 @@ Status: repository dibuat Annie (Private, `productions3optimasi/starryann-websit
 Langkah Claude (setelah Annie setuju): mengganti identitas commit ke username dan alamat noreply, menyambungkan folder ini ke repository (`git remote add origin ...`), lalu `git push -u origin main`. Saat pertama kali, jendela login GitHub muncul dan Annie yang login. Setelah itu, setiap perubahan cukup di-commit lalu `git push`.
 
 ## Live2D baru (19 Des 2026)
-Portfolio kini punya 9 karya Live2D (STAGE 15 sampai 23), termasuk 3 Chibi Live2D. Chibi Shylily memutar video YouTube saat diklik. Gambar aslinya ada di `bahan/live2d/`.
+Portfolio kini punya 9 karya Live2D (STAGE 15 sampai 23), termasuk 3 Chibi Live2D. Chibi Shylily memutar video YouTube saat diklik. Filter di Portfolio: LIVE2D (model biasa) dan CHIBI LIVE2D (chibi) terpisah. Gambar aslinya ada di `bahan/live2d/`.
 
 ## Tampilan besar karya (19 Des 2026)
 Saat karya diklik, semua karya dengan bentuk yang sama terbuka sama besar: ilustrasi dan Live2D (termasuk video YouTube) selebar layar, eye banner juga. Gambar atau video yang filenya kecil ikut diperbesar. Kalau ada yang kurang tajam, kirim file yang lebih besar (lebar minimal 1600 px).
