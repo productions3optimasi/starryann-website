@@ -249,7 +249,7 @@ a:hover { color: var(--snow); }
 }
 .stage-card[data-kind="eye-banner"] button { aspect-ratio: 3 / 1; }
 .stage-card button[data-video], .stage-card button[data-youtube] { position: relative; }
-.viewer .tube { width: min(100%, calc(76vh * 16 / 9)); aspect-ratio: 16 / 9; margin: 0 auto; background: #000; }
+.viewer .tube { background: #000; }
 .viewer .tube[hidden] { display: none; }
 .viewer .tube iframe { width: 100%; height: 100%; border: 0; display: block; }
 .stage-card button:focus-visible { outline: 3px solid var(--star); outline-offset: -3px; }
@@ -273,7 +273,12 @@ a:hover { color: var(--snow); }
   box-shadow: 10px 10px 0 var(--drop); color: var(--soft);
 }
 .viewer::backdrop { background: rgba(3, 6, 22, .9); }
-.viewer img, .viewer video { max-height: 76vh; max-width: 100%; width: auto; height: auto; margin: 0 auto; display: block; }
+/* every piece opens at the same size for its shape: as wide as the screen allows, at most 76vh tall.
+   --ar (width / height) is set by arcade.js; small files are scaled up so nothing opens tiny */
+.viewer img, .viewer video, .viewer .tube {
+  width: min(calc(94vw - 8px), 1392px, calc(76vh * var(--ar, 1.7778))); height: auto;
+  aspect-ratio: var(--ar, 1.7778); object-fit: contain; margin: 0 auto; display: block;
+}
 .viewer video[hidden], .viewer img[hidden] { display: none; }
 .anim-badge {
   position: absolute; top: 8px; left: 8px; z-index: 1; pointer-events: none;

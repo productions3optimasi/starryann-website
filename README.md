@@ -101,6 +101,9 @@ Status: repository dibuat Annie (Private, `productions3optimasi/starryann-websit
 
 Langkah Claude (setelah Annie setuju): mengganti identitas commit ke username dan alamat noreply, menyambungkan folder ini ke repository (`git remote add origin ...`), lalu `git push -u origin main`. Saat pertama kali, jendela login GitHub muncul dan Annie yang login. Setelah itu, setiap perubahan cukup di-commit lalu `git push`.
 
+## Tampilan besar karya (19 Des 2026)
+Saat karya diklik, semua karya dengan bentuk yang sama terbuka sama besar: ilustrasi dan Live2D (termasuk video YouTube) selebar layar, eye banner juga. Gambar atau video yang filenya kecil ikut diperbesar. Kalau ada yang kurang tajam, kirim file yang lebih besar (lebar minimal 1600 px).
+
 ## GitHub Pages (17 sampai 18 Des 2026)
 Website tayang di **https://productions3optimasi.github.io/starryann-website/**. Setiap kali ada perubahan yang dikirim (`git push`) ke cabang `main`, GitHub otomatis menayangkan ulang folder `site/` dalam 1 sampai 2 menit (lihat tab Actions di GitHub).
 

@@ -105,6 +105,9 @@
   tube.className = "tube"; tube.hidden = true;
   clip.after(tube);
   function tubeOff() { tube.hidden = true; tube.textContent = ""; }
+  // shape of the open piece (width / height); the CSS sizes img, video and the YouTube box from it
+  function shape(w, h) { if (w && h) viewer.style.setProperty("--ar", (w / h).toFixed(4)); }
+  clip.addEventListener("loadedmetadata", function () { shape(clip.videoWidth, clip.videoHeight); });
   var title = viewer.querySelector("[data-viewer-title]");
   var current = null;
 
@@ -120,7 +123,9 @@
     var yt = btn.getAttribute("data-youtube");
     clip.pause();
     tubeOff();
+    shape(img.naturalWidth || img.width, img.naturalHeight || img.height);
     if (yt) {
+      shape(16, 9);
       big.hidden = true; big.removeAttribute("src");
       clip.hidden = true; clip.removeAttribute("src"); clip.load();
       var frame = document.createElement("iframe");
