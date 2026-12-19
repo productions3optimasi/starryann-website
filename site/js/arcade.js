@@ -95,7 +95,7 @@
   var viewer = document.getElementById("viewer");
   if (!viewer || typeof viewer.showModal !== "function") return;
   var big = viewer.querySelector("img");
-  // stage: holds the still image, the animation and the YouTube box
+  // stage: holds the still image, the animation, the YouTube box and the PLAY button
   var stage = document.createElement("div");
   stage.className = "viewer-stage";
   big.before(stage);
@@ -109,12 +109,11 @@
   var tube = document.createElement("div");
   tube.className = "tube"; tube.hidden = true;
   stage.appendChild(tube);
-  // animated and showcase pieces open on the still illustration first; PLAY (between PREV and NEXT) starts the motion
+  // animated and showcase pieces open on the still illustration first; PLAY (bottom right of the picture) starts the motion
   var play = document.createElement("button");
   play.type = "button"; play.className = "viewer-play"; play.hidden = true;
   play.innerHTML = '<i class="tri" aria-hidden="true"></i> PLAY';
-  var nextBtn = viewer.querySelector("[data-viewer-next]");
-  nextBtn.parentNode.insertBefore(play, nextBtn);
+  stage.appendChild(play);
   function tubeOff() { tube.hidden = true; tube.textContent = ""; }
   function clipOff() { clip.pause(); clip.hidden = true; clip.removeAttribute("src"); clip.load(); }
   // shape of the open piece (width / height); the CSS sizes img, video and the YouTube box from it
