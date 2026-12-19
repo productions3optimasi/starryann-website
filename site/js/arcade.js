@@ -109,28 +109,19 @@
   var tube = document.createElement("div");
   tube.className = "tube"; tube.hidden = true;
   stage.appendChild(tube);
-  // animated and showcase pieces open on the still illustration first; the PLAY / PAUSE button
-  // (top right of the picture) starts the motion and stays there to pause and resume it
+  // animated and showcase pieces open on the still illustration first; the button at the top right
+  // of the picture starts the motion. Animations keep it as PLAY / PAUSE; YouTube has its own controls,
+  // so there the button goes away once the video starts
   var play = document.createElement("button");
   play.type = "button"; play.className = "viewer-play"; play.hidden = true;
   stage.appendChild(play);
-  var playing = false, frame = null;
+  var frame = null;
   function label(on) {
-    playing = on;
     play.innerHTML = on ? '<i class="pause-ico" aria-hidden="true"></i> PAUSE' : '<i class="tri" aria-hidden="true"></i> PLAY';
     play.setAttribute("aria-pressed", on ? "true" : "false");
   }
   clip.addEventListener("play", function () { label(true); });
   clip.addEventListener("pause", function () { if (!clip.hidden) label(false); });
-  // YouTube tells the page when its video plays or pauses (also from its own controls)
-  function yt(cmd) { if (frame) frame.contentWindow.postMessage(JSON.stringify({ event: "command", func: cmd, args: [] }), "*"); }
-  window.addEventListener("message", function (e) {
-    if (!frame || e.source !== frame.contentWindow) return;
-    var d; try { d = JSON.parse(e.data); } catch (err) { return; }
-    var st = d && d.info && d.info.playerState;
-    if (st === 1) label(true);
-    if (st === 2 || st === 0) label(false);
-  });
   function tubeOff() { tube.hidden = true; tube.textContent = ""; frame = null; }
   function clipOff() { clip.pause(); clip.hidden = true; clip.removeAttribute("src"); clip.load(); }
   // shape of the open piece (width / height); the CSS sizes img, video and the YouTube box from it
@@ -169,24 +160,18 @@
     var video = current.getAttribute("data-video");
     var ytId = current.getAttribute("data-youtube");
     if (ytId) {
-      if (frame) { yt(playing ? "pauseVideo" : "playVideo"); label(!playing); return; }
       shape(16, 9);
       big.hidden = true;
       frame = document.createElement("iframe");
-      // the visitor pressed PLAY, so autoplay is their choice (also with reduced motion);
-      // enablejsapi lets the PAUSE button talk to the player
-      frame.src = "https://www.youtube-nocookie.com/embed/" + encodeURIComponent(ytId) +
-        "?rel=0&playsinline=1&autoplay=1&enablejsapi=1&origin=" + encodeURIComponent(location.origin);
+      // the visitor pressed PLAY, so autoplay is their choice (also with reduced motion)
+      frame.src = "https://www.youtube-nocookie.com/embed/" + encodeURIComponent(ytId) + "?rel=0&playsinline=1&autoplay=1";
       frame.title = img.alt + " (video)";
       frame.allow = "autoplay; encrypted-media; picture-in-picture; fullscreen";
       frame.allowFullscreen = true;
       frame.referrerPolicy = "strict-origin-when-cross-origin";
-      frame.addEventListener("load", function () {
-        if (frame) frame.contentWindow.postMessage(JSON.stringify({ event: "listening", id: "starryann" }), "*");
-      });
       tube.appendChild(frame);
       tube.hidden = false;
-      label(true);
+      play.hidden = true;
       document.dispatchEvent(new CustomEvent("starryann:showcase"));   // pauses the STARLIGHT TUNES
     } else if (video) {
       if (!clip.hidden) { if (clip.paused) clip.play().catch(function () {}); else clip.pause(); return; }
