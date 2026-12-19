@@ -47,6 +47,12 @@ $works = @(
   @('live2d\Shenanigami.png', 'shenanigami-live2d-model'),
   @('live2d\Starryann.png', 'katsumi-nata-live2d-model'),
   @('live2d\WeatheringCandy.png', 'weatheringcandy-live2d-model'),
+  @('live2d\TimberTallow Model.png', 'timbertallow-live2d-model'),
+  @('live2d\Velora Jester Model.png', 'velora-jester-live2d-model'),
+  @('live2d\Zaire Kallen Model.png', 'zaire-kallen-live2d-model'),
+  @('live2d\Shylily Chibi.png', 'shylily-chibi-live2d-model'),
+  @('live2d\DefnotaCat Chibi.png', 'defnotacat-chibi-live2d-model'),
+  @('live2d\Timber Tallow Chibi.png', 'timbertallow-chibi-live2d-model'),
   @('animasi\mollytherave-static.png', 'mollytherave-anime-illustration'),
   @('ilustrasi\witchhazelhyena.png', 'witchhazelhyena-anime-illustration'),
   @('ilustrasi\mollytherave-autumn.png', 'mollytherave-autumn-anime-illustration')
