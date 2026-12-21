@@ -1,0 +1,11 @@
+// Cloudflare (Workers static assets): publishes only the site/ folder of this repo.
+// Plain HTML, no build step. starryann.com is attached in the Cloudflare dashboard.
+{
+  "name": "starryann",
+  "compatibility_date": "2026-12-01",
+  "assets": {
+    "directory": "./site",
+    "not_found_handling": "404-page",
+    "html_handling": "auto-trailing-slash"
+  }
+}

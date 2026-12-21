@@ -56,3 +56,9 @@ Setiap selesai mengubah kode, perbarui `README.md`, `CLAUDE.md`, dan `BLUEPRINT.
 - Link antarhalaman relatif dengan `.html` (`play.html`, `commission-prices.html#live2d`), tanpa `/` di depan. Ini menggantikan aturan "link tanpa .html" di atas. `404.html` memakai `/starryann-website/...`; `alat\rakit-halaman.ps1` mengurusnya otomatis. Kalau pindah ke domain sendiri, ganti `/starryann-website/` jadi `/`. `alat\pratinjau.ps1` membuang awalan `/starryann-website` supaya 404 tetap bergaya di pratinjau.
 - PayPal: di github.io yang dipakai Client ID Live, jadi pembayaran di web yang tayang adalah uang sungguhan.
 - Catatan: dokumen GitHub menyebut Pages tidak dimaksudkan untuk web yang terutama melayani transaksi komersial. Web ini menerima pembayaran PayPal, jadi rencana jangka panjang tetap Cloudflare (Tahap 7) atau domain sendiri. Keputusan Annie.
+
+## Cloudflare dan starryann.com (21 Des 2026)
+- Domain starryann.com dibeli Annie di Hostinger. Rencana: DNS dikelola Cloudflare (nameserver diganti Annie di Hostinger), web ditayangkan Cloudflare Workers static assets dari repo GitHub (Workers Builds, tanpa build command). Konfigurasi di `wrangler.jsonc` (nama Worker `starryann`, folder `./site`, `not_found_handling: 404-page`, `html_handling: auto-trailing-slash`).
+- `404.html` sekarang memakai alamat dari `/` (bukan `/starryann-website/`); `alat\rakit-halaman.ps1` ikut diubah. Canonical, og:url, og:image, sitemap.xml, robots.txt sudah berisi https://starryann.com.
+- Animasi MP4 tetap di folder web: syarat Developer Platform Cloudflare membolehkan hosting konten (dicek 21 Des 2026).
+- Setelah starryann.com tayang: GitHub Pages diubah jadi pengalih ke starryann.com, supaya tidak ada dua alamat. Login dan akun Cloudflare dikerjakan Annie; tidak ada token di repo.

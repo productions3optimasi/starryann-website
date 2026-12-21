@@ -18,7 +18,7 @@ Get-ChildItem (Join-Path $root 'site') -Filter *.html | ForEach-Object {
   $html = [regex]::Replace($html, '(?s)<footer class="site-foot">.*?</footer>', { param($m) $footer })
   $html = [regex]::Replace($html, '(?s)<a class="cocoa".*?</a>', { param($m) $cocoa })
   $html = [regex]::Replace($html, '(<span class="comms[^"]*" data-comms>)[^<]*(</span>)', { param($m) $m.Groups[1].Value + $status + $m.Groups[2].Value })
-  if ($_.Name -eq '404.html') { $html = [regex]::Replace($html, 'href="(?=(play|anime-art-portfolio|commission-prices|commission-rules|client-reviews|about-starryann)\.html["#])', 'href="/starryann-website/') }
+  if ($_.Name -eq '404.html') { $html = [regex]::Replace($html, 'href="(?=(play|anime-art-portfolio|commission-prices|commission-rules|client-reviews|about-starryann)\.html["#])', 'href="/') }
   [IO.File]::WriteAllText($_.FullName, $html, $utf8)
   "OK  $($_.Name)"
 }
