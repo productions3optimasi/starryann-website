@@ -101,8 +101,8 @@ Status: repository dibuat Annie (Private, `productions3optimasi/starryann-websit
 
 Langkah Claude (setelah Annie setuju): mengganti identitas commit ke username dan alamat noreply, menyambungkan folder ini ke repository (`git remote add origin ...`), lalu `git push -u origin main`. Saat pertama kali, jendela login GitHub muncul dan Annie yang login. Setelah itu, setiap perubahan cukup di-commit lalu `git push`.
 
-## Domain starryann.com dan Cloudflare (21 Des 2026, sedang dipasang)
-Domain: starryann.com (dibeli di Hostinger). Hosting baru: Cloudflare (gratis), mengambil folder `site/` dari GitHub setiap ada push. Pengaturannya di `wrangler.jsonc`. Sampai pemasangan selesai, web masih tayang di GitHub Pages.
+## Alamat web: https://starryann.com (sejak 21 Des 2026)
+Domain starryann.com dibeli di Hostinger; nameserver diarahkan ke Cloudflare. Web ditayangkan Cloudflare (gratis, proyek `starryann-website`), yang mengambil folder `site/` dari GitHub setiap ada push ke `main`. Pengaturannya di `wrangler.jsonc`. Alamat lama github.io otomatis mengalihkan pengunjung ke starryann.com (folder `pengalih-github/`). Akun Cloudflare dan Hostinger dipegang Annie.
 
 ## Live2D baru (19 Des 2026)
 Portfolio kini punya 6 eye banner (STAGE 10 sampai 15, terbaru SunnyInOrbit; eye banner Shybocchi kini beranimasi) dan 9 karya Live2D (STAGE 16 sampai 24), termasuk 3 Chibi Live2D. Chibi Shylily memutar video YouTube saat diklik. Filter di Portfolio: LIVE2D (model biasa) dan CHIBI LIVE2D (chibi) terpisah. Gambar aslinya ada di `bahan/live2d/`.
