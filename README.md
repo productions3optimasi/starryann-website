@@ -107,6 +107,8 @@ Domain starryann.com dibeli di Hostinger; nameserver diarahkan ke Cloudflare. We
 ## Google Search Console (Tahap 9, mulai 21 Des 2026)
 starryann.com terdaftar di Google Search Console sebagai properti Domain (diverifikasi lewat Cloudflare, akun Google milik Annie). Sitemap: https://starryann.com/sitemap.xml.
 
+Robot AI (pilihan Annie 21 Des 2026, opsi A): robot yang mengambil karya untuk melatih AI diminta tidak masuk lewat `robots.txt`; Google, Bing, dan pencarian AI tetap boleh. Ini permintaan, bukan gembok.
+
 Daftar cek ulang:
 - [ ] 24 sampai 28 Des 2026: menu **Pages** (Halaman). Lihat berapa halaman yang sudah terindeks, dan baca alasan untuk yang belum. Wajar kalau baru sebagian.
 - [ ] 4 sampai 18 Jan 2027: menu **Performance** (Performa). Lihat klik, tayangan, dan kata yang dipakai orang untuk menemukan web ini.

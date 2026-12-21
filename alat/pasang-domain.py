@@ -66,7 +66,10 @@ def main() -> None:
         encoding="utf-8", newline="")
     # Every crawler may read the site. To keep AI training crawlers out later, add their names here
     # (for example GPTBot, ClaudeBot, Google-Extended) with "Disallow: /" (Annie's decision).
-    (site / "robots.txt").write_text(f"User-agent: *\nAllow: /\n\nSitemap: {domain}/sitemap.xml\n",
+    # Annie's choice (21 Dec 2026, option A): no AI training crawlers; search engines and AI search stay welcome
+    no_training = ["GPTBot", "ClaudeBot", "CCBot", "Google-Extended", "Applebot-Extended", "meta-externalagent"]
+    robots = "".join(f"User-agent: {bot}\n" for bot in no_training) + "Disallow: /\n\nUser-agent: *\nAllow: /\n"
+    (site / "robots.txt").write_text(robots + f"\nSitemap: {domain}/sitemap.xml\n",
                                      encoding="utf-8", newline="")
     print("OK  sitemap.xml, robots.txt")
 
