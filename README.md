@@ -104,6 +104,15 @@ Langkah Claude (setelah Annie setuju): mengganti identitas commit ke username da
 ## Alamat web: https://starryann.com (sejak 21 Des 2026)
 Domain starryann.com dibeli di Hostinger; nameserver diarahkan ke Cloudflare. Web ditayangkan Cloudflare (gratis, proyek `starryann-website`), yang mengambil folder `site/` dari GitHub setiap ada push ke `main`. Pengaturannya di `wrangler.jsonc`. Alamat lama github.io otomatis mengalihkan pengunjung ke starryann.com (folder `pengalih-github/`). Akun Cloudflare dan Hostinger dipegang Annie. Di Cloudflare, Always Use HTTPS menyala.
 
+## Google Search Console (Tahap 9, mulai 21 Des 2026)
+starryann.com terdaftar di Google Search Console sebagai properti Domain (diverifikasi lewat Cloudflare, akun Google milik Annie). Sitemap: https://starryann.com/sitemap.xml.
+
+Daftar cek ulang:
+- [ ] 24 sampai 28 Des 2026: menu **Pages** (Halaman). Lihat berapa halaman yang sudah terindeks, dan baca alasan untuk yang belum. Wajar kalau baru sebagian.
+- [ ] 4 sampai 18 Jan 2027: menu **Performance** (Performa). Lihat klik, tayangan, dan kata yang dipakai orang untuk menemukan web ini.
+- [ ] Setiap menambah halaman baru: pastikan halamannya ada di `sitemap.xml` (jalankan ulang `python alat\pasang-domain.py https://starryann.com`), lalu minta indeks lewat **URL Inspection**.
+- Terindeks tidak berarti langsung muncul di halaman pertama Google. Naiknya butuh beberapa minggu sampai bulan.
+
 ## Live2D baru (19 Des 2026)
 Portfolio kini punya 6 eye banner (STAGE 10 sampai 15, terbaru SunnyInOrbit; eye banner Shybocchi kini beranimasi) dan 9 karya Live2D (STAGE 16 sampai 24), termasuk 3 Chibi Live2D. Chibi Shylily memutar video YouTube saat diklik. Filter di Portfolio: LIVE2D (model biasa) dan CHIBI LIVE2D (chibi) terpisah. Gambar aslinya ada di `bahan/live2d/`.
 
