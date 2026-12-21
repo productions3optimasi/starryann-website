@@ -166,8 +166,6 @@ var PRICES = {
   var banner = document.querySelector("[data-promo]");
   if (banner && promoOn) {
     banner.querySelector("[data-promo-title]").textContent = "★ " + PROMO.name + " · " + PROMO.percent + "% OFF";
-    banner.querySelector("[data-promo-note]").textContent =
-      "Base price only · add-ons & rigging at normal price · until " + endsText;
     banner.hidden = false;
   }
 

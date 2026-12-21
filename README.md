@@ -104,6 +104,9 @@ Langkah Claude (setelah Annie setuju): mengganti identitas commit ke username da
 ## Alamat web: https://starryann.com (sejak 21 Des 2026)
 Domain starryann.com dibeli di Hostinger; nameserver diarahkan ke Cloudflare. Web ditayangkan Cloudflare (gratis, proyek `starryann-website`), yang mengambil folder `site/` dari GitHub setiap ada push ke `main`. Pengaturannya di `wrangler.jsonc`. Alamat lama github.io otomatis mengalihkan pengunjung ke starryann.com (folder `pengalih-github/`). Akun Cloudflare dan Hostinger dipegang Annie. Di Cloudflare, Always Use HTTPS menyala.
 
+## Spanduk promo (21 Des 2026)
+Spanduk WINTER SALE di halaman Commission Prices kini hanya menampilkan judul "★ WINTER SALE · 25% OFF", tanpa baris keterangan di bawahnya.
+
 ## Google Search Console (Tahap 9, mulai 21 Des 2026)
 starryann.com terdaftar di Google Search Console sebagai properti Domain (diverifikasi lewat Cloudflare, akun Google milik Annie). Sitemap: https://starryann.com/sitemap.xml.
 
