@@ -104,6 +104,9 @@ Langkah Claude (setelah Annie setuju): mengganti identitas commit ke username da
 ## Alamat web: https://starryann.com (sejak 21 Des 2026)
 Domain starryann.com dibeli di Hostinger; nameserver diarahkan ke Cloudflare. Web ditayangkan Cloudflare (gratis, proyek `starryann-website`), yang mengambil folder `site/` dari GitHub setiap ada push ke `main`. Pengaturannya di `wrangler.jsonc`. Alamat lama github.io otomatis mengalihkan pengunjung ke starryann.com (folder `pengalih-github/`). Akun Cloudflare dan Hostinger dipegang Annie. Di Cloudflare, Always Use HTTPS menyala.
 
+## Add-on Live2D dan PayPal (22 Des 2026)
+Harga add-on Live2D dan Chibi Live2D adalah harga per buah (Extra Expression $20, jadi 2 ekspresi $40). Kalkulator kini menghitungnya sebagai harga pasti, sehingga pesanan dengan add-on juga bisa dibayar lewat PayPal.
+
 ## Spanduk promo (21 Des 2026)
 Spanduk WINTER SALE di halaman Commission Prices kini hanya menampilkan judul "★ WINTER SALE · 25% OFF", tanpa baris keterangan di bawahnya.
 

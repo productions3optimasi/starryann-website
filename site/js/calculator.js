@@ -62,7 +62,7 @@ var PRICES = {
     ],
     rigging: true,
     vbridger: 300,          // VBridger checkbox next to rigging (added 11 Dec 2026)
-    addonsFrom: true,
+    addonsFrom: false,
     addons: [
       { id: "expression", name: "Extra Expression", price: 20, max: 9 },
       { id: "toggles", name: "Extra Toggles", price: 30, max: 9 },
@@ -86,7 +86,7 @@ var PRICES = {
     ],
     rigging: true,
     vbridger: 100,          // VBridger checkbox next to rigging (was an add-on on Ko-fi)
-    addonsFrom: true,
+    addonsFrom: false,
     addons: [
       { id: "expression", name: "Extra Expression", price: 20, max: 9 },
       { id: "toggles", name: "Extra Toggles", price: 30, max: 9 },
