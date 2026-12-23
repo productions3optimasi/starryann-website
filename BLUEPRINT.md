@@ -50,7 +50,7 @@ Catatan layar Arcade: halaman ini tetap harus terbaca mesin pencari, jadi punya 
 ## 4. Layanan dan harga
 Semua dari https://ko-fi.com/starryann/commissions per 5 Desember 2026, dalam USD.
 
-**Anime Illustration (mulai $70)**
+**Anime Illustration (mulai $45)**
 - Ukuran: Headshot (Icon) $45, Half body $70, Thigh up $80, Full body $90
 - Add-ons: Background $75, Animation $75, Additional Character $65 (per karakter)
 - Yang didapat: high-res artboard sampai 4000 px (ukuran lain bisa diminta), pilihan latar polos, gradasi, atau transparan, revisi tanpa batas di tahap sketsa, lisensi commercial use
@@ -166,6 +166,7 @@ Teks publik ToS ditulis ulang dalam bahasa Inggris yang rapi tanpa mengubah arti
 - 5 Desember 2026: judul beranda "StarryAnn's Art Arcade"; sapaan maskot dari Annie; halaman dalam dibuka langsung dengan judul.
 
 ## 11. Catatan perubahan
+- 23 Desember 2026: Studio tahap 1 menyala di starryann.com/studio. Annie memasang Cloudflare Access dan 4 Secret; login, simpan, dan mengembalikan harga Eye Banner berhasil di web yang tayang. Annie mengubah harga mulai Anime Illustration dari $70 jadi $45 lewat Studio (sama dengan harga Headshot).
 - 23 Desember 2026: panduan merawat ditulis di `PANDUAN.md`, hanya di laptop atas permintaan Annie (tidak dikirim ke GitHub). README diringkas jadi keterangan proyek dan catatan teknis. Bagian 8 dan status tahap 7 sampai 10 di file ini disesuaikan. Studio: email login tidak lagi ditulis di pesan commit, karena repositorynya publik.
 - 18 Desember 2026: web tayang di GitHub Pages (https://productions3optimasi.github.io/starryann-website/), atas permintaan Annie lewat `starryann-website-fixed-v2.zip`. Isi ZIP dibandingkan dulu: sama dengan versi terakhir, hanya link antarhalaman diubah ke `play.html` dan seterusnya (relatif), `404.html` memakai `/starryann-website/`, ditambah workflow GitHub Actions. Sebagian perubahan sudah diunggah Annie lewat web GitHub (17 Des); sisanya dipasang dari ZIP. Repository diubah Annie menjadi Public. Hosting di bagian 8: GitHub Pages untuk sementara; catatan bahwa GitHub Pages tidak dimaksudkan untuk web yang terutama melayani transaksi komersial (web ini punya PayPal), jadi Cloudflare atau domain sendiri tetap dipertimbangkan.
 - 19 Desember 2026: ukuran tampilan besar (lightbox) diseragamkan atas permintaan Annie. Setiap karya kini terbuka selebar layar yang muat, maksimal 76% tinggi layar, sesuai bentuknya: video showcase Live2D sama besar dengan Katsumi Nata, animasi MollyTheRave musim gugur sama dengan ilustrasi lain, dan semua eye banner sama dengan Shybocchi. File yang kecil (eye banner 780 px, animasi 800 px) ikut diperbesar, jadi bisa sedikit kurang tajam. Ilustrasi berdiri (VenomScales) tetap berdiri.

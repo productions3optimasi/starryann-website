@@ -50,7 +50,7 @@ akit-ulasan.ps1` membungkus JSON itu apa adanya jadi `site/js/ulasan-data.js` (t
 - Simpan = satu commit GitHub (Git Data API: tree, commit, PATCH ref tanpa force) berpesan "Studio: …"; kalau `main` berubah sejak Studio dibuka, ditolak (409). Riwayat = commit yang menyentuh `site/js/prices.js`; MUAT SEBELUMNYA memuat data dari induk commit itu ke formulir untuk disimpan ulang.
 - Rahasia hanya di Cloudflare (Secret): `GITHUB_TOKEN` (fine-grained, hanya repo ini, Contents read/write), `ACCESS_TEAM`, `ACCESS_AUD`, `STUDIO_EMAIL`. `keep_vars: true`. Panduan menyalakan ada di `PANDUAN.md`.
 - Pratinjau lokal: `/studio` di `alat\pratinjau.ps1` menampilkan `worker/studio.html` dalam MODE CONTOH (data dari `prices.js`, tidak menyimpan).
-- Diuji 22 Des di browser dengan GitHub tiruan dan token Access buatan: kunci menolak token palsu/kedaluwarsa/email lain/AUD lain, validasi menolak angka salah, simpan menulis hanya bagian yang dimaksud, dan menyimpan balik harga lama menghasilkan file yang sama persis. Belum diuji di Cloudflare sungguhan sampai Annie memasang Access dan kunci.
+- Diuji 22 Des di browser dengan GitHub tiruan dan token Access buatan: kunci menolak token palsu/kedaluwarsa/email lain/AUD lain, validasi menolak angka salah, simpan menulis hanya bagian yang dimaksud, dan menyimpan balik harga lama menghasilkan file yang sama persis. MENYALA 23 Des 2026: Annie memasang Access (tim `starryann`) dan 4 Secret; login, simpan, dan mengembalikan harga diuji di starryann.com dan berhasil. Karena Studio membuat commit langsung di `main`, selalu `git pull --rebase` sebelum mengubah file atau push.
 - Tahap berikutnya: 2 portofolio, 3 antrian + papan publik, 4 pemasukan.
 
 ## Panduan merawat (Tahap 10, 23 Des 2026)
