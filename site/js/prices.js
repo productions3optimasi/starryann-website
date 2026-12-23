@@ -67,12 +67,12 @@ var STARRYANN_DATA = /*DATA*/{
     },
     "eye-banner": {
       "name": "Eye Banner",
-      "from": 46,
+      "from": 45,
       "sizes": [
         {
           "id": "eye-banner",
           "name": "Eye Banner",
-          "price": 46
+          "price": 45
         }
       ],
       "rigging": null,
