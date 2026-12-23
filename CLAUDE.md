@@ -55,6 +55,7 @@ akit-ulasan.ps1` membungkus JSON itu apa adanya jadi `site/js/ulasan-data.js` (t
 
 ## Panduan merawat (Tahap 10, 23 Des 2026)
 - Panduan untuk Annie ada di `PANDUAN.md` (tanggal penting, per order, bulanan, tahunan, kalau ada masalah, cara menyalakan Studio). Atas permintaan Annie file ini HANYA di laptop: masuk `.gitignore`, jangan di-commit atau di-push, dan jangan menyalin isinya ke README.md. Perbarui bagian yang sudah ada saat ada perubahan.
+- Salinan `PANDUAN.md` ada di Google Docs Annie "Panduan Maintenance starryann.com" (23 Des 2026). Kalau panduan berubah, perbarui keduanya. Jangan menulis link dokumennya di repo.
 - README.md hanya keterangan proyek dan catatan teknis; riwayat ditulis di BLUEPRINT.md.
 - Domain habis 21 Des 2027 (dari Annie, 23 Des 2026). Tanggal habis kunci GitHub belum ada; isi di "Tanggal penting" setelah dibuat.
 - COMMS kini tertulis di dua tempat: `alat/bagian/status-komisi.txt` dan `comms` di `site/js/prices.js`. Ubah keduanya.
