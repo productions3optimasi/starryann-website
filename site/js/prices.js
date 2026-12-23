@@ -13,7 +13,7 @@ var STARRYANN_DATA = /*DATA*/{
   "prices": {
     "illustration": {
       "name": "Anime Illustration",
-      "from": 70,
+      "from": 45,
       "sizes": [
         {
           "id": "headshot",
@@ -72,7 +72,7 @@ var STARRYANN_DATA = /*DATA*/{
         {
           "id": "eye-banner",
           "name": "Eye Banner",
-          "price": 45
+          "price": 46
         }
       ],
       "rigging": null,
