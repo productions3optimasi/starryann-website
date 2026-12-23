@@ -18,7 +18,7 @@
     var a = text.indexOf("/*DATA*/"), b = text.indexOf("/*END*/");
     return JSON.parse(text.slice(a + 8, b));
   }
-  var demoLog = [];
+  var demoLog = [], more = {}; // more: demo answers from studio-karya.js
   function api(route, body) {
     if (DEMO) return demo(route, body);
     return fetch("/api/studio/" + route, body ? { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(body) } : { cache: "no-store" })
@@ -31,6 +31,7 @@
       });
   }
   function demo(route, body) {
+    if (more[route.split("?")[0]] && (body || /what=works/.test(route))) return more[route.split("?")[0]](body, route);
     if (route === "state") return fetch("/js/prices.js", { cache: "no-store" }).then(function (r) { return r.text(); })
       .then(function (t) { return { email: "contoh@laptop", head: "demo", data: readData(t) }; });
     if (route === "history") return Promise.resolve({ items: demoLog.slice().reverse() });
@@ -210,6 +211,25 @@
   });
   addEventListener("beforeunload", function (e) { if (data && describe().length) { e.preventDefault(); e.returnValue = ""; } });
 
+  /* ---------- tabs: each keeps its own unsaved changes and its own save bar ---------- */
+  var tabs = document.querySelectorAll("[data-tab]");
+  tabs.forEach(function (t) {
+    t.addEventListener("click", function () {
+      if (!data) return;
+      tabs.forEach(function (x) {
+        var on = x === t;
+        x.classList.toggle("on", on);
+        if (on) x.setAttribute("aria-current", "page"); else x.removeAttribute("aria-current");
+        document.querySelector('[data-pane="' + x.dataset.tab + '"]').hidden = !on;
+      });
+      bar.hidden = t.dataset.tab !== "harga";
+      $("[data-w-bar]").hidden = t.dataset.tab !== "karya";
+      msg("");
+    });
+  });
+  /* shared with studio-karya.js; "head" is the website version both tabs save on top of */
+  window.STUDIO = { DEMO: DEMO, api: api, esc: esc, msg: msg, demo: more, head: function (v) { if (v) head = v; return head; } };
+
   /* ---------- start ---------- */
   $("[data-demo]").hidden = !DEMO;
   api("state").then(function (j) {
@@ -218,6 +238,7 @@
     draw(); fill(data);
     main.hidden = false; bar.hidden = false;
     loadHistory();
+    document.dispatchEvent(new CustomEvent("studio:ready", { detail: j }));
   }).catch(function (e) {
     $("[data-who]").textContent = "";
     msg("Studio belum bisa dibuka: " + e.message, "bad");

@@ -23,15 +23,15 @@
 </header>
 
 <nav class="tabs" aria-label="Menu studio">
-  <span class="tab on" aria-current="page">HARGA &amp; SALE</span>
-  <span class="tab soon">PORTOFOLIO<small>SEGERA</small></span>
+  <button type="button" class="tab on" data-tab="harga" aria-current="page">HARGA &amp; SALE</button>
+  <button type="button" class="tab" data-tab="karya">PORTOFOLIO</button>
   <span class="tab soon">ANTRIAN<small>SEGERA</small></span>
   <span class="tab soon">PEMASUKAN<small>SEGERA</small></span>
 </nav>
 
 <p class="msg" data-msg role="status" hidden></p>
 
-<main data-main hidden>
+<main data-main data-pane="harga" hidden>
   <section class="card">
     <h2>STATUS KOMISI</h2>
     <p class="hint">Mengubah tulisan COMMS di beranda dan layar Arcade.</p>
@@ -70,6 +70,73 @@
   </section>
 </main>
 
+<main data-works-main data-pane="karya" hidden>
+  <section class="card wide">
+    <div class="w-top">
+      <div>
+        <h2>KARYA DI WEB</h2>
+        <p class="hint">Urutannya sama dengan halaman Portfolio. Geser dengan tombol panah, atau seret kartunya. Tombol ★ menampilkan karya di beranda juga. Belum ada yang tayang sebelum kamu menekan SIMPAN &amp; TAYANGKAN.</p>
+        <p class="hint" data-w-sum></p>
+      </div>
+      <button class="btn" type="button" data-w-add>+ TAMBAH KARYA</button>
+    </div>
+    <div data-w-groups></div>
+  </section>
+  <section class="card wide" data-w-hidden-box>
+    <h2>DISEMBUNYIKAN</h2>
+    <p class="hint">Karya di sini tidak tampil di web, tapi bisa ditampilkan lagi kapan saja. Kalau klien minta gambarnya dihapus total, minta Claude yang mengerjakan.</p>
+    <div class="w-grid" data-w-hidden></div>
+  </section>
+  <section class="card wide">
+    <h2>RIWAYAT PORTOFOLIO</h2>
+    <p class="hint">Tekan MUAT SEBELUMNYA untuk memuat susunan karya sebelum simpanan itu. Cek dulu, lalu tekan SIMPAN &amp; TAYANGKAN.</p>
+    <ul class="hist" data-w-history><li>Memuat…</li></ul>
+  </section>
+</main>
+
+<div class="bar" data-w-bar hidden>
+  <span class="count" data-w-count>BELUM ADA PERUBAHAN</span>
+  <button class="btn ghost" type="button" data-w-reset disabled>BATALKAN</button>
+  <button class="btn" type="button" data-w-save disabled>SIMPAN &amp; TAYANGKAN</button>
+</div>
+
+<dialog class="confirm" data-w-confirm aria-labelledby="w-confirm-title">
+  <h2 id="w-confirm-title">CEK DULU SEBELUM TAYANG</h2>
+  <ul data-w-list></ul>
+  <p class="hint">Setelah ditekan, starryann.com berubah dalam sekitar 1 menit.</p>
+  <div class="acts">
+    <button class="btn ghost" type="button" data-w-back>KEMBALI</button>
+    <button class="btn" type="button" data-w-go>YA, TAYANGKAN</button>
+  </div>
+</dialog>
+
+<dialog class="confirm" data-w-edit aria-labelledby="w-edit-title">
+  <form data-w-form novalidate>
+    <h2 id="w-edit-title">TAMBAH KARYA</h2>
+    <label class="f" for="w-kind">Jenis karya</label>
+    <select id="w-kind"></select>
+    <label class="f" for="w-file" data-w-file-label>Gambar (JPG, PNG, atau WebP)</label>
+    <input type="file" id="w-file" accept="image/jpeg,image/png,image/webp">
+    <div class="w-shot" data-w-shot hidden><img alt=""></div>
+    <p class="hint" data-w-shot-note></p>
+    <label class="f" for="w-name">Nama karakter atau klien</label>
+    <input type="text" id="w-name" maxlength="40" autocomplete="off">
+    <label class="f" for="w-alt">Deskripsi gambar, dalam bahasa Inggris</label>
+    <textarea id="w-alt" rows="3" maxlength="300"></textarea>
+    <p class="hint">Dibaca Google dan pengunjung tunanetra. Tulis yang terlihat: jenis karya, siapa, ciri-ciri, dan latarnya.</p>
+    <div data-w-yt-box>
+      <label class="f" for="w-yt">Link YouTube showcase (boleh kosong)</label>
+      <input type="text" id="w-yt" autocomplete="off" inputmode="url">
+    </div>
+    <label class="w-check"><input type="checkbox" id="w-home"> Tampilkan juga di beranda</label>
+    <p class="msg bad" data-w-err role="alert" hidden></p>
+    <div class="acts">
+      <button class="btn ghost" type="button" data-w-cancel>BATAL</button>
+      <button class="btn" type="submit" data-w-ok>PAKAI</button>
+    </div>
+  </form>
+</dialog>
+
 <div class="bar" data-bar hidden>
   <span class="count" data-count>BELUM ADA PERUBAHAN</span>
   <button class="btn ghost" type="button" data-reset disabled>BATALKAN</button>
@@ -87,5 +154,6 @@
 </dialog>
 
 <script src="/js/studio.js" defer></script>
+<script src="/js/studio-karya.js" defer></script>
 </body>
 </html>

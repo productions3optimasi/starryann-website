@@ -17,6 +17,7 @@
    Never put these values in this repository. */
 
 import PAGE from "./studio.html"; // the Studio page itself: bundled here, never a public file in site/
+import { WORKS_FILE, WORK_PAGES, readWorks, applyWorks, mergeWorks, checkPicture } from "./karya.js";
 
 const REPO = "productions3optimasi/starryann-website";
 const BRANCH = "main";
@@ -195,40 +196,69 @@ async function headSha(api) {
 
 async function state(api) {
   const head = await headSha(api);
-  return { head, data: readData(await readFile(api, DATA_FILE, head)) };
+  const [prices, works] = await Promise.all([readFile(api, DATA_FILE, head), readFile(api, WORKS_FILE, head)]);
+  return { head, data: readData(prices), works: readWorks(works) };
+}
+
+const STALE = { status: 409, json: { error: "The website changed since you opened the Studio. Reload the page, then make your changes again." } };
+
+/* One commit on top of head. entries: git tree entries (content or sha). Refused by GitHub if main moved meanwhile. */
+async function commitOn(api, head, entries, notes) {
+  const commit = await api("/git/commits/" + head);
+  const tree = await api("/git/trees", { method: "POST", body: JSON.stringify({ base_tree: commit.tree.sha, tree: entries }) });
+  const message = "Studio: " + notes.join("; ").slice(0, 300) + "\n\nSaved from starryann.com/studio.";
+  const made = await api("/git/commits", { method: "POST", body: JSON.stringify({ message, tree: tree.sha, parents: [head] }) });
+  await api("/git/refs/heads/" + BRANCH, { method: "PATCH", body: JSON.stringify({ sha: made.sha, force: false }) });
+  return made.sha;
+}
+const textEntries = (changed) => Object.entries(changed).map(([path, content]) => ({ path, mode: "100644", type: "blob", content }));
+
+/* A picture goes to GitHub first as a loose blob; it only becomes part of the website when the list is saved. */
+async function upload(api, body) {
+  checkPicture(body.type, body.data);
+  return { sha: (await api("/git/blobs", { method: "POST", body: JSON.stringify({ content: body.data, encoding: "base64" }) })).sha };
+}
+
+async function saveWorks(api, body) {
+  const head = await headSha(api);
+  if (body.head !== head) return STALE;
+  const files = {}, paths = [WORKS_FILE, ...WORK_PAGES];
+  const [texts, gallery] = await Promise.all([
+    Promise.all(paths.map((p) => readFile(api, p, head))),
+    api("/contents/site/gallery?ref=" + head),
+  ]);
+  paths.forEach((p, i) => { files[p] = texts[i]; });
+  const { works, blobs, notes } = mergeWorks(readWorks(files[WORKS_FILE]), body.works, gallery.map((f) => f.name));
+  const changed = applyWorks(files, works);
+  if (!notes.length || !Object.keys(changed).length) return { status: 200, json: { head, works, notes: [], unchanged: true } };
+  const entries = textEntries(changed).concat(blobs.map((b) => ({ path: b.path, mode: "100644", type: "blob", sha: b.sha })));
+  return { status: 200, json: { head: await commitOn(api, head, entries, notes), works, notes } };
 }
 
 async function save(api, body) {
   const head = await headSha(api);
-  if (body.head !== head) return { status: 409, json: { error: "The website changed since you opened the Studio. Reload the page, then make your changes again." } };
+  if (body.head !== head) return STALE;
   const files = {};
   for (const p of [DATA_FILE, ...new Set([...COMMS_FILES, ...FROM_FILES])]) files[p] = await readFile(api, p, head);
   const { data, notes } = mergeChanges(readData(files[DATA_FILE]), body.changes || {});
   const changed = applyToFiles(files, data);
   if (!notes.length || !Object.keys(changed).length) return { status: 200, json: { head, data, notes: [], unchanged: true } };
-  const commit = await api("/git/commits/" + head);
-  const tree = await api("/git/trees", {
-    method: "POST",
-    body: JSON.stringify({ base_tree: commit.tree.sha, tree: Object.entries(changed).map(([path, content]) => ({ path, mode: "100644", type: "blob", content })) }),
-  });
-  const message = "Studio: " + notes.join("; ").slice(0, 300) + "\n\nSaved from starryann.com/studio.";
-  const made = await api("/git/commits", { method: "POST", body: JSON.stringify({ message, tree: tree.sha, parents: [head] }) });
-  await api("/git/refs/heads/" + BRANCH, { method: "PATCH", body: JSON.stringify({ sha: made.sha, force: false }) });
-  return { status: 200, json: { head: made.sha, data, notes } };
+  return { status: 200, json: { head: await commitOn(api, head, textEntries(changed), notes), data, notes } };
 }
 
-async function history(api) {
-  const list = await api("/commits?sha=" + BRANCH + "&path=" + DATA_FILE + "&per_page=12");
+async function history(api, file) {
+  const list = await api("/commits?sha=" + BRANCH + "&path=" + file + "&per_page=12");
   return list.map((c) => ({ sha: c.sha, date: c.commit.author.date, message: c.commit.message.split("\n")[0] }));
 }
 
 /* What the data looked like just before that save, so the Studio can load it back for review. */
-async function before(api, sha) {
+async function before(api, sha, file) {
   if (!/^[0-9a-f]{40}$/.test(sha)) throw new Error("bad version");
   const c = await api("/commits/" + sha);
   const parent = c.parents[0] && c.parents[0].sha;
   if (!parent) throw new Error("no earlier version");
-  return { data: readData(await readFile(api, DATA_FILE, parent)) };
+  const text = await readFile(api, file, parent);
+  return file === WORKS_FILE ? { works: readWorks(text) } : { data: readData(text) };
 }
 
 /* ---------- requests ---------- */
@@ -252,12 +282,16 @@ export async function handle(request, env, api = gh(env)) {
   if (!env.GITHUB_TOKEN) return json(500, { error: "GITHUB_TOKEN is not set in Cloudflare." });
   try {
     const route = url.pathname.slice("/api/studio/".length);
+    const file = url.searchParams.get("what") === "works" ? WORKS_FILE : DATA_FILE;
     if (request.method === "GET" && route === "state") return json(200, { email, ...(await state(api)) });
-    if (request.method === "GET" && route === "history") return json(200, { items: await history(api) });
-    if (request.method === "GET" && route === "before") return json(200, await before(api, url.searchParams.get("sha") || ""));
-    if (request.method === "POST" && route === "save") {
+    if (request.method === "GET" && route === "history") return json(200, { items: await history(api, file) });
+    if (request.method === "GET" && route === "before") return json(200, await before(api, url.searchParams.get("sha") || "", file));
+    if (request.method === "POST" && ["save", "save-works", "upload"].includes(route)) {
       if (request.headers.get("origin") !== url.origin) return json(403, { error: "wrong origin" });
-      const r = await save(api, await request.json());
+      if (Number(request.headers.get("content-length") || 0) > 4e6) return json(413, { error: "too big" });
+      const body = await request.json();
+      if (route === "upload") return json(200, await upload(api, body));
+      const r = await (route === "save" ? save : saveWorks)(api, body);
       return json(r.status, r.json);
     }
     return json(404, { error: "not found" });

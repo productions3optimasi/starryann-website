@@ -3,7 +3,7 @@
 # Hentikan dengan Ctrl+C atau tutup jendelanya. Hanya bisa dibuka dari laptop ini.
 param([int]$Port = 8000)
 $site = [IO.Path]::GetFullPath((Join-Path (Split-Path -Parent $PSScriptRoot) 'site'))
-$types = @{ '.html' = 'text/html; charset=utf-8'; '.css' = 'text/css; charset=utf-8'; '.js' = 'text/javascript; charset=utf-8';
+$types = @{ '.html' = 'text/html; charset=utf-8'; '.css' = 'text/css; charset=utf-8'; '.js' = 'text/javascript; charset=utf-8'; '.json' = 'application/json; charset=utf-8';
   '.jpg' = 'image/jpeg'; '.jpeg' = 'image/jpeg'; '.png' = 'image/png'; '.webp' = 'image/webp'; '.svg' = 'image/svg+xml';
   '.ico' = 'image/x-icon'; '.txt' = 'text/plain; charset=utf-8'; '.xml' = 'application/xml'; '.mp4' = 'video/mp4' }
 $listener = New-Object System.Net.HttpListener
@@ -18,6 +18,7 @@ try {
     $file = [IO.Path]::GetFullPath((Join-Path $site $path.TrimStart('/')))
     $status = 200
     if ($path -eq '/studio') { $file = Join-Path (Split-Path -Parent $site) 'worker\studio.html' }   # Studio, mode contoh (tanpa kunci dan tanpa simpan)
+    elseif ($path -match '^/worker/[a-z]+\.js(on)?$') { $file = Join-Path (Split-Path -Parent $site) $path.TrimStart('/') }   # dipakai mode contoh Studio
     elseif (-not $file.StartsWith($site)) { $file = '' }
     elseif (Test-Path $file -PathType Container) { $file = Join-Path $file 'index.html' }
     elseif (-not (Test-Path $file -PathType Leaf) -and (Test-Path "$($file.TrimEnd('\')).html" -PathType Leaf)) { $file = "$($file.TrimEnd('\')).html" }
