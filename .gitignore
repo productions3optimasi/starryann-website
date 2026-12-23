@@ -4,6 +4,9 @@ PORTOFOLIO STARRYANN/
 ANIMASI/
 *.zip
 
+# Panduan merawat, hanya di laptop Annie
+PANDUAN.md
+
 # Rahasia
 .env
 .env.*

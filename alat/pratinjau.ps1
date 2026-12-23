@@ -1,4 +1,4 @@
-# Pratinjau lokal folder site\ dengan alamat tanpa .html, seperti setelah tayang.
+﻿# Pratinjau lokal folder site\ dengan alamat tanpa .html, seperti setelah tayang.
 # Pakai: powershell -ExecutionPolicy Bypass -File alat\pratinjau.ps1   lalu buka http://localhost:8000/
 # Hentikan dengan Ctrl+C atau tutup jendelanya. Hanya bisa dibuka dari laptop ini.
 param([int]$Port = 8000)
@@ -17,7 +17,8 @@ try {
     $path = $path -replace '^/starryann-website(?=/|$)', ''   # base path GitHub Pages (dipakai 404.html)
     $file = [IO.Path]::GetFullPath((Join-Path $site $path.TrimStart('/')))
     $status = 200
-    if (-not $file.StartsWith($site)) { $file = '' }
+    if ($path -eq '/studio') { $file = Join-Path (Split-Path -Parent $site) 'worker\studio.html' }   # Studio, mode contoh (tanpa kunci dan tanpa simpan)
+    elseif (-not $file.StartsWith($site)) { $file = '' }
     elseif (Test-Path $file -PathType Container) { $file = Join-Path $file 'index.html' }
     elseif (-not (Test-Path $file -PathType Leaf) -and (Test-Path "$($file.TrimEnd('\')).html" -PathType Leaf)) { $file = "$($file.TrimEnd('\')).html" }
     if (-not $file -or -not (Test-Path $file -PathType Leaf)) { $status = 404; $file = Join-Path $site '404.html' }

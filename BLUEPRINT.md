@@ -131,13 +131,13 @@ Teks publik ToS ditulis ulang dalam bahasa Inggris yang rapi tanpa mengubah arti
 ## 8. Teknologi dan tempat tayang
 - Tingkat web: statis dengan layanan (HTML, CSS, dan sedikit JavaScript; form ulasan memakai Google Sheet + Google Apps Script milik Annie, tanpa server sendiri)
 - Yang mengganti isi: lewat Claude Code
-- Hosting: belum ditentukan (pilihan: Cloudflare Pages, Rumahweb, VPS Hostinger; dibahas di Tahap 7)
-- Akses Claude Code ke hosting: belum ditentukan
+- Hosting: Cloudflare Workers static assets, paket gratis, otomatis dari GitHub (sejak 21 Des 2026)
+- Akses Claude Code ke hosting: lewat `git push` ke `main` setelah Annie setuju; akun Cloudflare dipegang Annie
 - Email domain: belum ditentukan
-- Video: belum ada
-- Domain: belum ada
+- Video: animasi MP4 kecil di folder web, video rigging lewat YouTube
+- Domain: starryann.com (dibeli Annie di Hostinger, DNS di Cloudflare)
 - Form dan fitur data: form ulasan ke Google Sheet + Apps Script (dibuat Annie dengan akun Google-nya sendiri, dipandu langkah demi langkah di Tahap 4 Fitur; alamat web app disimpan di satu baris pengaturan di `reviews.js`, bukan kunci rahasia). Order tetap lewat Ko-fi. Sebelum Apps Script siap, form tampil tapi tombolnya menjelaskan bahwa form belum aktif.
-- Crawler AI: belum ditentukan (saran: izinkan pencarian AI tapi tolak pelatihan model; Googlebot tidak pernah diblokir)
+- Crawler AI: opsi A (21 Des 2026), pencarian AI boleh, pelatihan model ditolak; Googlebot tidak pernah diblokir
 
 ## 9. Rencana tahap
 | No | Tahap | Status |
@@ -148,10 +148,10 @@ Teks publik ToS ditulis ulang dalam bahasa Inggris yang rapi tanpa mengubah arti
 | 4 | Fitur | Selesai 11 Des 2026 (form ulasan aktif; web app masih kode lama) |
 | 5 | Rapi di HP | Dicek di 375 px di pratinjau; belum dicek di HP asli |
 | 6 | SEO dasar dan kecepatan | Selesai 12 Des 2026; bagian yang butuh domain siap dijalankan di Tahap 8 |
-| 7 | Tayang | Belum |
-| 8 | Domain | Belum |
-| 9 | Daftar ke Google dan cek indeks | Belum |
-| 10 | Panduan merawat | Belum |
+| 7 | Tayang | Selesai (GitHub Pages 18 Des, pindah ke Cloudflare 21 Des 2026) |
+| 8 | Domain | Selesai 21 Des 2026 (starryann.com) |
+| 9 | Daftar ke Google dan cek indeks | Terdaftar dan indeks diminta 21 Des 2026; cek ulang 24 sampai 28 Des dan 4 sampai 18 Jan |
+| 10 | Panduan merawat | Ditulis 23 Des 2026 di `PANDUAN.md` (hanya di laptop Annie); Annie belum mencoba mengganti satu karya sendiri |
 
 ## 10. Catatan keputusan
 - 4 Desember 2026: arah desain "Pixel Blizzard" (Arah A) dipilih dari tiga arah.
@@ -166,6 +166,7 @@ Teks publik ToS ditulis ulang dalam bahasa Inggris yang rapi tanpa mengubah arti
 - 5 Desember 2026: judul beranda "StarryAnn's Art Arcade"; sapaan maskot dari Annie; halaman dalam dibuka langsung dengan judul.
 
 ## 11. Catatan perubahan
+- 23 Desember 2026: panduan merawat ditulis di `PANDUAN.md`, hanya di laptop atas permintaan Annie (tidak dikirim ke GitHub). README diringkas jadi keterangan proyek dan catatan teknis. Bagian 8 dan status tahap 7 sampai 10 di file ini disesuaikan. Studio: email login tidak lagi ditulis di pesan commit, karena repositorynya publik.
 - 18 Desember 2026: web tayang di GitHub Pages (https://productions3optimasi.github.io/starryann-website/), atas permintaan Annie lewat `starryann-website-fixed-v2.zip`. Isi ZIP dibandingkan dulu: sama dengan versi terakhir, hanya link antarhalaman diubah ke `play.html` dan seterusnya (relatif), `404.html` memakai `/starryann-website/`, ditambah workflow GitHub Actions. Sebagian perubahan sudah diunggah Annie lewat web GitHub (17 Des); sisanya dipasang dari ZIP. Repository diubah Annie menjadi Public. Hosting di bagian 8: GitHub Pages untuk sementara; catatan bahwa GitHub Pages tidak dimaksudkan untuk web yang terutama melayani transaksi komersial (web ini punya PayPal), jadi Cloudflare atau domain sendiri tetap dipertimbangkan.
 - 19 Desember 2026: ukuran tampilan besar (lightbox) diseragamkan atas permintaan Annie. Setiap karya kini terbuka selebar layar yang muat, maksimal 76% tinggi layar, sesuai bentuknya: video showcase Live2D sama besar dengan Katsumi Nata, animasi MollyTheRave musim gugur sama dengan ilustrasi lain, dan semua eye banner sama dengan Shybocchi. File yang kecil (eye banner 780 px, animasi 800 px) ikut diperbesar, jadi bisa sedikit kurang tajam. Ilustrasi berdiri (VenomScales) tetap berdiri.
 - 19 Desember 2026: 6 karya Live2D baru dari Annie dipasang di Portfolio (STAGE 18 sampai 23): model TimberTallow, Velora Jester, Zaire Kallen, lalu Chibi Shylily (fan art, dengan video YouTube `UYQGo2Bn8X4`), DefnotaCat, dan TimberTallow. Kini 9 kartu Live2D, 3 baris rapi. Kartu chibi berlabel CHIBI LIVE2D dan ikut filter LIVE2D. Beranda tidak diubah (tetap 3 Live2D).
@@ -182,6 +183,8 @@ Teks publik ToS ditulis ulang dalam bahasa Inggris yang rapi tanpa mengubah arti
 - 21 Desember 2026: atas permintaan Annie, baris kecil di bawah judul WINTER SALE ("Base price only · add-ons & rigging at normal price · until 31 Dec 2026") dihapus dari halaman Commission Prices. Judul "★ WINTER SALE · 25% OFF" dan hitungan diskon di kalkulator tetap.
 - 22 Desember 2026: Annie menjelaskan harga add-on Live2D dan Chibi Live2D (Extra Expression $20, Extra Toggles $30, Extra Outfit $70, Extra Pet $50) adalah harga pasti per buah, bukan harga mulai (2 ekspresi = $40). `addonsFrom` diubah jadi `false` untuk keduanya, jadi kalkulator tidak lagi menulis "from +" dan pesanan Live2D dengan add-on kini bisa dibayar lewat PayPal. Saat ini tidak ada add-on harga mulai, jadi semua pesanan bisa lewat PayPal; logika quoteFirst tetap ada kalau nanti dibutuhkan.
 - 22 Desember 2026: permintaan Annie: semua tombol order dan "REQUEST ON KO-FI" di luar halaman komisi diarahkan ke `/commission-prices`, satu tombol per tempat. /play PRESS START jadi ORDER, About dan Client Reviews jadi ORDER, ToS jadi "I AGREE ▸ ORDER" (link kedua "BUILD YOUR ORDER OR PAY WITH PAYPAL" dihapus). Kalimat ToS 01 tentang add-on harga mulai dihapus karena sudah tidak berlaku. Yang tetap ke Ko-fi: tombol REQUEST ON KO-FI di kalkulator (di samping PayPal), link KO-FI di footer dan layar Arcade, dan tombol BUY ME CHOCOLATTE.
+- 22 Desember 2026: dashboard artist. Annie ingin: antrian order, papan antrian publik, ubah isi web sendiri (portofolio, harga, diskon), ringkasan pemasukan. Pilihan Annie: opsi B, halaman rahasia starryann.com/studio dikunci Cloudflare Access (login kode email). Rencana: SIMPAN menulis perubahan ke repo GitHub lewat kunci yang disimpan Annie di pengaturan Cloudflare (bukan di repo), lalu Cloudflare menayangkan, supaya harga dan karya tetap HTML untuk Google dan ada riwayat untuk dikembalikan. Dibangun bertahap: 1 harga, sale, COMMS; 2 portofolio; 3 antrian dan papan publik; 4 pemasukan. Video MP4 tetap lewat Claude. Rancangan tampilan tahap 1: `rancangan/studio-tahap1.html` (tidak tayang, menunggu persetujuan Annie).
+- 22 Desember 2026: Studio tahap 1 dibangun (Annie: "Oke, bangun"). Harga, sale, dan COMMS dipindah ke `site/js/prices.js`; angka "from" di HTML diberi penanda `data-from`. `worker/studio.js` + `worker/studio.html` melayani starryann.com/studio dan /api/studio (kunci Cloudflare Access + pemeriksaan ulang token, simpan lewat commit GitHub, riwayat, muat versi sebelumnya). Ditambah kolom "Harga mulai (from)" per layanan, yang belum ada di rancangan. Diuji dengan GitHub tiruan; ditemukan dan diperbaiki bug penggantian harga ($120 terbaca sebagai "$12"). Menunggu Annie memasang Access dan kunci GitHub (panduan di README).
 - 16 Desember 2026: Client ID PayPal Live dari Annie dipasang (dicek: lingkungan production). Web memilih sendiri: di laptop (localhost) memakai Sandbox, di web yang tayang memakai Live. Setelah bayar kini muncul jendela popup PAYMENT RECEIVED (THANK YOU, nomor pesanan, tombol ke Discord dan X Annie); pesan yang sama tetap ada di halaman, dan saat popup ditutup halaman bergulir ke sana (permintaan Annie).
 - 16 Desember 2026: Client ID PayPal Sandbox dari Annie dipasang. Uji bayar Sandbox berhasil (Annie: pembayaran masuk, nomor pesanan muncul). Perbaikan: setelah bayar, halaman kini otomatis bergulir ke pesan PAYMENT RECEIVED (sebelumnya pesannya muncul di luar layar). Client ID Live perlu dipasang sebelum web tayang.
 - 15 Desember 2026: video showcase Live2D dari YouTube Annie dipasang: Shenanigami (NL9lalBRQTE) dan WeatheringCandy (g9lIsbTgY0k), di Portfolio (STAGE 15, 17) dan beranda. Kartunya berlabel SHOWCASE; saat diklik, video diputar di lightbox lewat youtube-nocookie.com (baru dimuat saat diklik, tidak autoplay untuk "kurangi gerakan"), dan STARLIGHT TUNES otomatis berhenti.

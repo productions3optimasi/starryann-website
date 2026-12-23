@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>StarryAnn Studio</title>
+<meta name="theme-color" content="#070d2b">
+<link rel="icon" type="image/png" sizes="32x32" href="/icons/starryann-32.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600&family=Press+Start+2P&display=swap">
+<link rel="stylesheet" href="/studio.css">
+</head>
+<body>
+<!-- Ruang belakang Annie. Dikunci Cloudflare Access dan diperiksa lagi oleh worker/studio.js. Tidak ada di menu, sitemap, atau Google. -->
+<p class="demo" data-demo hidden>MODE CONTOH DI LAPTOP · TIDAK ADA YANG TERSIMPAN</p>
+
+<header class="top">
+  <div class="logo">STARRY<span>ANN</span> STUDIO</div>
+  <div class="who" data-who>Memuat…</div>
+  <a class="btn ghost" href="/play" target="_blank" rel="noopener">LIHAT WEB ↗</a>
+</header>
+
+<nav class="tabs" aria-label="Menu studio">
+  <span class="tab on" aria-current="page">HARGA &amp; SALE</span>
+  <span class="tab soon">PORTOFOLIO<small>SEGERA</small></span>
+  <span class="tab soon">ANTRIAN<small>SEGERA</small></span>
+  <span class="tab soon">PEMASUKAN<small>SEGERA</small></span>
+</nav>
+
+<p class="msg" data-msg role="status" hidden></p>
+
+<main data-main hidden>
+  <section class="card">
+    <h2>STATUS KOMISI</h2>
+    <p class="hint">Mengubah tulisan COMMS di beranda dan layar Arcade.</p>
+    <div class="switch" data-switch="comms" role="group" aria-label="Status komisi">
+      <button type="button" data-v="OPEN">OPEN</button>
+      <button type="button" data-v="CLOSED">CLOSED</button>
+    </div>
+    <div class="preview"><span class="px">PRATINJAU DI WEB</span><span class="badge" data-comms-prev>COMMS: OPEN</span></div>
+  </section>
+
+  <section class="card">
+    <h2>SALE / DISKON</h2>
+    <p class="hint">Diskon hanya untuk harga dasar (ukuran). Add-on, rigging, dan VBridger tetap harga normal. Sale mati sendiri setelah tanggal berakhir.</p>
+    <div class="switch" data-switch="promo-on" role="group" aria-label="Sale nyala atau mati">
+      <button type="button" data-v="on">NYALA</button>
+      <button type="button" data-v="off">MATI</button>
+    </div>
+    <div class="grid2">
+      <div class="full"><label class="f" for="p-name">Nama promo</label><input type="text" id="p-name" maxlength="30" data-key="promo.name" data-label="Nama promo"></div>
+      <div><label class="f" for="p-pct">Diskon (%)</label><input type="number" id="p-pct" min="1" max="90" step="1" data-key="promo.percent" data-label="Diskon (%)"></div>
+      <div><label class="f" for="p-end">Berakhir</label><input type="date" id="p-end" data-key="promo.ends" data-label="Sale berakhir"></div>
+    </div>
+    <div class="preview"><span class="px">PRATINJAU DI WEB</span><span class="sale" data-sale-prev></span><br><span data-sale-ex></span></div>
+  </section>
+
+  <section class="card wide">
+    <h2>HARGA (USD)</h2>
+    <p class="hint">Kotak yang kamu ubah berwarna kuning, dengan harga lama di sampingnya. Belum ada yang tayang sebelum kamu menekan SIMPAN &amp; TAYANGKAN. "Harga mulai" adalah angka "from $…" di beranda dan di deskripsi Google.</p>
+    <div class="cols" data-prices></div>
+  </section>
+
+  <section class="card wide">
+    <h2>RIWAYAT SIMPANAN</h2>
+    <p class="hint">Salah ketik? Tekan MUAT pada simpanan itu: harga sebelum simpanan tersebut dimuat ke kotak-kotak di atas. Cek dulu, lalu tekan SIMPAN &amp; TAYANGKAN.</p>
+    <ul class="hist" data-history><li>Memuat…</li></ul>
+  </section>
+</main>
+
+<div class="bar" data-bar hidden>
+  <span class="count" data-count>BELUM ADA PERUBAHAN</span>
+  <button class="btn ghost" type="button" data-reset disabled>BATALKAN</button>
+  <button class="btn" type="button" data-save disabled>SIMPAN &amp; TAYANGKAN</button>
+</div>
+
+<dialog class="confirm" data-confirm aria-labelledby="confirm-title">
+  <h2 id="confirm-title">CEK DULU SEBELUM TAYANG</h2>
+  <ul data-list></ul>
+  <p class="hint">Setelah ditekan, starryann.com berubah dalam sekitar 1 menit.</p>
+  <div class="acts">
+    <button class="btn ghost" type="button" data-back>KEMBALI</button>
+    <button class="btn" type="button" data-go>YA, TAYANGKAN</button>
+  </div>
+</dialog>
+
+<script src="/js/studio.js" defer></script>
+</body>
+</html>

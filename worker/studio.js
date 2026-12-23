@@ -1,0 +1,269 @@
+/* StarryAnn Studio: the small server behind starryann.com/studio.
+   Every other address is served straight from the site/ folder; this code only runs for the routes listed in
+   wrangler.jsonc (run_worker_first). The page is worker/studio.html (bundled as text); its CSS and JS are public
+   files in site/ (site/studio.css, site/js/studio.js) and hold no secrets.
+
+   Two locks:
+   1. Cloudflare Access (Zero Trust) asks for a one-time code sent to Annie's email before /studio opens.
+   2. This code checks the Access pass again (signature, audience, expiry, email). Missing settings = locked.
+
+   Saving writes one commit to GitHub; Workers Builds then publishes the site in about a minute.
+
+   Settings in the Cloudflare dashboard (Worker > Settings > Variables and Secrets, type "Secret"), set by Annie:
+     GITHUB_TOKEN  fine-grained token: only this repository, Contents read and write
+     ACCESS_TEAM   team domain, e.g. something.cloudflareaccess.com
+     ACCESS_AUD    Application Audience (AUD) tag of the /studio Access application
+     STUDIO_EMAIL  the email allowed in (Annie's)
+   Never put these values in this repository. */
+
+import PAGE from "./studio.html"; // the Studio page itself: bundled here, never a public file in site/
+
+const REPO = "productions3optimasi/starryann-website";
+const BRANCH = "main";
+const DATA_FILE = "site/js/prices.js";
+const COMMS_FILES = ["site/index.html", "site/play.html", "alat/bagian/status-komisi.txt"];
+const FROM_FILES = ["site/play.html", "site/commission-prices.html"];
+const SERVICES = ["illustration", "eye-banner", "live2d", "chibi-live2d"];
+const MAX_PRICE = 10000;
+
+/* ---------- data file ---------- */
+
+export function readData(text) {
+  const a = text.indexOf("/*DATA*/"), b = text.indexOf("/*END*/");
+  if (a < 0 || b < a) throw new Error("prices.js markers missing");
+  return JSON.parse(text.slice(a + 8, b));
+}
+
+export function writeData(text, data) {
+  const a = text.indexOf("/*DATA*/"), b = text.indexOf("/*END*/");
+  return text.slice(0, a + 8) + JSON.stringify(data, null, 2) + text.slice(b);
+}
+
+function price(v, what) {
+  const n = Number(v);
+  if (!Number.isInteger(n) || n < 0 || n > MAX_PRICE) throw new Error(what + ": price must be a whole number from 0 to " + MAX_PRICE);
+  return n;
+}
+
+/* Only values change: services, sizes and add-ons (names, ids, order) always come from the current file. */
+export function mergeChanges(current, patch) {
+  const next = JSON.parse(JSON.stringify(current));
+  const notes = [];
+  if (patch.comms !== undefined) {
+    if (patch.comms !== "OPEN" && patch.comms !== "CLOSED") throw new Error("COMMS must be OPEN or CLOSED");
+    if (patch.comms !== next.comms) notes.push("COMMS " + next.comms + " → " + patch.comms);
+    next.comms = patch.comms;
+  }
+  if (patch.promo) {
+    const p = patch.promo, o = next.promo;
+    const name = String(p.name ?? o.name).trim().toUpperCase();
+    if (!/^[A-Z0-9 &'!.\-★]{1,30}$/.test(name)) throw new Error("Sale name: 1–30 letters, numbers, spaces or & ' ! . -");
+    const percent = Number(p.percent ?? o.percent);
+    if (!Number.isInteger(percent) || percent < 1 || percent > 90) throw new Error("Sale percent must be 1–90");
+    const ends = String(p.ends ?? o.ends);
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(ends) || isNaN(Date.parse(ends + "T00:00:00Z"))) throw new Error("Sale end date is not valid");
+    const on = p.on === undefined ? o.on !== false : !!p.on;
+    if (on !== (o.on !== false)) notes.push("Sale " + (on ? "on" : "off"));
+    if (name !== o.name) notes.push("Sale name " + name);
+    if (percent !== o.percent) notes.push("Sale " + o.percent + "% → " + percent + "%");
+    if (ends !== o.ends) notes.push("Sale ends " + ends);
+    next.promo = { on, name, percent, ends };
+  }
+  for (const key of Object.keys(patch.prices || {})) {
+    const s = next.prices[key], ps = patch.prices[key];
+    if (!s) throw new Error("Unknown service " + key);
+    const set = (obj, field, v, label) => {
+      if (v === undefined) return;
+      const n = price(v, label);
+      if (obj[field] !== n) notes.push(label + " $" + obj[field] + " → $" + n);
+      obj[field] = n;
+    };
+    set(s, "from", ps.from, s.name + " starting price");
+    if (s.vbridger !== undefined) set(s, "vbridger", ps.vbridger, s.name + " VBridger");
+    for (const id of Object.keys(ps.sizes || {})) {
+      const z = s.sizes.find((x) => x.id === id);
+      if (!z) throw new Error("Unknown size " + key + "/" + id);
+      set(z, "price", ps.sizes[id].price, s.name + " " + z.name);
+      if (z.rigging !== undefined) set(z, "rigging", ps.sizes[id].rigging, s.name + " " + z.name + " rigging");
+    }
+    for (const id of Object.keys(ps.addons || {})) {
+      const a = s.addons.find((x) => x.id === id);
+      if (!a) throw new Error("Unknown add-on " + key + "/" + id);
+      set(a, "price", ps.addons[id], s.name + " " + a.name);
+    }
+  }
+  return { data: next, notes };
+}
+
+/* Puts the new values into the pages. files: { path: text } -> only the files that changed. */
+export function applyToFiles(files, data) {
+  const out = {};
+  const comms = "COMMS: " + data.comms;
+  for (const path of Object.keys(files)) {
+    let t = files[path];
+    if (path === DATA_FILE) t = writeData(t, data);
+    if (path.endsWith("status-komisi.txt")) t = comms;
+    else if (COMMS_FILES.includes(path)) t = t.replace(/(<span class="comms[^"]*" data-comms>)[^<]*(<\/span>)/g, (m, a, b) => a + comms + b);
+    if (FROM_FILES.includes(path)) {
+      for (const key of SERVICES) {
+        const from = data.prices[key] && data.prices[key].from;
+        if (from === undefined) continue;
+        t = t.replace(new RegExp('(data-from="' + key + '">)\\$\\d+', "g"), (m, a) => a + "$" + from);
+      }
+      if (path === "site/commission-prices.html") {
+        /* replacer functions, never "$1" strings: a price like $120 would be read as group 12 */
+        const f = (k) => (m, a) => a + "$" + data.prices[k].from;
+        t = t.replace(/(<meta (?:name="description"|property="og:description") content="[^"]*)/g, (m) =>
+          m.replace(/(illustration from )\$\d+/gi, f("illustration"))
+           .replace(/(eye banner from )\$\d+/gi, f("eye-banner"))
+           .replace(/((?<!chibi )Live2D(?: model)? from )\$\d+/g, f("live2d"))
+           .replace(/(chibi Live2D(?: model)? from )\$\d+/gi, f("chibi-live2d")));
+      }
+    }
+    if (t !== files[path]) out[path] = t;
+  }
+  return out;
+}
+
+/* ---------- Cloudflare Access check ---------- */
+
+function b64url(s) {
+  s = s.replace(/-/g, "+").replace(/_/g, "/");
+  const bin = atob(s + "===".slice((s.length + 3) % 4));
+  return Uint8Array.from(bin, (c) => c.charCodeAt(0));
+}
+let certCache = { at: 0, team: "", keys: [] };
+
+export async function checkAccess(request, env, now = Date.now()) {
+  const token = request.headers.get("Cf-Access-Jwt-Assertion");
+  const team = String(env.ACCESS_TEAM || "").replace(/^https?:\/\//, "").replace(/\/+$/, "");
+  if (!token || !team || !env.ACCESS_AUD || !env.STUDIO_EMAIL) return null;
+  const parts = token.split(".");
+  if (parts.length !== 3) return null;
+  let header, payload;
+  try {
+    header = JSON.parse(new TextDecoder().decode(b64url(parts[0])));
+    payload = JSON.parse(new TextDecoder().decode(b64url(parts[1])));
+  } catch (e) { return null; }
+  if (header.alg !== "RS256") return null;
+  const aud = Array.isArray(payload.aud) ? payload.aud : [payload.aud];
+  if (!aud.includes(env.ACCESS_AUD)) return null;
+  if (payload.iss !== "https://" + team) return null;
+  if (!(payload.exp * 1000 > now)) return null;
+  if (String(payload.email || "").toLowerCase() !== String(env.STUDIO_EMAIL).trim().toLowerCase()) return null;
+  if (certCache.team !== team || now - certCache.at > 3600e3 || !certCache.keys.some((k) => k.kid === header.kid)) {
+    const r = await fetch("https://" + team + "/cdn-cgi/access/certs");
+    if (!r.ok) return null;
+    certCache = { at: now, team, keys: (await r.json()).keys || [] };
+  }
+  const jwk = certCache.keys.find((k) => k.kid === header.kid);
+  if (!jwk) return null;
+  const key = await crypto.subtle.importKey("jwk", jwk, { name: "RSASSA-PKCS1-v1_5", hash: "SHA-256" }, false, ["verify"]);
+  const ok = await crypto.subtle.verify("RSASSA-PKCS1-v1_5", key, b64url(parts[2]), new TextEncoder().encode(parts[0] + "." + parts[1]));
+  return ok ? payload.email : null;
+}
+
+/* ---------- GitHub ---------- */
+
+function gh(env) {
+  const base = "https://api.github.com/repos/" + REPO;
+  return async (path, init = {}) => {
+    const r = await fetch(base + path, {
+      ...init,
+      headers: {
+        authorization: "Bearer " + env.GITHUB_TOKEN,
+        accept: "application/vnd.github+json",
+        "x-github-api-version": "2022-11-28",
+        "user-agent": "starryann-studio",
+        ...(init.body ? { "content-type": "application/json" } : {}),
+      },
+    });
+    if (!r.ok) throw new Error("GitHub " + r.status + " on " + path.split("?")[0]);
+    return r.json();
+  };
+}
+function decode(b64) {
+  return new TextDecoder().decode(Uint8Array.from(atob(b64.replace(/\n/g, "")), (c) => c.charCodeAt(0)));
+}
+async function readFile(api, path, ref) {
+  const j = await api("/contents/" + path + "?ref=" + ref);
+  return decode(j.content);
+}
+async function headSha(api) {
+  return (await api("/git/ref/heads/" + BRANCH)).object.sha;
+}
+
+async function state(api) {
+  const head = await headSha(api);
+  return { head, data: readData(await readFile(api, DATA_FILE, head)) };
+}
+
+async function save(api, body) {
+  const head = await headSha(api);
+  if (body.head !== head) return { status: 409, json: { error: "The website changed since you opened the Studio. Reload the page, then make your changes again." } };
+  const files = {};
+  for (const p of [DATA_FILE, ...new Set([...COMMS_FILES, ...FROM_FILES])]) files[p] = await readFile(api, p, head);
+  const { data, notes } = mergeChanges(readData(files[DATA_FILE]), body.changes || {});
+  const changed = applyToFiles(files, data);
+  if (!notes.length || !Object.keys(changed).length) return { status: 200, json: { head, data, notes: [], unchanged: true } };
+  const commit = await api("/git/commits/" + head);
+  const tree = await api("/git/trees", {
+    method: "POST",
+    body: JSON.stringify({ base_tree: commit.tree.sha, tree: Object.entries(changed).map(([path, content]) => ({ path, mode: "100644", type: "blob", content })) }),
+  });
+  const message = "Studio: " + notes.join("; ").slice(0, 300) + "\n\nSaved from starryann.com/studio.";
+  const made = await api("/git/commits", { method: "POST", body: JSON.stringify({ message, tree: tree.sha, parents: [head] }) });
+  await api("/git/refs/heads/" + BRANCH, { method: "PATCH", body: JSON.stringify({ sha: made.sha, force: false }) });
+  return { status: 200, json: { head: made.sha, data, notes } };
+}
+
+async function history(api) {
+  const list = await api("/commits?sha=" + BRANCH + "&path=" + DATA_FILE + "&per_page=12");
+  return list.map((c) => ({ sha: c.sha, date: c.commit.author.date, message: c.commit.message.split("\n")[0] }));
+}
+
+/* What the data looked like just before that save, so the Studio can load it back for review. */
+async function before(api, sha) {
+  if (!/^[0-9a-f]{40}$/.test(sha)) throw new Error("bad version");
+  const c = await api("/commits/" + sha);
+  const parent = c.parents[0] && c.parents[0].sha;
+  if (!parent) throw new Error("no earlier version");
+  return { data: readData(await readFile(api, DATA_FILE, parent)) };
+}
+
+/* ---------- requests ---------- */
+
+const json = (status, obj) => new Response(JSON.stringify(obj), {
+  status,
+  headers: { "content-type": "application/json; charset=utf-8", "cache-control": "no-store", "x-robots-tag": "noindex" },
+});
+
+export async function handle(request, env, api = gh(env)) {
+  const url = new URL(request.url);
+  const email = await checkAccess(request, env);
+  if (!email) {
+    return url.pathname.startsWith("/api/") ? json(403, { error: "locked" })
+      : new Response("StarryAnn Studio is locked.", { status: 403, headers: { "content-type": "text/plain; charset=utf-8", "x-robots-tag": "noindex", "cache-control": "no-store" } });
+  }
+  if (!url.pathname.startsWith("/api/studio/")) {
+    return new Response(PAGE, { headers: {
+      "content-type": "text/html; charset=utf-8", "cache-control": "no-store", "x-robots-tag": "noindex", "x-frame-options": "DENY" } });
+  }
+  if (!env.GITHUB_TOKEN) return json(500, { error: "GITHUB_TOKEN is not set in Cloudflare." });
+  try {
+    const route = url.pathname.slice("/api/studio/".length);
+    if (request.method === "GET" && route === "state") return json(200, { email, ...(await state(api)) });
+    if (request.method === "GET" && route === "history") return json(200, { items: await history(api) });
+    if (request.method === "GET" && route === "before") return json(200, await before(api, url.searchParams.get("sha") || ""));
+    if (request.method === "POST" && route === "save") {
+      if (request.headers.get("origin") !== url.origin) return json(403, { error: "wrong origin" });
+      const r = await save(api, await request.json());
+      return json(r.status, r.json);
+    }
+    return json(404, { error: "not found" });
+  } catch (e) {
+    return json(400, { error: String(e.message || e) });
+  }
+}
+
+export default { fetch: (request, env) => handle(request, env) };
