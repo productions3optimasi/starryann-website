@@ -34,7 +34,16 @@ const line = (v, max, what) => {
   if (Array.from(t).length > max) throw new Error(what + " terlalu panjang (maksimal " + max + " huruf)");
   return t;
 };
-function fields(x) {
+const date = (v, what) => {
+  const t = String(v || "");
+  if (t && (!/^\d{4}-\d{2}-\d{2}$/.test(t) || isNaN(Date.parse(t + "T00:00:00Z")))) throw new Error(what + " tidak benar");
+  return t;
+};
+const localDay = (iso) => new Date(Date.parse(iso) + 7 * 36e5).toISOString().slice(0, 10); // Annie's day (WIB)
+
+/* d1 = day the first 50% arrived, d2 = day it was fully paid; both feed the PEMASUKAN tab.
+   Paid in full at once: only d2. */
+function fields(x, now) {
   const o = { client: line(x.client, 60, "Nama klien"), contact: line(x.contact, 120, "Kontak"), detail: line(x.detail, 200, "Rincian") };
   if (!o.client) throw new Error("Isi nama kliennya");
   if (!Object.hasOwn(SERVICES, x.service)) throw new Error("Pilih layanannya");
@@ -44,8 +53,10 @@ function fields(x) {
   o.price = Math.round(price * 100) / 100;
   if (!PAID.includes(x.paid)) throw new Error("Status bayar tidak benar");
   o.paid = x.paid;
-  o.due = String(x.due || "");
-  if (o.due && (!/^\d{4}-\d{2}-\d{2}$/.test(o.due) || isNaN(Date.parse(o.due + "T00:00:00Z")))) throw new Error("Tanggal target tidak benar");
+  o.d1 = o.paid === "none" ? "" : date(x.d1, "Tanggal bayar 50%") || (o.paid === "half" ? localDay(now) : "");
+  o.d2 = o.paid === "full" ? date(x.d2, "Tanggal lunas") || localDay(now) : "";
+  if (o.d1 && o.d2 && o.d1 > o.d2) throw new Error("Tanggal lunas lebih awal dari tanggal bayar 50%");
+  o.due = date(x.due, "Tanggal target");
   o.note = String(x.note ?? "").replace(/\r\n?/g, "\n").replace(/[\u0000-\u0009\u000b-\u001f\u007f]/g, " ").trim();
   if (o.note.length > 1000) throw new Error("Catatan terlalu panjang (maksimal 1000 huruf)");
   o.hidden = !!x.hidden;
@@ -61,7 +72,7 @@ export async function addPaid(storage, { ref, order }, now = new Date().toISOStr
   if (await storage.get("ref:" + ref)) return false;
   const list = await all(storage), id = (await storage.get("next")) || 1;
   const pos = Math.max(0, ...list.filter((o) => o.stage === "queue").map((o) => o.pos)) + 1;
-  await storage.put({ next: id + 1, ["ref:" + ref]: id, [key(id)]: { id, ...fields(order), stage: "queue", pos, created: now, done: "", fresh: true } });
+  await storage.put({ next: id + 1, ["ref:" + ref]: id, [key(id)]: { id, ...fields(order, now), stage: "queue", pos, created: now, done: "", fresh: true } });
   return true;
 }
 
@@ -69,11 +80,17 @@ export async function addPaid(storage, { ref, order }, now = new Date().toISOStr
 export async function change(storage, body, now = new Date().toISOString()) {
   const list = await all(storage);
   const last = (stage) => Math.max(0, ...list.filter((o) => o.stage === stage).map((o) => o.pos)) + 1;
+  if (body.op === "rate") { // rupiah for 1 USD, typed by Annie, only for the estimate in PEMASUKAN; 0 = not shown
+    const rate = Number(body.rate);
+    if (!Number.isInteger(rate) || (rate !== 0 && (rate < 1000 || rate > 100000))) throw new Error("Kurs tidak benar. Contoh: 16000");
+    await storage.put({ rate });
+    return sortOrders(list);
+  }
   if (body.op === "add") {
     if (list.length >= MAX_ORDERS) throw new Error("Daftar order penuh");
     const id = ((await storage.get("next")) || 1), stage = body.order && body.order.stage || "queue";
     if (!STAGES.includes(stage)) throw new Error("Tahap tidak dikenal");
-    const o = { id, ...fields(body.order || {}), stage, pos: last(stage), created: now, done: stage === "done" ? now : "" };
+    const o = { id, ...fields(body.order || {}, now), stage, pos: last(stage), created: now, done: stage === "done" ? now : "" };
     await storage.put({ next: id + 1, [key(id)]: o });
     return sortOrders(list.concat(o));
   }
@@ -83,7 +100,7 @@ export async function change(storage, body, now = new Date().toISOString()) {
     await storage.delete(key(o.id));
     return sortOrders(list.filter((x) => x !== o));
   }
-  if (body.op === "edit") Object.assign(o, fields(body.order || {}));
+  if (body.op === "edit") Object.assign(o, fields(body.order || {}, now));
   else if (body.op === "approve") o.fresh = false;
   else if (body.op === "stage") {
     if (!STAGES.includes(body.stage)) throw new Error("Tahap tidak dikenal");
@@ -109,10 +126,10 @@ export class QueueStore {
     const reply = (status, obj) => new Response(JSON.stringify(obj), { status, headers: { "content-type": "application/json" } });
     const path = new URL(request.url).pathname;
     if (path === "/public") return reply(200, publicBoard(await all(this.storage)));
-    if (request.method !== "POST") return reply(200, { orders: sortOrders(await all(this.storage)) });
+    if (request.method !== "POST") return reply(200, { orders: sortOrders(await all(this.storage)), rate: (await this.storage.get("rate")) || 0 });
     const body = await request.json();
     return this.state.blockConcurrencyWhile(async () => {
-      try { if (path === "/paid") return reply(200, { added: await addPaid(this.storage, body) }); return reply(200, { orders: await change(this.storage, body) }); }
+      try { if (path === "/paid") return reply(200, { added: await addPaid(this.storage, body) }); return reply(200, { orders: await change(this.storage, body), rate: (await this.storage.get("rate")) || 0 }); }
       catch (e) { return reply(400, { error: String(e.message || e) }); }
     });
   }

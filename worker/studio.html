@@ -26,7 +26,7 @@
   <button type="button" class="tab on" data-tab="harga" aria-current="page">HARGA &amp; SALE</button>
   <button type="button" class="tab" data-tab="karya">PORTOFOLIO</button>
   <button type="button" class="tab" data-tab="antrian">ANTRIAN</button>
-  <span class="tab soon">PEMASUKAN<small>SEGERA</small></span>
+  <button type="button" class="tab" data-tab="pemasukan">PEMASUKAN</button>
 </nav>
 
 <p class="msg" data-msg role="status" hidden></p>
@@ -99,7 +99,7 @@
     <div class="w-top">
       <div>
         <h2>ANTRIAN ORDER</h2>
-        <p class="hint">Catatan ini pribadi, hanya kamu yang bisa melihat. Di <a href="/commission-queue" target="_blank" rel="noopener">papan publik</a> klien hanya melihat nama tersamar, layanan, dan tahapnya. Setiap perubahan di tab ini langsung tersimpan. Pembayaran PayPal dari web masuk sendiri dengan tanda BARU; order Ko-fi dicatat lewat + ORDER BARU.</p>
+        <p class="hint">Catatan ini pribadi, hanya kamu yang bisa melihat. Di <a href="/commission-queue" target="_blank" rel="noopener">papan publik</a> klien hanya melihat nama tersamar, layanan, dan tahapnya. Setiap perubahan di tab ini langsung tersimpan. Catat order Ko-fi dan PayPal lewat + ORDER BARU. Order PayPal yang masuk sendiri (masih diuji) bertanda BARU.</p>
         <p class="hint" data-q-sum></p>
       </div>
       <button class="btn" type="button" data-q-add>+ ORDER BARU</button>
@@ -110,6 +110,40 @@
     <h2>CADANGAN</h2>
     <p class="hint">Unduh semua order sebagai file yang bisa dibuka di Google Sheets atau Excel. Isinya nama dan kontak klien, jadi simpan di tempat pribadi.</p>
     <button class="btn ghost" type="button" data-q-csv>UNDUH DAFTAR ORDER</button>
+  </section>
+</main>
+
+<main data-pane="pemasukan" hidden>
+  <section class="card wide">
+    <div class="w-top">
+      <div>
+        <h2>PEMASUKAN</h2>
+        <p class="hint">Dihitung otomatis dari harga dan tanggal bayar di tab ANTRIAN, sebelum potongan PayPal atau Ko-fi. Order bertanda BARU belum ikut dihitung.</p>
+      </div>
+      <div><label class="f" for="p-year">Tahun</label><select id="p-year"></select></div>
+    </div>
+    <dl class="p-sum" data-p-sum></dl>
+  </section>
+  <section class="card wide">
+    <h2>PER BULAN</h2>
+    <div data-p-months></div>
+  </section>
+  <section class="card wide">
+    <h2>PER LAYANAN</h2>
+    <div data-p-services></div>
+  </section>
+  <section class="card wide">
+    <h2>BELUM LUNAS</h2>
+    <div data-p-unpaid></div>
+  </section>
+  <section class="card wide">
+    <h2>KURS RUPIAH</h2>
+    <p class="hint">Kamu isi sendiri, dan dipakai untuk semua bulan. Angka rupiah hanya perkiraan. Kosongkan kalau tidak mau ditampilkan.</p>
+    <form class="p-rate" data-p-rate novalidate>
+      <label for="p-rate">1 USD = Rp</label>
+      <input type="number" id="p-rate" min="1000" max="100000" step="1" placeholder="16000">
+      <button class="btn" type="submit">SIMPAN KURS</button>
+    </form>
   </section>
 </main>
 
@@ -126,6 +160,8 @@
     <div class="grid2">
       <div><label class="f" for="q-price">Harga total (USD)</label><input type="number" id="q-price" min="0" max="100000" step="0.01"></div>
       <div><label class="f" for="q-paid">Pembayaran</label><select id="q-paid"><option value="none">Belum bayar</option><option value="half">Sudah 50%</option><option value="full">Lunas</option></select></div>
+      <div data-q-d1><label class="f" for="q-d1">Tanggal bayar 50%</label><input type="date" id="q-d1"><p class="hint" data-q-d1-hint>Kosongkan kalau langsung lunas.</p></div>
+      <div data-q-d2><label class="f" for="q-d2">Tanggal lunas</label><input type="date" id="q-d2"></div>
       <div><label class="f" for="q-due">Target selesai</label><input type="date" id="q-due"></div>
       <div><label class="f" for="q-contact">Kontak (Discord, email, X)</label><input type="text" id="q-contact" maxlength="120" autocomplete="off"></div>
     </div>
@@ -202,6 +238,7 @@
 
 <script src="/js/studio.js" defer></script>
 <script src="/js/studio-karya.js" defer></script>
+<script src="/js/studio-pemasukan.js" defer></script>
 <script src="/js/studio-antrian.js" defer></script>
 </body>
 </html>

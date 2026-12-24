@@ -7,7 +7,7 @@
   var STAGES = [["queue", "QUEUE"], ["wip", "WIP"], ["done", "DONE"]];
   var SERVICES = { "illustration": "Anime Illustration", "eye-banner": "Eye Banner", "live2d": "Live2D Model", "chibi-live2d": "Chibi Live2D Model", "other": "Lainnya" };
   var PAID = { none: "belum bayar", half: "sudah 50%", full: "lunas" };
-  var orders = [], showAll = false, busy = false, editing = null, loaded = false;
+  var orders = [], rate = 0, showAll = false, busy = false, editing = null, loaded = false;
 
   function money(n) { return "$" + (n % 1 ? n.toFixed(2) : n); }
   function day(iso) { return new Date(iso.length === 10 ? iso + "T12:00:00" : iso).toLocaleDateString("id-ID", { day: "numeric", month: "short", year: "numeric" }); }
@@ -30,6 +30,7 @@
       (o.stage !== "done" ? b("up", "↑", "Naikkan", first) + b("down", "↓", "Turunkan", last) : "") +
       b("edit", "Ubah", "Ubah") + "</div></div>";
   }
+  function set(j) { orders = j.orders; rate = j.rate || 0; draw(); document.dispatchEvent(new CustomEvent("studio:orders", { detail: { orders: orders, rate: rate } })); }
   function draw() {
     $("[data-q-lanes]").innerHTML = STAGES.map(function (s) {
       var list = orders.filter(function (o) { return o.stage === s[0]; }), shown = s[0] === "done" && !showAll ? list.slice(0, 6) : list;
@@ -45,7 +46,7 @@
   function send(body) {
     if (busy) return Promise.reject(new Error("Tunggu sebentar, perubahan tadi masih disimpan."));
     busy = true;
-    return S.api("orders", body).then(function (j) { orders = j.orders; draw(); }).finally(function () { busy = false; });
+    return S.api("orders", body).then(set).finally(function () { busy = false; });
   }
   function fail(e) { S.msg("Belum tersimpan: " + e.message, "bad"); scrollTo({ top: 0, behavior: "smooth" }); }
 
@@ -67,11 +68,22 @@
   $("#q-service").innerHTML = Object.keys(SERVICES).map(function (k) { return '<option value="' + k + '">' + SERVICES[k] + "</option>"; }).join("");
   function err(t) { var e = $("[data-q-err]"); e.textContent = t; e.hidden = !t; }
   function showMask() { $("[data-q-mask]").textContent = $("#q-hidden").checked ? "tidak tampil" : $("#q-client").value.trim() ? mask($("#q-client").value) : "…"; }
+  function showDates() { /* only the payment dates that fit the chosen status */
+    var p = $("#q-paid").value;
+    $("[data-q-d1]").hidden = p === "none"; $("[data-q-d2]").hidden = p !== "full"; $("[data-q-d1-hint]").hidden = p !== "full";
+  }
+  $("#q-paid").addEventListener("change", function () {
+    if (this.value === "half" && !$("#q-d1").value) $("#q-d1").value = today();
+    if (this.value === "full" && !$("#q-d2").value) $("#q-d2").value = today();
+    showDates();
+  });
   function openForm(o) {
     editing = o || null; sure = false; err("");
     var v = o || { client: "", service: "illustration", detail: "", price: "", paid: "none", due: "", contact: "", note: "", hidden: false };
+    var pay = S.payDates(v);
     $("#q-title").textContent = o ? "UBAH ORDER #" + String(o.id).padStart(3, "0") : "ORDER BARU";
     ["client", "service", "detail", "price", "paid", "due", "contact", "note"].forEach(function (k) { $("#q-" + k).value = v[k]; });
+    $("#q-d1").value = pay.d1; $("#q-d2").value = pay.d2; showDates();
     $("#q-hidden").checked = v.hidden; del.hidden = !o; del.textContent = "HAPUS";
     showMask(); dlg.showModal();
   }
@@ -88,10 +100,12 @@
   $("[data-q-form]").addEventListener("submit", function (e) {
     e.preventDefault();
     var o = { hidden: $("#q-hidden").checked };
-    ["client", "service", "detail", "price", "paid", "due", "contact", "note"].forEach(function (k) { o[k] = $("#q-" + k).value; });
+    ["client", "service", "detail", "price", "paid", "d1", "d2", "due", "contact", "note"].forEach(function (k) { o[k] = $("#q-" + k).value; });
     if (!o.client.trim()) return err("Isi nama kliennya.");
     if (!$("#q-price").checkValidity()) return err("Harga belum benar. Pakai angka saja, misalnya 52.50.");
     if (!$("#q-due").checkValidity()) return err("Tanggal target belum lengkap.");
+    if (!$("#q-d1").checkValidity() || !$("#q-d2").checkValidity()) return err("Tanggal bayar belum lengkap.");
+    if (o.paid === "full" && o.d1 && o.d2 && o.d1 > o.d2) return err("Tanggal lunas lebih awal dari tanggal bayar 50%.");
     finish(editing ? { op: "edit", id: editing.id, order: o } : { op: "add", order: o }, "Order " + o.client.trim() + " tersimpan.");
   });
   del.addEventListener("click", function () {
@@ -102,8 +116,8 @@
   /* ---------- backup ---------- */
   $("[data-q-csv]").addEventListener("click", function () {
     var cell = function (v) { v = String(v); if (/^[=+\-@\t]/.test(v)) v = "'" + v; return '"' + v.replace(/"/g, '""') + '"'; };   // never run as a formula
-    var rows = [["No", "Klien", "Kontak", "Layanan", "Rincian", "Harga USD", "Pembayaran", "Tahap", "Dibuat", "Target", "Selesai", "Catatan"]].concat(orders.map(function (o) {
-      return [o.id, o.client, o.contact, SERVICES[o.service], o.detail, o.price, PAID[o.paid], o.stage.toUpperCase(), o.created.slice(0, 10), o.due, o.done.slice(0, 10), o.note];
+    var rows = [["No", "Klien", "Kontak", "Layanan", "Rincian", "Harga USD", "Pembayaran", "Tanggal bayar 50%", "Tanggal lunas", "Tahap", "Dibuat", "Target", "Selesai", "Catatan"]].concat(orders.map(function (o) {
+      return [o.id, o.client, o.contact, SERVICES[o.service], o.detail, o.price, PAID[o.paid], S.payDates(o).d1, S.payDates(o).d2, o.stage.toUpperCase(), o.created.slice(0, 10), o.due, o.done.slice(0, 10), o.note];
     }));
     var a = document.createElement("a");
     a.href = URL.createObjectURL(new Blob(["\ufeff" + rows.map(function (r) { return r.map(cell).join(","); }).join("\r\n")], { type: "text/csv" }));
@@ -124,14 +138,15 @@
       return m.addPaid(fake, { ref: "contoh", order: { client: "contoh_klien", contact: "Discord: contoh_klien", service: "eye-banner", detail: "Eye Banner Full", price: 60, paid: "half", due: "", note: "Contoh order yang masuk sendiri dari PayPal", hidden: false } }).then(function () { return m; });
     }).then(function (m) {
       return body ? m.change(fake, body) : fake.list({ prefix: "o:" }).then(function (l) { return m.sortOrders(Array.from(l.values())); });
-    }).then(function (l) { return { orders: l }; });
+    }).then(function (l) { return { orders: l, rate: mem.get("rate") || 0 }; });
   };
 
   function load() {
     $("[data-q-sum]").textContent = "Memuat…";
-    S.api("orders").then(function (j) { orders = j.orders; loaded = true; draw(); })
-      .catch(function (e) { $("[data-q-sum]").textContent = "Antrian belum bisa dimuat: " + e.message; });
+    S.api("orders").then(function (j) { loaded = true; set(j); })
+      .catch(function (e) { $("[data-q-sum]").textContent = "Antrian belum bisa dimuat: " + e.message; document.dispatchEvent(new CustomEvent("studio:orders", { detail: { error: e.message } })); });
   }
   document.addEventListener("studio:ready", load);
-  $("[data-tab=antrian]").addEventListener("click", function () { if (!loaded) load(); });
+  ["antrian", "pemasukan"].forEach(function (t) { $("[data-tab=" + t + "]").addEventListener("click", function () { if (!loaded) load(); }); });
+  S.sendOrder = send; // used by studio-pemasukan.js for the exchange rate
 })();

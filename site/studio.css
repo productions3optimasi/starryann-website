@@ -129,3 +129,25 @@ button.tab:focus-visible, .w-card button:focus-visible { outline: 3px solid var(
 .btn.ghost.q-del { margin-right: auto; color: var(--rose); border-color: var(--rose); }
 .q-empty { font-size: 14px; color: var(--mist); margin: 0; }
 @media (max-width: 820px) { .q-lanes { grid-template-columns: 1fr; } }
+
+/* ---------- tab PEMASUKAN ---------- */
+[data-q-d1][hidden], [data-q-d2][hidden] { display: none; }
+[data-pane="pemasukan"] select, .p-rate input { font: 400 16px/1.45 var(--body); color: var(--snow); background: var(--deep); border: 3px solid var(--drop); padding: 9px 10px; color-scheme: dark; }
+[data-pane="pemasukan"] select:focus, .p-rate input:focus { outline: 3px solid var(--ice); outline-offset: 1px; }
+.p-sum { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin: 0; }
+.p-sum div { background: var(--deep); border: 3px solid var(--drop); padding: 14px; min-width: 0; }
+.p-sum dt { color: var(--mist); }
+.p-sum dd { margin: 6px 0 0; font: 600 28px/1.2 var(--body); color: var(--snow); overflow-wrap: anywhere; }
+.p-sum dd small { display: block; font: 400 15px/1.4 var(--body); color: var(--mist); }
+.p-table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+.p-table th { text-align: left; font: 400 14px/1.4 var(--body); color: var(--mist); padding: 6px 8px; border-bottom: 3px solid var(--drop); }
+.p-table td { padding: 8px; border-bottom: 1px solid var(--drop); color: var(--soft); overflow-wrap: anywhere; }
+.p-table .n { text-align: right; white-space: nowrap; }
+.p-table tr.zero td { color: var(--mist); opacity: .7; }
+.p-table tr.total td { color: var(--snow); font-weight: 600; border-bottom: 0; border-top: 3px solid var(--drop); }
+.p-rate { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; margin-top: 12px; }
+.p-rate input { width: 130px; }
+@media (max-width: 700px) { .p-sum { grid-template-columns: 1fr; } .p-table td, .p-table th { padding: 8px 4px; font-size: 14px; } }
+.p-sum { margin-top: 16px; }
+[data-p-months] td { white-space: nowrap; }
+@media (max-width: 480px) { [data-p-months] tr > :nth-child(2) { display: none; } }

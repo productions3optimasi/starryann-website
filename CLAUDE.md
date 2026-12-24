@@ -61,7 +61,7 @@ akit-ulasan.ps1` membungkus JSON itu apa adanya jadi `site/js/ulasan-data.js` (t
 - Ko-fi otomatis belum dibuat: ada webhook jenis Commission, tapi isinya perlu dicek di akun Annie.
 - Pratinjau lokal: tab ANTRIAN memakai aturan asli di memori; `/api/queue` diisi `alat/contoh-antrian.json` (contoh karangan, tidak tayang).
 - Kalau Studio bermasalah tepat setelah push: minta Annie Ctrl+Shift+R, halaman baru bisa sempat memakai skrip lama (terjadi 24 Des).
-- Tahap berikutnya: 4 pemasukan (data harga dan status bayar sudah ada di order).
+- Studio tahap 4, pemasukan (dibangun 24 Des 2026): tab PEMASUKAN (`site/js/studio-pemasukan.js`) tidak menyimpan angka, semuanya dihitung dari order. Pilihan Annie: uang dihitung di bulan saat diterima, tampil USD dan perkiraan rupiah dengan kurs yang diisi sendiri (kunci `rate` di `QueueStore`, op `rate`; 0 = tidak tampil). Tanggal bayar di order: `d1` = bayar 50%, `d2` = lunas; langsung lunas = hanya `d2`. Order lama tanpa tanggal dihitung di hari dicatat. Order `fresh` tidak dihitung. Angka sebelum potongan PayPal/Ko-fi.
 
 ## Panduan merawat (Tahap 10, 23 Des 2026)
 - Panduan untuk Annie ada di `PANDUAN.md` (tanggal penting, per order, bulanan, tahunan, kalau ada masalah, cara menyalakan Studio). Atas permintaan Annie file ini HANYA di laptop: masuk `.gitignore`, jangan di-commit atau di-push, dan jangan menyalin isinya ke README.md. Perbarui bagian yang sudah ada saat ada perubahan.
