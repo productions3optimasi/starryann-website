@@ -2,8 +2,9 @@
    Source: worker/karya.json (one artwork per line). The cards in the pages sit between KARYA markers and are always
    written by this file, by the Studio (worker/studio.js) or on the laptop (alat/rakit-karya.py). Do not edit them by hand.
 
-   One artwork: { id, kind, name, alt, file, s:[w,h], l:[w,h], home, hidden, video?, youtube?, label? }
+   One artwork: { id, kind, name, alt, file, s:[w,h], l:[w,h], home, hidden, hero?, video?, youtube?, label? }
      file   base name in site/gallery/ : <file>-800.webp/.jpg (size s) and <file>-1600.webp/.jpg (size l)
+     hero   true on exactly one artwork: the big picture at the top of /play (never repeated in SELECT STAGE)
      video  silent MP4 in site/gallery/ (added by Claude)      youtube  video ID of a Live2D showcase
      label  optional words for screen readers, e.g. "Halloween illustration" */
 
@@ -16,6 +17,8 @@ export const KINDS = {
   "chibi-live2d": { tag: "CHIBI LIVE2D", noun: "chibi Live2D model showcase", slug: "chibi-live2d-model" },
 };
 export const MAX_HOME = 12;
+/* the big frame needs a landscape picture: no portraits, no 3:1 eye banners */
+export const heroFits = (w) => w.s[0] / w.s[1] >= 1.3 && w.s[0] / w.s[1] <= 2.4;
 const ORDER = Object.keys(KINDS);
 const FILES = ["800.webp", "800.jpg", "1600.webp", "1600.jpg"];
 
@@ -42,6 +45,15 @@ function card(w, stage, eager) {
     "        </figure>\n";
 }
 
+function heroCard(w) {
+  const g = "gallery/" + w.file, sizes = ' sizes="(max-width: 980px) 100vw, 640px"', two = w.l[0] > w.s[0];
+  const set = (ext) => g + "-800." + ext + (two ? " " + w.s[0] + "w, " + g + "-1600." + ext + " " + w.l[0] + "w" : "");
+  return '          <picture><source type="image/webp" srcset="' + set("webp") + '"' + (two ? sizes : "") + '>\n' +
+    '          <img src="' + g + '-1600.jpg"' + (two ? ' srcset="' + set("jpg") + '"' + sizes : "") + ' width="' + w.l[0] + '" height="' + w.l[1] + '" fetchpriority="high"\n' +
+    '               alt="' + esc(w.alt) + '"></picture>\n' +
+    '          <figcaption>STAGE 01 · ' + esc(w.name.toUpperCase()) + "</figcaption>\n";
+}
+
 function between(text, mark, inner) {
   const a = "<!--" + mark + "-->", b = "<!--/" + mark + "-->";
   const i = text.indexOf(a), j = text.indexOf(b);
@@ -63,8 +75,9 @@ export function applyWorks(files, works) {
     let t = files[path];
     if (path === WORKS_FILE) t = writeWorks(works);
     else {
-      const home = path === "site/play.html", list = home ? shown.filter((w) => w.home) : shown;
-      /* the Arcade screen counts as stage 01, so the home page starts at 02 */
+      const home = path === "site/play.html", list = home ? shown.filter((w) => w.home && !w.hero) : shown;
+      if (home) t = between(t, "KARYA-UTAMA", heroCard(shown.find((w) => w.hero)));
+      /* the big picture is stage 01, so SELECT STAGE starts at 02 */
       t = between(t, "KARYA", list.map((w, i) => card(w, i + (home ? 2 : 1), !home && i === 0)).join(""));
       t = between(t, "KARYA-FILTER", filters(list));
     }
@@ -125,7 +138,8 @@ export function mergeWorks(current, incoming, names) {
     if (!w.id) w.id = w.file;
     if (seen.has(w.id)) throw new Error("Karya ganda: " + name);
     seen.add(w.id);
-    w.home = !!x.home; w.hidden = !!x.hidden;
+    if (x.hero) w.hero = true;
+    w.home = !!x.home && !w.hero; w.hidden = !!x.hidden;
     if (old && old.video) w.video = old.video;
     const yt = youtubeId(x.youtube);
     if (yt) {
@@ -133,11 +147,12 @@ export function mergeWorks(current, incoming, names) {
       if (!w.video) w.youtube = yt;
     }
     if (old && old.label && old.kind === w.kind && old.file === w.file) w.label = old.label;
-    if (!old) notes.push("new " + name);
+    if (!old) notes.push("new " + name + (w.hero ? " (main picture)" : ""));
     else {
       if (old.hidden !== w.hidden) notes.push((w.hidden ? "hide " : "show ") + name);
       const ch = ["kind", "name", "alt", "file", "youtube"].filter((f) => (old[f] || "") !== (w[f] || ""));
       if (ch.length) notes.push("edit " + name + " (" + ch.map((f) => (f === "file" ? "picture" : f === "alt" ? "description" : f)).join(", ") + ")");
+      if (w.hero && !old.hero) notes.push("main picture " + name);
       if (old.home !== w.home) notes.push(name + (w.home ? " on" : " off") + " home page");
     }
     return w;
@@ -147,6 +162,9 @@ export function mergeWorks(current, incoming, names) {
   works.sort((a, b) => ORDER.indexOf(a.kind) - ORDER.indexOf(b.kind));
   const shown = works.filter((w) => !w.hidden), home = shown.filter((w) => w.home).length;
   if (!shown.length) throw new Error("Minimal satu karya harus tampil");
+  const hero = works.filter((w) => w.hero);
+  if (hero.length !== 1 || hero[0].hidden) throw new Error("Beranda harus punya satu gambar utama yang tampil");
+  if (!heroFits(hero[0])) throw new Error(hero[0].name + ": gambar utama harus mendatar, bukan tegak atau eye banner");
   if (home < 1 || home > MAX_HOME) throw new Error("Beranda harus berisi 1 sampai " + MAX_HOME + " karya");
   const order = (list) => list.map((w) => w.id).filter((id) => current.some((c) => c.id === id)).join();
   if (order(works) !== order(current)) notes.push("new order");

@@ -166,6 +166,7 @@ Teks publik ToS ditulis ulang dalam bahasa Inggris yang rapi tanpa mengubah arti
 - 5 Desember 2026: judul beranda "StarryAnn's Art Arcade"; sapaan maskot dari Annie; halaman dalam dibuka langsung dengan judul.
 
 ## 11. Catatan perubahan
+- 24 Desember 2026: tab Portofolio di Studio tayang dan simpan pertama Annie berhasil (beranda jadi 12 karya, 3 per jenis). Ditambah pilihan "Jadikan utama" untuk gambar besar di atas beranda.
 - 23 Desember 2026: Studio tahap 2 (portofolio) dibangun: tambah, ubah, urutkan, sembunyikan karya, pilih isi beranda dengan ★, dan tempel link YouTube Live2D. Pilihan Annie: beranda dipilih sendiri, karya yang dihapus disembunyikan dulu, link YouTube bisa ditempel sendiri. Daftar karya pindah ke `worker/karya.json`; kartu di Portfolio dan beranda dirakit darinya. Di beranda, Vain dan Belethrindou bertukar tempat karena urutan kini mengikuti Portfolio.
 - 23 Desember 2026: Studio tahap 1 menyala di starryann.com/studio. Annie memasang Cloudflare Access dan 4 Secret; login, simpan, dan mengembalikan harga Eye Banner berhasil di web yang tayang. Annie mengubah harga mulai Anime Illustration dari $70 jadi $45 lewat Studio (sama dengan harga Headshot).
 - 23 Desember 2026: panduan merawat ditulis di `PANDUAN.md`, hanya di laptop atas permintaan Annie (tidak dikirim ke GitHub). README diringkas jadi keterangan proyek dan catatan teknis. Bagian 8 dan status tahap 7 sampai 10 di file ini disesuaikan. Studio: email login tidak lagi ditulis di pesan commit, karena repositorynya publik.

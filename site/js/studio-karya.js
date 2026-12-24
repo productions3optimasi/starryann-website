@@ -15,6 +15,9 @@
   function byKey(list, k) { return list.find(function (w) { return w.key === k; }); }
   function src(w) { return w.pic ? w.pic.url : w.shot ? w.shot.url : "/gallery/" + w.file + "-800.webp"; }
   function live(list) { return list.filter(function (w) { return !w.hidden; }); }
+  function size(w) { return w.pic ? w.pic.s : w.s; }
+  function fits(w) { var r = size(w)[0] / size(w)[1]; return r >= 1.3 && r <= 2.4; }   // same rule as heroFits in worker/karya.js
+  function hero(list) { return list.find(function (w) { return w.hero; }); }
   function group(kind) { return works.filter(function (w) { return w.kind === kind && !w.hidden; }); }
 
   function editsOf(w) {
@@ -34,8 +37,9 @@
       if (!o) { out.push("Karya baru: " + n + (w.home ? ", tampil di beranda" : "")); return; }
       if (o.hidden !== w.hidden) out.push((w.hidden ? "Disembunyikan: " : "Ditampilkan lagi: ") + n);
       var e = editsOf(w); if (e.length) out.push("Diubah: " + n + ", " + e.join(", "));
-      if (o.home !== w.home) out.push(n + (w.home ? " masuk beranda" : " keluar dari beranda"));
+      if (o.home !== w.home && !w.hero) out.push(n + (w.home ? " masuk beranda" : " keluar dari beranda"));
     });
+    if (hero(works) && hero(base) && hero(works).key !== hero(base).key) out.push("Gambar utama beranda: " + hero(base).name + " → " + hero(works).name);
     Object.keys(KINDS).forEach(function (k) {
       var keys = function (list, other) { return list.filter(function (w) { var x = byKey(other, w.key); return w.kind === k && !w.hidden && x && x.kind === k && !x.hidden; }).map(function (w) { return w.key; }).join(); };
       if (keys(works, base) !== keys(base, works)) out.push("Urutan " + KINDS[k] + " berubah");
@@ -45,6 +49,8 @@
   function problem() {
     var shown = live(works), home = shown.filter(function (w) { return w.home; }).length;
     if (!shown.length) return "MINIMAL SATU KARYA HARUS TAMPIL";
+    if (!hero(shown)) return "PILIH SATU GAMBAR UTAMA";
+    if (!fits(hero(shown))) return "GAMBAR UTAMA HARUS MENDATAR";
     if (!home) return "PILIH MINIMAL SATU ★ UNTUK BERANDA";
     if (home > MAX_HOME) return "BERANDA MAKSIMAL " + MAX_HOME + " KARYA";
     return "";
@@ -55,12 +61,12 @@
     var tag = w.youtube ? "SHOWCASE" : w.video ? "ANIMATED" : "", b = function (act, text, label, extra) {
       return '<button type="button" data-act="' + act + '" aria-label="' + esc(label + " " + w.name) + '"' + (extra || "") + ">" + text + "</button>";
     };
-    return '<div class="w-card' + (editsOf(w).length || w.home !== (byKey(base, w.key) || {}).home || w.hidden !== (byKey(base, w.key) || {}).hidden ? " changed" : "") + '" data-key="' + esc(w.key) + '"' + (w.hidden ? "" : ' draggable="true"') + ">" +
-      '<div class="w-pic ' + w.kind + '"><img src="' + esc(src(w)) + '" alt="' + esc(w.alt) + '" loading="lazy" draggable="false">' + (tag ? '<span class="w-tag">' + tag + "</span>" : "") + "</div>" +
+    return '<div class="w-card' + (editsOf(w).length || w.home !== (byKey(base, w.key) || {}).home || !!w.hero !== !!(byKey(base, w.key) || {}).hero || w.hidden !== (byKey(base, w.key) || {}).hidden ? " changed" : "") + '" data-key="' + esc(w.key) + '"' + (w.hidden ? "" : ' draggable="true"') + ">" +
+      '<div class="w-pic ' + w.kind + '"><img src="' + esc(src(w)) + '" alt="' + esc(w.alt) + '" loading="lazy" draggable="false">' + (tag ? '<span class="w-tag">' + tag + "</span>" : "") + (w.hero ? '<span class="w-tag main">GAMBAR UTAMA</span>' : "") + "</div>" +
       '<div class="w-name">' + (w.hidden ? KINDS[w.kind] : "STAGE " + String(stage).padStart(2, "0")) + " · " + esc(w.name.toUpperCase()) + "</div>" +
       '<div class="w-acts">' + (w.hidden ? b("show", "Tampilkan lagi", "Tampilkan lagi") :
         b("left", "←", "Geser ke depan:", first ? " disabled" : "") + b("right", "→", "Geser ke belakang:", last ? " disabled" : "") +
-        '<button type="button" class="star" data-act="home" aria-pressed="' + w.home + '" aria-label="' + esc("Tampil di beranda: " + w.name) + '">★ Beranda</button>' +
+        (w.hero ? "" : '<button type="button" class="star" data-act="home" aria-pressed="' + w.home + '" aria-label="' + esc("Tampil di beranda: " + w.name) + '">★ Beranda</button>') + (w.hero || !fits(w) ? "" : b("hero", "Jadikan utama", "Jadikan gambar utama beranda:")) +
         b("edit", "Ubah", "Ubah") + b("hide", "Sembunyikan", "Sembunyikan")) + "</div></div>";
   }
   function draw() {
@@ -77,7 +83,7 @@
     $("[data-w-hidden-box]").hidden = !hid.length;
     document.querySelectorAll(".w-pic img").forEach(function (i) { var r = ready[i.getAttribute("src")]; if (r) { r.alt = i.alt; i.replaceWith(r); } });
     var home = live(works).filter(function (w) { return w.home; }).length;
-    $("[data-w-sum]").textContent = stage + " karya tampil, " + home + " di beranda." + (home % 3 ? " Beranda paling rapi kalau jumlahnya kelipatan 3 (sekarang ada baris yang belum penuh)." : "");
+    $("[data-w-sum]").textContent = stage + " karya tampil, " + home + " di beranda (ditambah 1 gambar utama)." + (home % 3 ? " Beranda paling rapi kalau jumlahnya kelipatan 3 (sekarang ada baris yang belum penuh)." : "");
     var n = describe().length, bad = n ? problem() : "", count = $("[data-w-count]");
     count.textContent = bad || (n ? n + " PERUBAHAN BELUM TAYANG" : "BELUM ADA PERUBAHAN");
     count.classList.toggle("has", n > 0);
@@ -95,6 +101,11 @@
     var key = b.closest("[data-key]").dataset.key, w = byKey(works, key), act = b.dataset.act;
     if (act === "edit") { openForm(w); return; }
     if (act === "home") w.home = !w.home;
+    if (act === "hero") {
+      works.forEach(function (x) { delete x.hero; });
+      w.hero = true; w.home = false;   // the big picture is not repeated below it
+    }
+    if (act === "hide" && w.hero) { S.msg(w.name + " sedang jadi gambar utama beranda. Pilih \"Jadikan utama\" di karya lain dulu, baru sembunyikan yang ini.", "bad"); scrollTo({ top: 0, behavior: "smooth" }); return; }
     if (act === "hide") {
       if (!w.id) { works.splice(works.indexOf(w), 1); S.msg(w.name + " belum pernah disimpan, jadi langsung dibuang dari daftar."); }
       else w.hidden = true;
@@ -200,7 +211,7 @@
     $("#w-name").value = w ? w.name : "";
     $("#w-alt").value = w ? w.alt : "";
     $("#w-yt").value = w && w.youtube ? "https://youtu.be/" + w.youtube : "";
-    $("#w-home").checked = !!(w && w.home);
+    $("#w-home").checked = !!(w && w.home); $("#w-home").parentNode.hidden = !!(w && w.hero);
     $("[data-w-ok]").disabled = false;
     formLook(); form.showModal();
   }
@@ -235,7 +246,7 @@
       var at = works.findIndex(function (x) { return x.kind === kind; });
       works.splice(at < 0 ? works.length : at, 0, w);   // karya baru masuk paling depan di jenisnya
     } else if (w.kind !== kind) { works.splice(works.indexOf(w), 1); works.push(w); }
-    w.kind = kind; w.name = name; w.alt = alt; w.home = $("#w-home").checked;
+    w.kind = kind; w.name = name; w.alt = alt; w.home = !w.hero && $("#w-home").checked;
     if (yt) w.youtube = yt; else delete w.youtube;
     if (pic) w.pic = pic;
     closeForm(); draw();
@@ -260,7 +271,7 @@
     }, Promise.resolve()).then(function () {
       go.textContent = "MENYIMPAN…";
       return S.api("save-works", { head: S.head(), works: works.map(function (w) {
-        var o = { id: w.id, kind: w.kind, name: w.name, alt: w.alt, home: w.home, hidden: w.hidden, youtube: w.youtube || "", file: w.file, s: w.s, l: w.l };
+        var o = { id: w.id, kind: w.kind, name: w.name, alt: w.alt, home: w.home, hero: !!w.hero, hidden: w.hidden, youtube: w.youtube || "", file: w.file, s: w.s, l: w.l };
         if (w.pic) o.image = { shas: w.pic.shas, s: w.pic.s, l: w.pic.l };
         return o;
       }) });
@@ -299,6 +310,7 @@
     S.api("before?what=works&sha=" + encodeURIComponent(b.dataset.wBefore)).then(function (j) {
       var old = copy(j.works);
       base.forEach(function (w) { if (!byKey(old, w.key)) { var x = copy([w])[0]; x.hidden = true; old.push(x); } });   // karya yang lebih baru disembunyikan, tidak dibuang
+      if (!hero(old)) { var h = byKey(old, hero(base).key); h.hero = true; h.home = false; }   // versions from before this choice existed
       works = old; draw();
       S.msg("Susunan karya dari sebelum simpanan " + b.dataset.when + " sudah dimuat. Cek dulu, lalu tekan SIMPAN & TAYANGKAN untuk mengembalikannya.", "good");
       scrollTo({ top: 0, behavior: "smooth" });
