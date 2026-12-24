@@ -273,16 +273,18 @@ const json = (status, obj) => new Response(JSON.stringify(obj), {
 
 const store = (env) => env.QUEUE.get(env.QUEUE.idFromName("orders"));
 
-/* The only address here without a lock: masked names, service and stage. Kept for 30 seconds, so many visitors cost little. */
+/* The only address here without a lock: masked names, service and stage. Kept at Cloudflare for 30 seconds, so many
+   visitors cost little. Browsers must not keep it: the zone's Browser Cache TTL would turn 30 seconds into 4 hours. */
 async function queueBoard(url, env, ctx) {
   const cache = globalThis.caches && caches.default, key = url.origin + "/api/queue";
   const hit = cache && (await cache.match(key));
-  if (hit) return hit;
+  const send = (text) => new Response(text, { headers: { "content-type": "application/json; charset=utf-8", "cache-control": "no-store", "x-robots-tag": "noindex" } });
+  if (hit) return send(await hit.text());
   const r = await store(env).fetch("https://queue/public");
   if (!r.ok) return json(503, { error: "offline" });
-  const res = new Response(await r.text(), { headers: { "content-type": "application/json; charset=utf-8", "cache-control": "public, max-age=30", "x-robots-tag": "noindex" } });
-  if (cache) ctx.waitUntil(cache.put(key, res.clone()));
-  return res;
+  const text = await r.text();
+  if (cache) ctx.waitUntil(cache.put(key, new Response(text, { headers: { "cache-control": "public, max-age=30" } })));
+  return send(text);
 }
 
 export async function handle(request, env, api = gh(env), ctx = { waitUntil() {} }) {

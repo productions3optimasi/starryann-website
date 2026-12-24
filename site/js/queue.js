@@ -8,7 +8,7 @@
     note.querySelector("strong").textContent = title; note.querySelector("p").textContent = text;
     note.hidden = false; board.hidden = true;
   }
-  fetch("/api/queue").then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); }).then(function (data) {
+  fetch("/api/queue", { cache: "no-store" }).then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); }).then(function (data) {
     ["queue", "wip", "done"].forEach(function (stage) {
       var lane = board.querySelector('[data-lane="' + stage + '"]'), list = lane.querySelector("ol"), items = data[stage];
       lane.querySelector("[data-n]").textContent = items.length;

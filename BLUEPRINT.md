@@ -154,7 +154,7 @@ Teks publik ToS ditulis ulang dalam bahasa Inggris yang rapi tanpa mengubah arti
 | 10 | Panduan merawat | Ditulis 23 Des 2026 di `PANDUAN.md` (hanya di laptop Annie); Annie belum mencoba mengganti satu karya sendiri |
 
 ## 10. Catatan keputusan
-- 24 Desember 2026: karya pertama lewat Studio (AmaLee) berhasil tayang; tanpa label FAN ART (keputusan Annie). Studio tahap 3 dibangun: tab ANTRIAN dan halaman publik `/commission-queue`. Pilihan Annie: nama disamarkan, tahap QUEUE / WIP / DONE, halaman sendiri. Data order disimpan pribadi di Cloudflare, bukan di GitHub. Belum tayang, menunggu persetujuan Annie.
+- 24 Desember 2026: karya pertama lewat Studio (AmaLee) berhasil tayang; tanpa label FAN ART (keputusan Annie). Studio tahap 3 dibangun: tab ANTRIAN dan halaman publik `/commission-queue`. Pilihan Annie: nama disamarkan, tahap QUEUE / WIP / DONE, halaman sendiri. Data order disimpan pribadi di Cloudflare, bukan di GitHub. Tayang 24 Desember 2026.
 - 4 Desember 2026: arah desain "Pixel Blizzard" (Arah A) dipilih dari tiga arah.
 - 4 Desember 2026: bahasa web Inggris untuk pasar global.
 - 5 Desember 2026: semua order lewat Ko-fi; VGen tidak dicantumkan di web.
