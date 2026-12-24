@@ -97,7 +97,8 @@ var PAYPAL_CURRENCY = "USD";
         return actions.order.create({
           purchase_units: [{
             description: (contact + " | " + part + " | " + o.summary).slice(0, 127),
-            custom_id: contact.slice(0, 127),
+            // read by worker/paypal.js, which puts the paid order in Annie's queue
+            custom_id: (contact + " | " + (radio("paypart") === "half" ? "half " : "full ") + o.total.toFixed(2) + " | " + o.summary).slice(0, 127),
             soft_descriptor: "STARRYANN",
             amount: { currency_code: PAYPAL_CURRENCY, value: amountNow().toFixed(2) }
           }],

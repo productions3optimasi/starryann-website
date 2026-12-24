@@ -20,11 +20,11 @@
   function card(o, first, last) {
     var at = STAGES.findIndex(function (s) { return s[0] === o.stage; }), late = o.due && o.stage !== "done" && o.due < today();
     var b = function (act, text, label, off) { return '<button type="button" data-q="' + act + '" aria-label="' + esc(label + " " + o.client) + '"' + (off ? " disabled" : "") + ">" + text + "</button>"; };
-    return '<div class="q-card' + (late ? " late" : "") + '" data-id="' + o.id + '"><span class="q-no">#' + String(o.id).padStart(3, "0") + (o.hidden ? " · TIDAK DI PAPAN" : "") + "</span>" +
+    return '<div class="q-card' + (o.fresh ? " fresh" : late ? " late" : "") + '" data-id="' + o.id + '"><span class="q-no">#' + String(o.id).padStart(3, "0") + (o.fresh ? " · BARU, CEK DULU" : o.hidden ? " · TIDAK DI PAPAN" : "") + "</span>" +
       "<p><b>" + esc(o.client) + "</b></p><p>" + esc(SERVICES[o.service]) + (o.detail ? " · " + esc(o.detail) : "") + "</p>" +
       "<p>" + money(o.price) + " · " + PAID[o.paid] + "</p>" +
       (o.stage === "done" ? "<p>Selesai " + esc(day(o.done)) + "</p>" : o.due ? "<p>" + (late ? "Lewat target: " : "Target ") + esc(day(o.due)) + "</p>" : "") +
-      '<div class="w-acts">' +
+      '<div class="w-acts">' + (o.fresh ? b("approve", "Setujui", "Setujui order") : "") +
       (at > 0 ? b("back", "← " + STAGES[at - 1][1], "Kembalikan ke " + STAGES[at - 1][1] + ":") : "") +
       (at < 2 ? b("next", STAGES[at + 1][1] + " →", "Pindahkan ke " + STAGES[at + 1][1] + ":") : "") +
       (o.stage !== "done" ? b("up", "↑", "Naikkan", first) + b("down", "↓", "Turunkan", last) : "") +
@@ -38,7 +38,8 @@
         (shown.length < list.length ? '<button type="button" class="btn ghost q-more" data-q-all>LIHAT SEMUA</button>' : "") + "</section>";
     }).join("");
     var open = orders.filter(function (o) { return o.stage !== "done"; }), late = open.filter(function (o) { return o.due && o.due < today(); }).length;
-    $("[data-q-sum]").textContent = open.length + " order belum selesai" + (late ? ", " + late + " lewat target (bergaris merah)" : "") + ".";
+    var fresh = orders.filter(function (o) { return o.fresh; }).length;
+    $("[data-q-sum]").textContent = (fresh ? fresh + " order baru perlu dicek. Cocokkan nominalnya di PayPal, lalu klik Setujui supaya tampil di papan publik. " : "") + open.length + " order belum selesai" + (late ? ", " + late + " lewat target (bergaris merah)" : "") + ".";
     $("[data-q-csv]").disabled = !orders.length;
   }
   function send(body) {
@@ -120,6 +121,8 @@
   };
   S.demo.orders = function (body) {
     return import("/worker/antrian.js").then(function (m) {
+      return m.addPaid(fake, { ref: "contoh", order: { client: "contoh_klien", contact: "Discord: contoh_klien", service: "eye-banner", detail: "Eye Banner Full", price: 60, paid: "half", due: "", note: "Contoh order yang masuk sendiri dari PayPal", hidden: false } }).then(function () { return m; });
+    }).then(function (m) {
       return body ? m.change(fake, body) : fake.list({ prefix: "o:" }).then(function (l) { return m.sortOrders(Array.from(l.values())); });
     }).then(function (l) { return { orders: l }; });
   };

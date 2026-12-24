@@ -118,6 +118,8 @@ button.tab:focus-visible, .w-card button:focus-visible { outline: 3px solid var(
 .q-lane.wip h3 { color: var(--star); }
 .q-lane.done h3 { color: var(--mist); }
 .q-card { background: var(--panel); border: 3px solid var(--drop); padding: 10px; margin-top: 10px; overflow-wrap: anywhere; }
+.q-card.fresh { border-color: var(--star); }
+.q-card.fresh .q-no { color: var(--star); }
 .q-card.late { border-color: var(--rose); }
 .q-card b { color: var(--snow); }
 .q-card p { margin: 2px 0; font-size: 14px; }

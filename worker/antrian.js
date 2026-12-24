@@ -23,7 +23,7 @@ export function sortOrders(list) {
 export function publicBoard(list, now = Date.now()) {
   const from = new Date(now - DONE_DAYS * 864e5).toISOString(), out = { queue: [], wip: [], done: [] };
   for (const o of sortOrders(list)) {
-    if (o.hidden || (o.stage === "done" && (o.done < from || out.done.length >= DONE_MAX))) continue;
+    if (o.hidden || o.fresh || (o.stage === "done" && (o.done < from || out.done.length >= DONE_MAX))) continue;
     out[o.stage].push({ name: maskName(o.client), service: SERVICES[o.service] });
   }
   return out;
@@ -55,6 +55,16 @@ function fields(x) {
 const key = (id) => "o:" + String(id).padStart(8, "0");
 const all = async (storage) => [...(await storage.list({ prefix: "o:" })).values()];
 
+/* A paid order that arrives by itself (worker/paypal.js). ref = the payment's own number: a repeated message changes nothing.
+   fresh = not on the public board until Annie approves it. */
+export async function addPaid(storage, { ref, order }, now = new Date().toISOString()) {
+  if (await storage.get("ref:" + ref)) return false;
+  const list = await all(storage), id = (await storage.get("next")) || 1;
+  const pos = Math.max(0, ...list.filter((o) => o.stage === "queue").map((o) => o.pos)) + 1;
+  await storage.put({ next: id + 1, ["ref:" + ref]: id, [key(id)]: { id, ...fields(order), stage: "queue", pos, created: now, done: "", fresh: true } });
+  return true;
+}
+
 /* One change from the Studio. storage: get, put, delete, list. Returns the whole list in display order. */
 export async function change(storage, body, now = new Date().toISOString()) {
   const list = await all(storage);
@@ -74,8 +84,10 @@ export async function change(storage, body, now = new Date().toISOString()) {
     return sortOrders(list.filter((x) => x !== o));
   }
   if (body.op === "edit") Object.assign(o, fields(body.order || {}));
+  else if (body.op === "approve") o.fresh = false;
   else if (body.op === "stage") {
     if (!STAGES.includes(body.stage)) throw new Error("Tahap tidak dikenal");
+    o.fresh = false;
     if (o.stage !== body.stage) Object.assign(o, { pos: last(body.stage), stage: body.stage, done: body.stage === "done" ? now : "" });
   } else if (body.op === "up" || body.op === "down") {
     const g = list.filter((x) => x.stage === o.stage).sort(byPlace), t = g[g.indexOf(o) + (body.op === "up" ? -1 : 1)];
@@ -95,11 +107,12 @@ export class QueueStore {
   constructor(state) { this.state = state; this.storage = state.storage; }
   async fetch(request) {
     const reply = (status, obj) => new Response(JSON.stringify(obj), { status, headers: { "content-type": "application/json" } });
-    if (new URL(request.url).pathname === "/public") return reply(200, publicBoard(await all(this.storage)));
+    const path = new URL(request.url).pathname;
+    if (path === "/public") return reply(200, publicBoard(await all(this.storage)));
     if (request.method !== "POST") return reply(200, { orders: sortOrders(await all(this.storage)) });
     const body = await request.json();
     return this.state.blockConcurrencyWhile(async () => {
-      try { return reply(200, { orders: await change(this.storage, body) }); }
+      try { if (path === "/paid") return reply(200, { added: await addPaid(this.storage, body) }); return reply(200, { orders: await change(this.storage, body) }); }
       catch (e) { return reply(400, { error: String(e.message || e) }); }
     });
   }

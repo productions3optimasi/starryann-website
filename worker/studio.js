@@ -14,10 +14,12 @@
      ACCESS_TEAM   team domain, e.g. something.cloudflareaccess.com
      ACCESS_AUD    Application Audience (AUD) tag of the /studio Access application
      STUDIO_EMAIL  the email allowed in (Annie's)
+     PAYPAL_WEBHOOK_ID, PAYPAL_WEBHOOK_ID_SANDBOX  see worker/paypal.js
    Never put these values in this repository. */
 
 import PAGE from "./studio.html"; // the Studio page itself: bundled here, never a public file in site/
 import { WORKS_FILE, WORK_PAGES, readWorks, applyWorks, mergeWorks, checkPicture } from "./karya.js";
+import { paypalHook } from "./paypal.js";
 export { QueueStore } from "./antrian.js"; // private order storage, bound as env.QUEUE in wrangler.jsonc
 
 const REPO = "productions3optimasi/starryann-website";
@@ -292,6 +294,11 @@ export async function handle(request, env, api = gh(env), ctx = { waitUntil() {}
   if (url.pathname === "/api/queue") {
     if (request.method !== "GET" && request.method !== "HEAD") return json(405, { error: "GET only" });
     return queueBoard(url, env, ctx).catch(() => json(503, { error: "offline" }));
+  }
+  if (url.pathname === "/api/paypal-hook") {
+    const add = (paid) => store(env).fetch("https://queue/paid", { method: "POST", body: JSON.stringify(paid) });
+    const status = await paypalHook(request, env, add).catch(() => 500);
+    return json(status, { ok: status === 200 });
   }
   const email = await checkAccess(request, env);
   if (!email) {
