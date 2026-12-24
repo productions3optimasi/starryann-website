@@ -33,6 +33,7 @@ Commit, minta izin Annie, lalu `git push` ke `main`. Cloudflare menayangkan fold
 | `/anime-art-portfolio` | `site/anime-art-portfolio.html` |
 | `/commission-prices` (kalkulator) | `site/commission-prices.html` |
 | `/commission-rules` (ToS) | `site/commission-rules.html` |
+| `/commission-queue` (papan antrian) | `site/commission-queue.html`, `site/js/queue.js` |
 | `/client-reviews` | `site/client-reviews.html` |
 | `/about-starryann` | `site/about-starryann.html` |
 | (halaman tidak ditemukan) | `site/404.html` |
@@ -50,7 +51,7 @@ Kalkulator bisa dibuka dengan layanan langsung terpilih: `/commission-prices#ill
 | `site/js/calculator.js`, `paypal.js` | Kalkulator; pembayaran PayPal |
 | `site/js/arcade.js` | Dipakai semua halaman: jejak bintang, sapaan Annie, filter galeri, tampilan besar karya, musik |
 | `site/js/ulasan-data.js`, `ulasan.js`, `reviews.js` | 13 ulasan lama (dibuat skrip, jangan diubah tangan); penampil ulasan dan ACHIEVEMENTS; form ulasan |
-| `site/js/studio.js`, `site/js/studio-karya.js`, `site/studio.css`, `worker/` | Studio |
+| `site/js/studio.js`, `site/js/studio-karya.js`, `site/js/studio-antrian.js`, `site/studio.css`, `worker/` | Studio |
 | `worker/karya.json`, `alat/rakit-karya.py` | Daftar karya, dan perakit kartunya di Portfolio dan beranda |
 | `alat/` | Alat bantu Claude Code, tidak tayang |
 | `alat/bagian/` | Sumber menu, footer, tombol tip, dan status komisi. Setelah diubah, jalankan `alat\rakit-halaman.ps1` |

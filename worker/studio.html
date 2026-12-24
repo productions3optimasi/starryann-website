@@ -25,7 +25,7 @@
 <nav class="tabs" aria-label="Menu studio">
   <button type="button" class="tab on" data-tab="harga" aria-current="page">HARGA &amp; SALE</button>
   <button type="button" class="tab" data-tab="karya">PORTOFOLIO</button>
-  <span class="tab soon">ANTRIAN<small>SEGERA</small></span>
+  <button type="button" class="tab" data-tab="antrian">ANTRIAN</button>
   <span class="tab soon">PEMASUKAN<small>SEGERA</small></span>
 </nav>
 
@@ -94,6 +94,53 @@
   </section>
 </main>
 
+<main data-pane="antrian" hidden>
+  <section class="card wide">
+    <div class="w-top">
+      <div>
+        <h2>ANTRIAN ORDER</h2>
+        <p class="hint">Catatan ini pribadi, hanya kamu yang bisa melihat. Di <a href="/commission-queue" target="_blank" rel="noopener">papan publik</a> klien hanya melihat nama tersamar, layanan, dan tahapnya. Setiap perubahan di tab ini langsung tersimpan.</p>
+        <p class="hint" data-q-sum></p>
+      </div>
+      <button class="btn" type="button" data-q-add>+ ORDER BARU</button>
+    </div>
+    <div class="q-lanes" data-q-lanes></div>
+  </section>
+  <section class="card wide">
+    <h2>CADANGAN</h2>
+    <p class="hint">Unduh semua order sebagai file yang bisa dibuka di Google Sheets atau Excel. Isinya nama dan kontak klien, jadi simpan di tempat pribadi.</p>
+    <button class="btn ghost" type="button" data-q-csv>UNDUH DAFTAR ORDER</button>
+  </section>
+</main>
+
+<dialog class="confirm" data-q-edit aria-labelledby="q-title">
+  <form data-q-form novalidate>
+    <h2 id="q-title">ORDER BARU</h2>
+    <label class="f" for="q-client">Nama klien</label>
+    <input type="text" id="q-client" maxlength="60" autocomplete="off">
+    <p class="hint">Di papan publik: <b data-q-mask></b></p>
+    <label class="f" for="q-service">Layanan</label>
+    <select id="q-service"></select>
+    <label class="f" for="q-detail">Rincian (ukuran, add-on)</label>
+    <input type="text" id="q-detail" maxlength="200" autocomplete="off">
+    <div class="grid2">
+      <div><label class="f" for="q-price">Harga total (USD)</label><input type="number" id="q-price" min="0" max="100000" step="0.01"></div>
+      <div><label class="f" for="q-paid">Pembayaran</label><select id="q-paid"><option value="none">Belum bayar</option><option value="half">Sudah 50%</option><option value="full">Lunas</option></select></div>
+      <div><label class="f" for="q-due">Target selesai</label><input type="date" id="q-due"></div>
+      <div><label class="f" for="q-contact">Kontak (Discord, email, X)</label><input type="text" id="q-contact" maxlength="120" autocomplete="off"></div>
+    </div>
+    <label class="f" for="q-note">Catatan pribadi</label>
+    <textarea id="q-note" rows="3" maxlength="1000"></textarea>
+    <label class="w-check"><input type="checkbox" id="q-hidden"> Jangan tampilkan di papan publik</label>
+    <p class="msg bad" data-q-err role="alert" hidden></p>
+    <div class="acts">
+      <button class="btn ghost q-del" type="button" data-q-del>HAPUS</button>
+      <button class="btn ghost" type="button" data-q-cancel>BATAL</button>
+      <button class="btn" type="submit" data-q-ok>SIMPAN</button>
+    </div>
+  </form>
+</dialog>
+
 <div class="bar" data-w-bar hidden>
   <span class="count" data-w-count>BELUM ADA PERUBAHAN</span>
   <button class="btn ghost" type="button" data-w-reset disabled>BATALKAN</button>
@@ -155,5 +202,6 @@
 
 <script src="/js/studio.js" defer></script>
 <script src="/js/studio-karya.js" defer></script>
+<script src="/js/studio-antrian.js" defer></script>
 </body>
 </html>

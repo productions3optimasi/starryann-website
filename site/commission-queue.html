@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Commission Queue · StarryAnn VTuber Artist</title>
+<meta name="description" content="See where your order is on StarryAnn's commission queue: anime illustrations, eye banners and Live2D models that are waiting, in progress and freshly done.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Commission Queue · StarryAnn VTuber Artist">
+<meta property="og:description" content="Live board of StarryAnn's commissions: in queue, in progress and done.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://starryann.com/commission-queue">
+<meta property="og:url" content="https://starryann.com/commission-queue">
+<meta property="og:image" content="https://starryann.com/icons/starryann-share.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:image" content="https://starryann.com/icons/starryann-share.jpg">
+<meta name="theme-color" content="#070d2b">
+<link rel="icon" type="image/png" sizes="32x32" href="icons/starryann-32.png">
+<link rel="apple-touch-icon" href="icons/starryann-180.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600&family=Press+Start+2P&display=swap">
+<link rel="stylesheet" href="blizzard.css">
+</head>
+<body>
+<a class="skip" href="#main">SKIP TO CONTENT</a>
+<header class="topbar">
+  <div class="topbar-in">
+    <a class="logo" href="/play" aria-label="StarryAnn, home">STARRY<span>ANN</span><i aria-hidden="true">✦</i></a>
+    <nav class="menu" aria-label="Main menu">
+      <a href="/anime-art-portfolio">PORTFOLIO</a>
+      <a href="/commission-prices">COMMISSION</a>
+      <a href="/commission-rules">TOS</a>
+      <a href="/client-reviews">REVIEWS</a>
+      <a href="/about-starryann">ABOUT</a>
+    </nav>
+    <a href="/commission-prices" class="btn">ORDER <i class="tri" aria-hidden="true"></i></a>
+  </div>
+</header>
+
+<main id="main">
+  <section class="page-top">
+    <div class="wrap">
+      <h1>Commission queue</h1>
+      <p class="stage-lead">Find your order on the board. Client names are partly hidden for privacy.</p>
+      <span class="comms" data-comms>COMMS: OPEN</span>
+    </div>
+  </section>
+
+  <section class="stage tight" aria-label="Queue board">
+    <div class="wrap">
+      <div class="loading-slot" data-queue-note><strong>LOADING…</strong><p>Getting the latest queue.</p></div>
+      <noscript><p>The queue board needs JavaScript to load.</p></noscript>
+      <div class="lanes" data-queue hidden>
+        <section class="lane" data-lane="queue" aria-labelledby="lane-queue"><h2 id="lane-queue">QUEUE <span data-n></span></h2><ol></ol></section>
+        <section class="lane wip" data-lane="wip" aria-labelledby="lane-wip"><h2 id="lane-wip">WIP <span data-n></span></h2><ol></ol></section>
+        <section class="lane done" data-lane="done" aria-labelledby="lane-done"><h2 id="lane-done">DONE <span data-n></span></h2><ol></ol></section>
+      </div>
+      <div class="cta-line">
+        <a class="btn" href="/commission-prices">ORDER <i class="tri" aria-hidden="true"></i></a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-foot">
+  <div class="wrap">
+    <p>© StarryAnn · All art drawn by hand, no generative AI</p>
+    <ul class="foot-links">
+      <li><a href="https://ko-fi.com/starryann" target="_blank" rel="noopener">KO-FI</a></li>
+      <li><a href="https://x.com/StarryAnn__" target="_blank" rel="noopener">X</a></li>
+      <li><a href="https://discord.com/users/1294194698499526693" target="_blank" rel="noopener">DISCORD</a></li>
+    </ul>
+  </div>
+</footer>
+<a class="cocoa" href="https://ko-fi.com/starryann" target="_blank" rel="noopener"><span aria-hidden="true">♡</span> BUY ME CHOCOLATTE</a>
+<script src="js/arcade.js" defer></script>
+<script src="js/queue.js" defer></script>
+</body>
+</html>

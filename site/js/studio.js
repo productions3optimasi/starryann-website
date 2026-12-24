@@ -31,7 +31,7 @@
       });
   }
   function demo(route, body) {
-    if (more[route.split("?")[0]] && (body || /what=works/.test(route))) return more[route.split("?")[0]](body, route);
+    if (more[route.split("?")[0]] && (body || route === "orders" || /what=works/.test(route))) return more[route.split("?")[0]](body, route);
     if (route === "state") return fetch("/js/prices.js", { cache: "no-store" }).then(function (r) { return r.text(); })
       .then(function (t) { return { email: "contoh@laptop", head: "demo", data: readData(t) }; });
     if (route === "history") return Promise.resolve({ items: demoLog.slice().reverse() });

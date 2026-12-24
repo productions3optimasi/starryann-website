@@ -20,6 +20,7 @@ PAGES = {  # file -> address on the live site (links have no .html)
     "anime-art-portfolio.html": "/anime-art-portfolio",
     "commission-prices.html": "/commission-prices",
     "commission-rules.html": "/commission-rules",
+    "commission-queue.html": "/commission-queue",
     "client-reviews.html": "/client-reviews",
     "about-starryann.html": "/about-starryann",
 }

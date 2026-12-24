@@ -18,11 +18,12 @@
 
 import PAGE from "./studio.html"; // the Studio page itself: bundled here, never a public file in site/
 import { WORKS_FILE, WORK_PAGES, readWorks, applyWorks, mergeWorks, checkPicture } from "./karya.js";
+export { QueueStore } from "./antrian.js"; // private order storage, bound as env.QUEUE in wrangler.jsonc
 
 const REPO = "productions3optimasi/starryann-website";
 const BRANCH = "main";
 const DATA_FILE = "site/js/prices.js";
-const COMMS_FILES = ["site/index.html", "site/play.html", "alat/bagian/status-komisi.txt"];
+const COMMS_FILES = ["site/index.html", "site/play.html", "site/commission-queue.html", "alat/bagian/status-komisi.txt"];
 const FROM_FILES = ["site/play.html", "site/commission-prices.html"];
 const SERVICES = ["illustration", "eye-banner", "live2d", "chibi-live2d"];
 const MAX_PRICE = 10000;
@@ -268,8 +269,28 @@ const json = (status, obj) => new Response(JSON.stringify(obj), {
   headers: { "content-type": "application/json; charset=utf-8", "cache-control": "no-store", "x-robots-tag": "noindex" },
 });
 
-export async function handle(request, env, api = gh(env)) {
+/* ---------- order queue ---------- */
+
+const store = (env) => env.QUEUE.get(env.QUEUE.idFromName("orders"));
+
+/* The only address here without a lock: masked names, service and stage. Kept for 30 seconds, so many visitors cost little. */
+async function queueBoard(url, env, ctx) {
+  const cache = globalThis.caches && caches.default, key = url.origin + "/api/queue";
+  const hit = cache && (await cache.match(key));
+  if (hit) return hit;
+  const r = await store(env).fetch("https://queue/public");
+  if (!r.ok) return json(503, { error: "offline" });
+  const res = new Response(await r.text(), { headers: { "content-type": "application/json; charset=utf-8", "cache-control": "public, max-age=30", "x-robots-tag": "noindex" } });
+  if (cache) ctx.waitUntil(cache.put(key, res.clone()));
+  return res;
+}
+
+export async function handle(request, env, api = gh(env), ctx = { waitUntil() {} }) {
   const url = new URL(request.url);
+  if (url.pathname === "/api/queue") {
+    if (request.method !== "GET" && request.method !== "HEAD") return json(405, { error: "GET only" });
+    return queueBoard(url, env, ctx).catch(() => json(503, { error: "offline" }));
+  }
   const email = await checkAccess(request, env);
   if (!email) {
     return url.pathname.startsWith("/api/") ? json(403, { error: "locked" })
@@ -278,6 +299,16 @@ export async function handle(request, env, api = gh(env)) {
   if (!url.pathname.startsWith("/api/studio/")) {
     return new Response(PAGE, { headers: {
       "content-type": "text/html; charset=utf-8", "cache-control": "no-store", "x-robots-tag": "noindex", "x-frame-options": "DENY" } });
+  }
+  if (url.pathname === "/api/studio/orders") {
+    try {
+      if (request.method === "GET") return json(200, await (await store(env).fetch("https://queue/list")).json());
+      if (request.method !== "POST") return json(405, { error: "GET or POST" });
+      if (request.headers.get("origin") !== url.origin) return json(403, { error: "wrong origin" });
+      const r = await store(env).fetch("https://queue/change", { method: "POST", body: JSON.stringify(await request.json()) });
+      if (r.ok && globalThis.caches && caches.default) ctx.waitUntil(caches.default.delete(url.origin + "/api/queue"));
+      return json(r.status, await r.json());
+    } catch (e) { return json(500, { error: "Penyimpanan antrian belum menjawab. Coba lagi sebentar." }); }
   }
   if (!env.GITHUB_TOKEN) return json(500, { error: "GITHUB_TOKEN is not set in Cloudflare." });
   try {
@@ -300,4 +331,4 @@ export async function handle(request, env, api = gh(env)) {
   }
 }
 
-export default { fetch: (request, env) => handle(request, env) };
+export default { fetch: (request, env, ctx) => handle(request, env, gh(env), ctx) };

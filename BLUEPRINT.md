@@ -41,7 +41,7 @@ Saat diminta "Baca BLUEPRINT.md lalu bangun websitenya" (atau "bangun halaman pe
 | Ulasan | REVIEWS | Judul halaman saja, tombol WRITE A REVIEW ▸, papan ACHIEVEMENTS UNLOCKED, semua ulasan (bagian 4b), lalu form LEAVE A REVIEW (bagian 5) | REQUEST ON KO-FI ▸ | starryann client reviews |
 | Tentang | ABOUT | Judul halaman saja, lalu Annie di kiri dan kartu "PLAYER PROFILE": perkenalan dari Annie (bagian 6), lalu baris CLASS Illustrator, LANGUAGE ENG, PRONOUNS she/her, STATUS comms open (dari bio Ko-fi) | REQUEST ON KO-FI ▸ | about starryann illustrator |
 
-Alamat halaman (nama file): `/` (layar Arcade), `/play` (beranda Pixel Blizzard), `/anime-art-portfolio`, `/commission-prices`, `/commission-rules`, `/client-reviews`, `/about-starryann`.
+Alamat halaman (nama file): `/` (layar Arcade), `/play` (beranda Pixel Blizzard), `/anime-art-portfolio`, `/commission-prices`, `/commission-rules`, `/commission-queue`, `/client-reviews`, `/about-starryann`.
 
 Semua halaman selain layar Arcade memakai header dan footer yang sama persis. Halaman dalam (Portfolio, ToS, About) dibuka langsung dengan judul halaman, tanpa hero atau paragraf pembuka.
 
@@ -154,6 +154,7 @@ Teks publik ToS ditulis ulang dalam bahasa Inggris yang rapi tanpa mengubah arti
 | 10 | Panduan merawat | Ditulis 23 Des 2026 di `PANDUAN.md` (hanya di laptop Annie); Annie belum mencoba mengganti satu karya sendiri |
 
 ## 10. Catatan keputusan
+- 24 Desember 2026: karya pertama lewat Studio (AmaLee) berhasil tayang; tanpa label FAN ART (keputusan Annie). Studio tahap 3 dibangun: tab ANTRIAN dan halaman publik `/commission-queue`. Pilihan Annie: nama disamarkan, tahap QUEUE / WIP / DONE, halaman sendiri. Data order disimpan pribadi di Cloudflare, bukan di GitHub. Belum tayang, menunggu persetujuan Annie.
 - 4 Desember 2026: arah desain "Pixel Blizzard" (Arah A) dipilih dari tiga arah.
 - 4 Desember 2026: bahasa web Inggris untuk pasar global.
 - 5 Desember 2026: semua order lewat Ko-fi; VGen tidak dicantumkan di web.

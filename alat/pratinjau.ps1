@@ -18,6 +18,7 @@ try {
     $file = [IO.Path]::GetFullPath((Join-Path $site $path.TrimStart('/')))
     $status = 200
     if ($path -eq '/studio') { $file = Join-Path (Split-Path -Parent $site) 'worker\studio.html' }   # Studio, mode contoh (tanpa kunci dan tanpa simpan)
+    elseif ($path -eq '/api/queue') { $file = Join-Path $PSScriptRoot 'contoh-antrian.json' }   # isi contoh, hanya di laptop
     elseif ($path -match '^/worker/[a-z]+\.js(on)?$') { $file = Join-Path (Split-Path -Parent $site) $path.TrimStart('/') }   # dipakai mode contoh Studio
     elseif (-not $file.StartsWith($site)) { $file = '' }
     elseif (Test-Path $file -PathType Container) { $file = Join-Path $file 'index.html' }
