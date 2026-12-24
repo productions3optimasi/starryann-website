@@ -113,6 +113,14 @@
     finish({ op: "delete", id: editing.id }, "Order " + editing.client + " dihapus.");
   });
 
+  /* ---------- Discord test message ---------- */
+  $("[data-q-discord]").addEventListener("click", function () {
+    var btn = this; btn.disabled = true;
+    S.api("notify-test", {}).then(function () { S.msg(S.DEMO ? "Mode contoh: tidak ada pesan yang dikirim." : "Pesan tes terkirim. Cek channel Discord-mu.", "good"); })
+      .catch(function (e) { S.msg("Pesan tes belum terkirim: " + e.message, "bad"); })
+      .finally(function () { btn.disabled = false; scrollTo({ top: 0, behavior: "smooth" }); });
+  });
+
   /* ---------- backup ---------- */
   $("[data-q-csv]").addEventListener("click", function () {
     var cell = function (v) { v = String(v); if (/^[=+\-@\t]/.test(v)) v = "'" + v; return '"' + v.replace(/"/g, '""') + '"'; };   // never run as a formula
@@ -133,6 +141,7 @@
     delete: function (k) { return Promise.resolve(mem.delete(k)); },
     list: function (q) { return Promise.resolve(new Map(Array.from(mem).filter(function (e) { return e[0].indexOf(q.prefix) === 0; }).sort().map(function (e) { return [e[0], structuredClone(e[1])]; }))); }
   };
+  S.demo["notify-test"] = function () { return Promise.resolve({ ok: true }); };
   S.demo.orders = function (body) {
     return import("/worker/antrian.js").then(function (m) {
       return m.addPaid(fake, { ref: "contoh", order: { client: "contoh_klien", contact: "Discord: contoh_klien", service: "eye-banner", detail: "Eye Banner Full", price: 60, paid: "half", due: "", note: "Contoh order yang masuk sendiri dari PayPal", hidden: false } }).then(function () { return m; });

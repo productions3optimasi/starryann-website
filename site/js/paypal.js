@@ -29,6 +29,7 @@ var PAYPAL_CURRENCY = "USD";
   var paid = document.querySelector("[data-paid]");
   var pop = document.getElementById("pay-pop");
   var loaded = false;
+  var custom = ""; // the order as sent to PayPal, kept for report()
 
   // bring the thank-you message on the page into view (the PayPal window had the focus)
   function showPaid() {
@@ -94,11 +95,12 @@ var PAYPAL_CURRENCY = "USD";
         var o = order();
         var part = radio("paypart") === "half" ? "PART 1 OF 2 (50%)" : "PAID IN FULL";
         var contact = radio("contact") + ": " + cleanHandle();
+        // read by worker/paypal.js, which puts the paid order in Annie's queue
+        custom = (contact + " | " + (radio("paypart") === "half" ? "half " : "full ") + o.total.toFixed(2) + " | " + o.summary).slice(0, 127);
         return actions.order.create({
           purchase_units: [{
             description: (contact + " | " + part + " | " + o.summary).slice(0, 127),
-            // read by worker/paypal.js, which puts the paid order in Annie's queue
-            custom_id: (contact + " | " + (radio("paypart") === "half" ? "half " : "full ") + o.total.toFixed(2) + " | " + o.summary).slice(0, 127),
+            custom_id: custom,
             soft_descriptor: "STARRYANN",
             amount: { currency_code: PAYPAL_CURRENCY, value: amountNow().toFixed(2) }
           }],
@@ -107,6 +109,7 @@ var PAYPAL_CURRENCY = "USD";
       },
       onApprove: function (data, actions) {
         return actions.order.capture().then(function (details) {
+          report(details);
           var where = radio("contact");
           var text = "Thank you! Your payment (" + money(amountNow()) + ") went through. Annie will message you on " +
             where + " at @" + cleanHandle() + ". Your order number is " + (details.id || data.orderID) + ".";
@@ -124,6 +127,16 @@ var PAYPAL_CURRENCY = "USD";
       onCancel: function () { showError("Payment cancelled. Nothing was charged."); },
       onError: function () { showError("PayPal had a problem. Nothing was charged. Please try again, or request on Ko-fi instead."); }
     }).render(slot);
+  }
+
+  /* tell Annie's Studio about the payment (worker/paypal.js, pageReport). Never bothers the client: PayPal's email is the real proof. */
+  function report(details) {
+    try {
+      var unit = details.purchase_units[0], c = unit.payments.captures[0];
+      if (c.status !== "COMPLETED") return;
+      fetch("/api/paid", { method: "POST", keepalive: true, headers: { "content-type": "application/json" },
+        body: JSON.stringify({ order: details.id, capture: c.id, amount: c.amount.value, custom: c.custom_id || unit.custom_id || custom }) }).catch(function () {});
+    } catch (e) { /* nothing to report */ }
   }
 
   /* PayPal's script is only loaded when the client opens the PayPal option */

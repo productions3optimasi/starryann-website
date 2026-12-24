@@ -59,12 +59,30 @@ export function readPayment(event, mode) {
   const half = /^half /.test(part), told = Number(part.split(" ")[1]);
   const price = !half ? got : Math.abs(told - got * 2) < 0.03 ? told : got * 2; // the total is only believed when it fits the money
   const service = Object.keys(SERVICES).find((k) => detail.startsWith(SERVICES[k])) || "other";
-  const note = (mode === "sandbox" ? ["UJI SANDBOX, uang mainan"] : [])
+  const note = (mode === "sandbox" ? ["UJI SANDBOX, uang mainan"] : mode === "page" ? ["BELUM DIBUKTIKAN: laporan dari halaman web, cocokkan dulu di PayPal"] : [])
     .concat("PayPal: dibayar " + (r.amount?.value ?? "?") + " " + (r.amount?.currency_code ?? "") + (half ? " (bagian 1 dari 2)" : ""))
     .concat(number ? "Nomor order PayPal: " + number : [], "Nomor transaksi: " + r.id);
-  return { ref: "paypal:" + r.id, order: {
+  return { ref: "paypal:" + r.id, got, order: {
     client: contact.replace(/^\w+: /, "") || "PayPal " + number, contact, service, detail: detail.slice(0, 200),
     price, paid: half ? "half" : "full", due: "", note: note.join("\n"), hidden: false } };
+}
+
+/* POST /api/paid: our own page tells us about a payment right after PayPal accepted it (site/js/paypal.js).
+   Anyone could fake this, so the order is marked as not proven. When PayPal's own signed message arrives later, it
+   replaces these details (addPaid in antrian.js). */
+export async function pageReport(request, origin, claim) {
+  if (request.method !== "POST") return 405;
+  if (request.headers.get("origin") !== origin) return 403;
+  if (Number(request.headers.get("content-length") || 0) > 4000) return 413;
+  const text = await request.text();
+  if (text.length > 4000) return 413;
+  let b; try { b = JSON.parse(text); } catch { return 400; }
+  const s = (v) => (typeof v === "string" ? v : "");
+  if (!b || !/^[A-Z0-9]{12,24}$/.test(s(b.capture)) || !/^[A-Z0-9]{12,24}$/.test(s(b.order)) || !/^\d{1,5}\.\d{2}$/.test(s(b.amount)) || !(Number(b.amount) > 0)) return 400;
+  if (!/^(Discord|X): \S/.test(s(b.custom)) || b.custom.length > 127) return 400;
+  const paid = readPayment({ event_type: "PAYMENT.CAPTURE.COMPLETED", resource: { id: b.capture, status: "COMPLETED", custom_id: b.custom,
+    amount: { value: b.amount, currency_code: "USD" }, supplementary_data: { related_ids: { order_id: b.order } } } }, "page");
+  return (await claim(paid)).status;
 }
 
 export async function paypalHook(request, env, add, get) {
@@ -76,6 +94,6 @@ export async function paypalHook(request, env, add, get) {
   const mode = await verify(request.headers, bytes, env, get);
   if (!mode) return 403;
   const paid = readPayment(JSON.parse(new TextDecoder().decode(bytes)), mode);
-  if (paid && !(await add(paid)).ok) return 500; // PayPal tries again later
+  if (paid && !(await add(paid, mode)).ok) return 500; // PayPal tries again later
   return 200;
 }

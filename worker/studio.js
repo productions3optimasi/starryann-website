@@ -19,7 +19,8 @@
 
 import PAGE from "./studio.html"; // the Studio page itself: bundled here, never a public file in site/
 import { WORKS_FILE, WORK_PAGES, readWorks, applyWorks, mergeWorks, checkPicture } from "./karya.js";
-import { paypalHook } from "./paypal.js";
+import { pageReport, paypalHook } from "./paypal.js";
+import { notify, orderText } from "./discord.js";
 export { QueueStore } from "./antrian.js"; // private order storage, bound as env.QUEUE in wrangler.jsonc
 
 const REPO = "productions3optimasi/starryann-website";
@@ -289,6 +290,13 @@ async function queueBoard(url, env, ctx) {
   return send(text);
 }
 
+/* Saves a paid order; only a new one gives a Discord message. */
+async function savePaid(env, ctx, path, paid, mode) {
+  const r = await store(env).fetch("https://queue/" + path, { method: "POST", body: JSON.stringify(paid) });
+  if (r.ok && (await r.clone().json()).added) ctx.waitUntil(notify(env, orderText(paid, path === "paid", mode === "sandbox")));
+  return r;
+}
+
 export async function handle(request, env, api = gh(env), ctx = { waitUntil() {} }) {
   const url = new URL(request.url);
   if (url.pathname === "/api/queue") {
@@ -296,8 +304,11 @@ export async function handle(request, env, api = gh(env), ctx = { waitUntil() {}
     return queueBoard(url, env, ctx).catch(() => json(503, { error: "offline" }));
   }
   if (url.pathname === "/api/paypal-hook") {
-    const add = (paid) => store(env).fetch("https://queue/paid", { method: "POST", body: JSON.stringify(paid) });
-    const status = await paypalHook(request, env, add).catch(() => 500);
+    const status = await paypalHook(request, env, (paid, mode) => savePaid(env, ctx, "paid", paid, mode)).catch(() => 500);
+    return json(status, { ok: status === 200 });
+  }
+  if (url.pathname === "/api/paid") {
+    const status = await pageReport(request, url.origin, (paid) => savePaid(env, ctx, "claim", paid)).catch(() => 500);
     return json(status, { ok: status === 200 });
   }
   const email = await checkAccess(request, env);
@@ -308,6 +319,12 @@ export async function handle(request, env, api = gh(env), ctx = { waitUntil() {}
   if (!url.pathname.startsWith("/api/studio/")) {
     return new Response(PAGE, { headers: {
       "content-type": "text/html; charset=utf-8", "cache-control": "no-store", "x-robots-tag": "noindex", "x-frame-options": "DENY" } });
+  }
+  if (url.pathname === "/api/studio/notify-test") {
+    if (request.method !== "POST") return json(405, { error: "POST only" });
+    if (request.headers.get("origin") !== url.origin) return json(403, { error: "wrong origin" });
+    const problem = await notify(env, "✅ **Tes dari StarryAnn Studio.** Notifikasi order akan masuk ke channel ini.");
+    return problem ? json(400, { error: problem }) : json(200, { ok: true });
   }
   if (url.pathname === "/api/studio/orders") {
     try {

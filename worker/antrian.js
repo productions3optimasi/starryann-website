@@ -67,12 +67,23 @@ const key = (id) => "o:" + String(id).padStart(8, "0");
 const all = async (storage) => [...(await storage.list({ prefix: "o:" })).values()];
 
 /* A paid order that arrives by itself (worker/paypal.js). ref = the payment's own number: a repeated message changes nothing.
-   fresh = not on the public board until Annie approves it. */
-export async function addPaid(storage, { ref, order }, now = new Date().toISOString()) {
-  if (await storage.get("ref:" + ref)) return false;
+   fresh = not on the public board until Annie approves it.
+   claim = told by our own page, not proven. PayPal's signed message then replaces the details of that same order.
+   Unproven ones are limited, so nobody can flood the list. */
+export async function addPaid(storage, { ref, order }, now = new Date().toISOString(), claim = false) {
+  const known = await storage.get("ref:" + ref);
+  if (known) {
+    const old = await storage.get(key(known));
+    if (!claim && old && old.claim && old.fresh) await storage.put(key(known), { ...old, ...fields(order, now), claim: false });
+    return false;
+  }
+  if (claim) {
+    const mine = (await all(storage)).filter((o) => o.claim), hourAgo = new Date(Date.parse(now) - 36e5).toISOString();
+    if (mine.filter((o) => o.fresh).length >= 40 || mine.filter((o) => o.created > hourAgo).length >= 10) throw new Error("full");
+  }
   const list = await all(storage), id = (await storage.get("next")) || 1;
   const pos = Math.max(0, ...list.filter((o) => o.stage === "queue").map((o) => o.pos)) + 1;
-  await storage.put({ next: id + 1, ["ref:" + ref]: id, [key(id)]: { id, ...fields(order, now), stage: "queue", pos, created: now, done: "", fresh: true } });
+  await storage.put({ next: id + 1, ["ref:" + ref]: id, [key(id)]: { id, ...fields(order, now), stage: "queue", pos, created: now, done: "", fresh: true, claim } });
   return true;
 }
 
@@ -129,7 +140,7 @@ export class QueueStore {
     if (request.method !== "POST") return reply(200, { orders: sortOrders(await all(this.storage)), rate: (await this.storage.get("rate")) || 0 });
     const body = await request.json();
     return this.state.blockConcurrencyWhile(async () => {
-      try { if (path === "/paid") return reply(200, { added: await addPaid(this.storage, body) }); return reply(200, { orders: await change(this.storage, body), rate: (await this.storage.get("rate")) || 0 }); }
+      try { if (path === "/paid" || path === "/claim") return reply(200, { added: await addPaid(this.storage, body, undefined, path === "/claim") }); return reply(200, { orders: await change(this.storage, body), rate: (await this.storage.get("rate")) || 0 }); }
       catch (e) { return reply(400, { error: String(e.message || e) }); }
     });
   }

@@ -154,6 +154,7 @@ Teks publik ToS ditulis ulang dalam bahasa Inggris yang rapi tanpa mengubah arti
 | 10 | Panduan merawat | Ditulis 23 Des 2026 di `PANDUAN.md` (hanya di laptop Annie); Annie belum mencoba mengganti satu karya sendiri |
 
 ## 10. Catatan keputusan
+- 24 Desember 2026: notifikasi Discord untuk order PayPal (pilihan Annie) dan laporan dari halaman web sebagai jalur cadangan webhook PayPal. Diuji dengan Discord tiruan, belum tayang dan belum dipasang alamat Discord-nya.
 - 24 Desember 2026: Studio tahap 4 dibangun: tab PEMASUKAN (bulan ini, per bulan, per layanan, belum lunas, kurs rupiah) dan tanggal bayar di setiap order. Diuji di pratinjau, lalu tayang atas izin Annie. Uji webhook PayPal Sandbox belum berhasil: kiriman PayPal tidak sampai, statusnya Pending.
 - 24 Desember 2026: antrian terbukti jalan di starryann.com. Atas permintaan Annie dibangun penerima order PayPal otomatis (opsi A: PayPal dulu, Ko-fi menyusul), dengan tanda BARU yang harus disetujui Annie. Menunggu push dan pemasangan webhook di akun PayPal Annie.
 - 24 Desember 2026: karya pertama lewat Studio (AmaLee) berhasil tayang; tanpa label FAN ART (keputusan Annie). Studio tahap 3 dibangun: tab ANTRIAN dan halaman publik `/commission-queue`. Pilihan Annie: nama disamarkan, tahap QUEUE / WIP / DONE, halaman sendiri. Data order disimpan pribadi di Cloudflare, bukan di GitHub. Tayang 24 Desember 2026.
