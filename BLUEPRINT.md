@@ -154,6 +154,7 @@ Teks publik ToS ditulis ulang dalam bahasa Inggris yang rapi tanpa mengubah arti
 | 10 | Panduan merawat | Ditulis 23 Des 2026 di `PANDUAN.md` (hanya di laptop Annie); Annie belum mencoba mengganti satu karya sendiri |
 
 ## 10. Catatan keputusan
+- 28 Desember 2026: susunan About jadi 2 kotak per baris (permintaan Annie): perkenalan di kiri, Player profile dengan gambar Annie di dalamnya di kanan; lalu What I make dan How we work together; Quick questions satu kotak lebar. Di HP satu kotak per baris.
 - 28 Desember 2026: STATUS di halaman About ikut tombol COMMS di Studio (permintaan Annie).
 - 28 Desember 2026: halaman About diisi teks baru dari Annie, dengan tombol SEE PORTFOLIO dan START AN ORDER (permintaan Annie, pengecualian dari aturan satu tombol per tempat). "How I started", "Tools", dan "Based in" belum ditampilkan karena isinya belum ada. Tayang atas izin Annie.
 - 28 Desember 2026: ulasan pilihan di `/play` dan papan ACHIEVEMENTS juga ditulis langsung ke HTML oleh `alat/rakit-ulasan.ps1` (permintaan Annie). `site/js/ulasan.js` dan `ulasan-data.js` dihapus karena tidak dipakai lagi. Tampilan tidak berubah. Tayang atas izin Annie.
