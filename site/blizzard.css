@@ -539,8 +539,16 @@ s.was { color: var(--mist); text-decoration-thickness: 2px; margin-right: 6px; f
 .about-grid .annie { position: sticky; top: calc(var(--bar-h) + 24px); }
 .about-grid .annie-btn { max-width: 320px; }
 .profile { border-color: var(--ice); box-shadow: 10px 10px 0 var(--drop); }
-.profile > h2 { color: var(--star); }
 .profile .intro p { font-size: 18px; color: var(--soft); }
+.about-story { display: grid; gap: 30px; min-width: 0; }
+.about-story .panel h2 { color: var(--star); }
+.about-story .panel b { color: var(--snow); font-weight: 600; }
+.about-story ol { margin: 0 0 16px; padding-left: 1.5em; }
+.about-story ol li + li { margin-top: 10px; }
+.about-story .stats { margin-bottom: 0; }
+.quick h3 { color: var(--ice); }
+.quick p + h3 { margin-top: 22px; }
+.about-story .cta-line { margin-top: 4px; }
 .stats { margin: 26px 0 0; padding: 0; display: grid; grid-template-columns: auto 1fr; border-top: 3px dashed var(--drop); }
 .stats dt, .stats dd { margin: 0; padding: 14px 0; border-bottom: 2px solid #142458; display: flex; align-items: center; min-height: 52px; }
 .stats dt { font-family: var(--pixel); font-size: 10px; color: var(--ice); padding-right: 24px; line-height: 1.4; }
