@@ -154,6 +154,7 @@ Teks publik ToS ditulis ulang dalam bahasa Inggris yang rapi tanpa mengubah arti
 | 10 | Panduan merawat | Ditulis 23 Des 2026 di `PANDUAN.md` (hanya di laptop Annie); Annie belum mencoba mengganti satu karya sendiri |
 
 ## 10. Catatan keputusan
+- 28 Desember 2026: STATUS di halaman About ikut tombol COMMS di Studio (permintaan Annie).
 - 28 Desember 2026: halaman About diisi teks baru dari Annie, dengan tombol SEE PORTFOLIO dan START AN ORDER (permintaan Annie, pengecualian dari aturan satu tombol per tempat). "How I started", "Tools", dan "Based in" belum ditampilkan karena isinya belum ada. Tayang atas izin Annie.
 - 28 Desember 2026: ulasan pilihan di `/play` dan papan ACHIEVEMENTS juga ditulis langsung ke HTML oleh `alat/rakit-ulasan.ps1` (permintaan Annie). `site/js/ulasan.js` dan `ulasan-data.js` dihapus karena tidak dipakai lagi. Tampilan tidak berubah. Tayang atas izin Annie.
 - 28 Desember 2026: `/client-reviews` belum diindeks Google karena HTML awalnya hanya berisi SLOT EMPTY. Atas permintaan Annie, 13 ulasan kini ditulis langsung ke HTML oleh `alat/rakit-ulasan.ps1`, ditambah JSON-LD Review; ulasan Google Sheet yang teksnya sudah ada di halaman tidak ditampilkan dua kali. Ini menggantikan keputusan 11 Desember (ulasan hanya lewat JavaScript) untuk halaman itu. Tayang 28 Desember 2026 atas izin Annie.

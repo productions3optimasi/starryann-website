@@ -26,7 +26,7 @@ export { QueueStore } from "./antrian.js"; // private order storage, bound as en
 const REPO = "productions3optimasi/starryann-website";
 const BRANCH = "main";
 const DATA_FILE = "site/js/prices.js";
-const COMMS_FILES = ["site/index.html", "site/play.html", "site/commission-queue.html", "alat/bagian/status-komisi.txt"];
+const COMMS_FILES = ["site/index.html", "site/play.html", "site/commission-queue.html", "site/about-starryann.html", "alat/bagian/status-komisi.txt"];
 const FROM_FILES = ["site/play.html", "site/commission-prices.html"];
 const SERVICES = ["illustration", "eye-banner", "live2d", "chibi-live2d"];
 const MAX_PRICE = 10000;
@@ -108,7 +108,8 @@ export function applyToFiles(files, data) {
     let t = files[path];
     if (path === DATA_FILE) t = writeData(t, data);
     if (path.endsWith("status-komisi.txt")) t = comms;
-    else if (COMMS_FILES.includes(path)) t = t.replace(/(<span class="comms[^"]*" data-comms>)[^<]*(<\/span>)/g, (m, a, b) => a + comms + b);
+    else if (COMMS_FILES.includes(path)) t = t.replace(/(<span class="comms[^"]*" data-comms>)[^<]*(<\/span>)/g, (m, a, b) => a + comms + b)
+      .replace(/(<dd data-comms-status>)[^<]*/g, (m, a) => a + "comms " + data.comms.toLowerCase()); // About page
     if (FROM_FILES.includes(path)) {
       for (const key of SERVICES) {
         const from = data.prices[key] && data.prices[key].from;
