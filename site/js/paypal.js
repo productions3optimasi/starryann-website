@@ -109,13 +109,19 @@ var PAYPAL_CURRENCY = "USD";
       },
       onApprove: function (data, actions) {
         return actions.order.capture().then(function (details) {
-          report(details);
           var where = radio("contact");
           var text = "Thank you! Your payment (" + money(amountNow()) + ") went through. Annie will message you on " +
-            where + " at @" + cleanHandle() + ". Your order number is " + (details.id || data.orderID) + ".";
+            where + " at @" + cleanHandle() + ".";
           if (radio("paypart") === "half") text += " The other 50% is sent to you as a PayPal invoice before the final files.";
-          paid.querySelector("[data-paid-text]").textContent = text;
-          if (pop) pop.querySelector("[data-pop-text]").textContent = text;
+          var say = function (t) {
+            paid.querySelector("[data-paid-text]").textContent = t;
+            if (pop) pop.querySelector("[data-pop-text]").textContent = t;
+          };
+          say(text);
+          // the ANN- number comes from Annie's queue; without an answer the client still gets PayPal's own ID
+          report(details).then(function (number) {
+            say(text + (number ? " Your order number is " + number + "." : " Your PayPal order ID is " + (details.id || data.orderID) + "."));
+          });
           box.hidden = true;
           openBtn.hidden = true;
           paid.hidden = false;
@@ -129,14 +135,19 @@ var PAYPAL_CURRENCY = "USD";
     }).render(slot);
   }
 
-  /* tell Annie's Studio about the payment (worker/paypal.js, pageReport). Never bothers the client: PayPal's email is the real proof. */
+  /* tell Annie's Studio about the payment (worker/paypal.js, pageReport). Never bothers the client: PayPal's email is the real proof.
+     Gives the order number (ANN-001), or "" when there is none within 6 seconds. */
   function report(details) {
     try {
       var unit = details.purchase_units[0], c = unit.payments.captures[0];
-      if (c.status !== "COMPLETED") return;
-      fetch("/api/paid", { method: "POST", keepalive: true, headers: { "content-type": "application/json" },
-        body: JSON.stringify({ order: details.id, capture: c.id, amount: c.amount.value, custom: c.custom_id || unit.custom_id || custom }) }).catch(function () {});
-    } catch (e) { /* nothing to report */ }
+      if (c.status !== "COMPLETED") return Promise.resolve("");
+      var sent = fetch("/api/paid", { method: "POST", keepalive: true, headers: { "content-type": "application/json" },
+        body: JSON.stringify({ order: details.id, capture: c.id, amount: c.amount.value, custom: c.custom_id || unit.custom_id || custom }) })
+        .then(function (r) { return r.ok ? r.json() : {}; })
+        .then(function (j) { return /^ANN-\d+$/.test(j.number) ? j.number : ""; })
+        .catch(function () { return ""; });
+      return Promise.race([sent, new Promise(function (ok) { setTimeout(ok, 6000, ""); })]);
+    } catch (e) { return Promise.resolve(""); /* nothing to report */ }
   }
 
   /* PayPal's script is only loaded when the client opens the PayPal option */

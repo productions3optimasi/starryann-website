@@ -21,6 +21,7 @@ import PAGE from "./studio.html"; // the Studio page itself: bundled here, never
 import { WORKS_FILE, WORK_PAGES, readWorks, applyWorks, mergeWorks, checkPicture } from "./karya.js";
 import { pageReport, paypalHook } from "./paypal.js";
 import { notify, orderText } from "./discord.js";
+import { orderNo } from "./antrian.js";
 export { QueueStore } from "./antrian.js"; // private order storage, bound as env.QUEUE in wrangler.jsonc
 
 const REPO = "productions3optimasi/starryann-website";
@@ -294,7 +295,8 @@ async function queueBoard(url, env, ctx) {
 /* Saves a paid order; only a new one gives a Discord message. */
 async function savePaid(env, ctx, path, paid, mode) {
   const r = await store(env).fetch("https://queue/" + path, { method: "POST", body: JSON.stringify(paid) });
-  if (r.ok && (await r.clone().json()).added) ctx.waitUntil(notify(env, orderText(paid, path === "paid", mode === "sandbox")));
+  const saved = r.ok ? await r.clone().json() : {};
+  if (saved.added) ctx.waitUntil(notify(env, orderText(paid, path === "paid", mode === "sandbox", saved.id)));
   return r;
 }
 
@@ -309,8 +311,13 @@ export async function handle(request, env, api = gh(env), ctx = { waitUntil() {}
     return json(status, { ok: status === 200 });
   }
   if (url.pathname === "/api/paid") {
-    const status = await pageReport(request, url.origin, (paid) => savePaid(env, ctx, "claim", paid)).catch(() => 500);
-    return json(status, { ok: status === 200 });
+    let number = ""; // shown to the client in the thank-you message
+    const status = await pageReport(request, url.origin, async (paid) => {
+      const r = await savePaid(env, ctx, "claim", paid);
+      if (r.ok) number = orderNo((await r.clone().json()).id);
+      return r;
+    }).catch(() => 500);
+    return json(status, status === 200 ? { ok: true, number } : { ok: false });
   }
   const email = await checkAccess(request, env);
   if (!email) {

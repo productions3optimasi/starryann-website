@@ -4,6 +4,8 @@
 
 export const STAGES = ["queue", "wip", "done"];
 export const SERVICES = { "illustration": "Anime Illustration", "eye-banner": "Eye Banner", "live2d": "Live2D Model", "chibi-live2d": "Chibi Live2D Model", "other": "Other" };
+/* The number clients and Annie both see: ANN-001. Same rule in site/js/studio-antrian.js. */
+export const orderNo = (id) => "ANN-" + String(id).padStart(3, "0");
 const PAID = ["none", "half", "full"];
 const DONE_DAYS = 30, DONE_MAX = 6, MAX_ORDERS = 3000;
 
@@ -75,7 +77,7 @@ export async function addPaid(storage, { ref, order }, now = new Date().toISOStr
   if (known) {
     const old = await storage.get(key(known));
     if (!claim && old && old.claim && old.fresh) await storage.put(key(known), { ...old, ...fields(order, now), claim: false });
-    return false;
+    return { id: known, added: false };
   }
   if (claim) {
     const mine = (await all(storage)).filter((o) => o.claim), hourAgo = new Date(Date.parse(now) - 36e5).toISOString();
@@ -84,7 +86,7 @@ export async function addPaid(storage, { ref, order }, now = new Date().toISOStr
   const list = await all(storage), id = (await storage.get("next")) || 1;
   const pos = Math.max(0, ...list.filter((o) => o.stage === "queue").map((o) => o.pos)) + 1;
   await storage.put({ next: id + 1, ["ref:" + ref]: id, [key(id)]: { id, ...fields(order, now), stage: "queue", pos, created: now, done: "", fresh: true, claim } });
-  return true;
+  return { id, added: true };
 }
 
 /* One change from the Studio. storage: get, put, delete, list. Returns the whole list in display order. */
@@ -140,7 +142,7 @@ export class QueueStore {
     if (request.method !== "POST") return reply(200, { orders: sortOrders(await all(this.storage)), rate: (await this.storage.get("rate")) || 0 });
     const body = await request.json();
     return this.state.blockConcurrencyWhile(async () => {
-      try { if (path === "/paid" || path === "/claim") return reply(200, { added: await addPaid(this.storage, body, undefined, path === "/claim") }); return reply(200, { orders: await change(this.storage, body), rate: (await this.storage.get("rate")) || 0 }); }
+      try { if (path === "/paid" || path === "/claim") return reply(200, await addPaid(this.storage, body, undefined, path === "/claim")); return reply(200, { orders: await change(this.storage, body), rate: (await this.storage.get("rate")) || 0 }); }
       catch (e) { return reply(400, { error: String(e.message || e) }); }
     });
   }

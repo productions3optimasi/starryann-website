@@ -9,6 +9,7 @@
   var PAID = { none: "belum bayar", half: "sudah 50%", full: "lunas" };
   var orders = [], rate = 0, showAll = false, busy = false, editing = null, loaded = false;
 
+  function no(id) { return "ANN-" + String(id).padStart(3, "0"); } /* same as orderNo in worker/antrian.js */
   function money(n) { return "$" + (n % 1 ? n.toFixed(2) : n); }
   function day(iso) { return new Date(iso.length === 10 ? iso + "T12:00:00" : iso).toLocaleDateString("id-ID", { day: "numeric", month: "short", year: "numeric" }); }
   function today() { var d = new Date(); return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0"); }
@@ -20,7 +21,7 @@
   function card(o, first, last) {
     var at = STAGES.findIndex(function (s) { return s[0] === o.stage; }), late = o.due && o.stage !== "done" && o.due < today();
     var b = function (act, text, label, off) { return '<button type="button" data-q="' + act + '" aria-label="' + esc(label + " " + o.client) + '"' + (off ? " disabled" : "") + ">" + text + "</button>"; };
-    return '<div class="q-card' + (o.fresh ? " fresh" : late ? " late" : "") + '" data-id="' + o.id + '"><span class="q-no">#' + String(o.id).padStart(3, "0") + (o.fresh ? " · BARU, CEK DULU" : o.hidden ? " · TIDAK DI PAPAN" : "") + "</span>" +
+    return '<div class="q-card' + (o.fresh ? " fresh" : late ? " late" : "") + '" data-id="' + o.id + '"><span class="q-no">' + no(o.id) + (o.fresh ? " · BARU, CEK DULU" : o.hidden ? " · TIDAK DI PAPAN" : "") + "</span>" +
       "<p><b>" + esc(o.client) + "</b></p><p>" + esc(SERVICES[o.service]) + (o.detail ? " · " + esc(o.detail) : "") + "</p>" +
       "<p>" + money(o.price) + " · " + PAID[o.paid] + "</p>" +
       (o.stage === "done" ? "<p>Selesai " + esc(day(o.done)) + "</p>" : o.due ? "<p>" + (late ? "Lewat target: " : "Target ") + esc(day(o.due)) + "</p>" : "") +
@@ -81,7 +82,7 @@
     editing = o || null; sure = false; err("");
     var v = o || { client: "", service: "illustration", detail: "", price: "", paid: "none", due: "", contact: "", note: "", hidden: false };
     var pay = S.payDates(v);
-    $("#q-title").textContent = o ? "UBAH ORDER #" + String(o.id).padStart(3, "0") : "ORDER BARU";
+    $("#q-title").textContent = o ? "UBAH ORDER " + no(o.id) : "ORDER BARU";
     ["client", "service", "detail", "price", "paid", "due", "contact", "note"].forEach(function (k) { $("#q-" + k).value = v[k]; });
     $("#q-d1").value = pay.d1; $("#q-d2").value = pay.d2; showDates();
     $("#q-hidden").checked = v.hidden; del.hidden = !o; del.textContent = "HAPUS";
@@ -125,7 +126,7 @@
   $("[data-q-csv]").addEventListener("click", function () {
     var cell = function (v) { v = String(v); if (/^[=+\-@\t]/.test(v)) v = "'" + v; return '"' + v.replace(/"/g, '""') + '"'; };   // never run as a formula
     var rows = [["No", "Klien", "Kontak", "Layanan", "Rincian", "Harga USD", "Pembayaran", "Tanggal bayar 50%", "Tanggal lunas", "Tahap", "Dibuat", "Target", "Selesai", "Catatan"]].concat(orders.map(function (o) {
-      return [o.id, o.client, o.contact, SERVICES[o.service], o.detail, o.price, PAID[o.paid], S.payDates(o).d1, S.payDates(o).d2, o.stage.toUpperCase(), o.created.slice(0, 10), o.due, o.done.slice(0, 10), o.note];
+      return [no(o.id), o.client, o.contact, SERVICES[o.service], o.detail, o.price, PAID[o.paid], S.payDates(o).d1, S.payDates(o).d2, o.stage.toUpperCase(), o.created.slice(0, 10), o.due, o.done.slice(0, 10), o.note];
     }));
     var a = document.createElement("a");
     a.href = URL.createObjectURL(new Blob(["\ufeff" + rows.map(function (r) { return r.map(cell).join(","); }).join("\r\n")], { type: "text/csv" }));

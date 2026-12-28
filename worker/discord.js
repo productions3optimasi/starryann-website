@@ -2,16 +2,16 @@
    DISCORD_WEBHOOK is a Secret in Cloudflare: whoever has that address can post in the channel, so never write it here.
    Not set = no message, everything else keeps working. */
 
-import { SERVICES } from "./antrian.js";
+import { SERVICES, orderNo } from "./antrian.js";
 
 const HOOK = /^https:\/\/(?:ptb\.|canary\.)?discord(?:app)?\.com\/api\/webhooks\/\d+\/[\w-]+$/;
 
 /* client text shows as plain text: no formatting, links or pings */
 const plain = (v) => String(v ?? "").replace(/\s+/g, " ").replace(/:\/\//g, " ").replace(/[\\*_~`|<>[\]()#@]/g, "\\$&").slice(0, 300);
 
-export function orderText({ order, got }, proven, test) {
+export function orderText({ order, got }, proven, test, id) {
   return [
-    (test ? "🧪 **UJI SANDBOX, uang mainan**\n" : "") + "🌟 **Order baru**",
+    (test ? "🧪 **UJI SANDBOX, uang mainan**\n" : "") + "🌟 **Order baru" + (id ? " " + orderNo(id) : "") + "**",
     "Klien: " + plain(order.contact),
     "Pesanan: " + (plain(order.detail) || SERVICES[order.service]),
     "Bayar: $" + Number(got).toFixed(2) + (order.paid === "half" ? " (bagian 1 dari 2, total $" + Number(order.price).toFixed(2) + ")" : " (lunas)"),
