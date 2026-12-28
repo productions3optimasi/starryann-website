@@ -63,5 +63,5 @@ Kalkulator bisa dibuka dengan layanan langsung terpilih: `/commission-prices#ill
 - Harga: ubah `site/js/prices.js`. Kalau harga mulai (`from`) berubah, samakan angka bertanda `data-from` di `play.html` dan `commission-prices.html`, juga deskripsi Google di `commission-prices.html`.
 - COMMS: ubah `alat/bagian/status-komisi.txt` dan `comms` di `site/js/prices.js`, lalu jalankan `alat\rakit-halaman.ps1`.
 - Karya baru: `alat\siapkan-gambar.ps1`, lalu `python alat\buat-webp.py`. Wajib diberi teks alternatif.
-- Ulasan lama: `alat\rakit-ulasan.ps1` menyalin `bahan/ulasan.json` apa adanya. Pilihan di beranda: nomor 1, 8, 10 (`-Pilihan`).
+- Ulasan lama: `alat\rakit-ulasan.ps1` menyalin `bahan/ulasan.json` apa adanya ke `site/js/ulasan-data.js`, lalu menulis semua kartu ulasan dan data terstruktur (JSON-LD) ke `site/client-reviews.html` di antara penanda `ULASAN` dan `ULASAN-LD`. Jalankan ulang setiap `ulasan.json` berubah. Pilihan di beranda: nomor 1, 8, 10 (`-Pilihan`).
 - Halaman baru: wajib punya judul dan deskripsi, lalu jalankan `python alat\pasang-domain.py https://starryann.com` untuk memperbarui sitemap.

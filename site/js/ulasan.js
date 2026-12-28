@@ -1,5 +1,6 @@
 /* Shows StarryAnn's client reviews from js/ulasan-data.js:
-   3 picks on /play, every review + ACHIEVEMENTS UNLOCKED on /client-reviews.
+   3 picks on /play, ACHIEVEMENTS UNLOCKED on /client-reviews. The reviews on that page are already in its HTML,
+   written by alat/rakit-ulasan.ps1 with the same markup as card() below: change both together.
    Text is always inserted as plain text, never as HTML. */
 (function () {
   "use strict";
@@ -31,13 +32,6 @@
     var picks = Array.isArray(window.STARRYANN_HOME_PICKS) ? window.STARRYANN_HOME_PICKS : [1, 2, 3];
     home.textContent = "";
     picks.forEach(function (n) { if (list[n - 1]) home.appendChild(card(list[n - 1])); });
-  }
-
-  /* reviews page: every review */
-  var wall = document.querySelector("[data-review-wall]");
-  if (wall) {
-    wall.textContent = "";
-    list.forEach(function (rv) { wall.appendChild(card(rv)); });
   }
 
   /* ACHIEVEMENTS UNLOCKED: counted from the tags, never written by hand.

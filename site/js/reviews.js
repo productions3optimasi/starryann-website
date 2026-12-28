@@ -22,10 +22,14 @@ var REVIEWS_ENDPOINT = "https://script.google.com/macros/s/AKfycbwxryaA32NKkcOt7
       .then(function (list) {
         if (!Array.isArray(list) || !list.length) return;
         if (wall.querySelector(".review-slot")) wall.textContent = "";
+        // a review that is already on the page (same words) is not added again
+        var plain = function (t) { return t.replace(/\s+/g, " ").trim(); };
+        var shown = Array.from(wall.querySelectorAll("blockquote"), function (q) { return plain(q.textContent); });
         list.forEach(function (rv) {
           var rating = Math.max(1, Math.min(5, parseInt(rv.rating, 10) || 5));
           var text = String(rv.text || "").slice(0, 600);
-          if (text.length < 10) return;
+          if (text.length < 10 || shown.indexOf(plain(text)) >= 0) return;
+          shown.push(plain(text));
           var d = new Date(rv.time);
           var when = isNaN(d) ? "" : " · " + MONTHS[d.getMonth()] + " " + d.getFullYear();
           var name = String(rv.name || "").trim().slice(0, 40).toUpperCase();
