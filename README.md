@@ -50,7 +50,7 @@ Kalkulator bisa dibuka dengan layanan langsung terpilih: `/commission-prices#ill
 | `site/js/prices.js` | Semua harga, sale, dan status COMMS |
 | `site/js/calculator.js`, `paypal.js` | Kalkulator; pembayaran PayPal |
 | `site/js/arcade.js` | Dipakai semua halaman: jejak bintang, sapaan Annie, filter galeri, tampilan besar karya, musik |
-| `site/js/ulasan-data.js`, `ulasan.js`, `reviews.js` | 13 ulasan lama (dibuat skrip, jangan diubah tangan); penampil ulasan dan ACHIEVEMENTS; form ulasan |
+| `site/js/reviews.js` | Form ulasan dan ulasan baru dari Google Sheet |
 | `site/js/studio.js`, `site/js/studio-karya.js`, `site/js/studio-antrian.js`, `site/js/studio-pemasukan.js`, `site/studio.css`, `worker/` | Studio |
 | `worker/karya.json`, `alat/rakit-karya.py` | Daftar karya, dan perakit kartunya di Portfolio dan beranda |
 | `alat/` | Alat bantu Claude Code, tidak tayang |
@@ -63,5 +63,5 @@ Kalkulator bisa dibuka dengan layanan langsung terpilih: `/commission-prices#ill
 - Harga: ubah `site/js/prices.js`. Kalau harga mulai (`from`) berubah, samakan angka bertanda `data-from` di `play.html` dan `commission-prices.html`, juga deskripsi Google di `commission-prices.html`.
 - COMMS: ubah `alat/bagian/status-komisi.txt` dan `comms` di `site/js/prices.js`, lalu jalankan `alat\rakit-halaman.ps1`.
 - Karya baru: `alat\siapkan-gambar.ps1`, lalu `python alat\buat-webp.py`. Wajib diberi teks alternatif.
-- Ulasan lama: `alat\rakit-ulasan.ps1` menyalin `bahan/ulasan.json` apa adanya ke `site/js/ulasan-data.js`, lalu menulis semua kartu ulasan dan data terstruktur (JSON-LD) ke `site/client-reviews.html` di antara penanda `ULASAN` dan `ULASAN-LD`. Jalankan ulang setiap `ulasan.json` berubah. Pilihan di beranda: nomor 1, 8, 10 (`-Pilihan`).
+- Ulasan lama: `alat\rakit-ulasan.ps1` menulis `bahan/ulasan.json` apa adanya ke `site/client-reviews.html` (semua ulasan, ACHIEVEMENTS, data terstruktur) dan `site/play.html` (ulasan pilihan: nomor 1, 8, 10, bisa diganti dengan `-Pilihan`), di antara penanda `ULASAN`. Jalankan ulang setiap `ulasan.json` berubah.
 - Halaman baru: wajib punya judul dan deskripsi, lalu jalankan `python alat\pasang-domain.py https://starryann.com` untuk memperbarui sitemap.
